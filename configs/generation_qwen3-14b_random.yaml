@@ -1,0 +1,53 @@
+# Post-hoc random-context control for the 14B planner (added 2026-11-28, after the test results; NOT pre-registered).
+# Same as configs/generation_qwen3-14b.yaml plus the `random` system (as in generation_placebo.yaml). The four
+# original systems have identical prompts, so they are served from the LLM cache; only 188 new calls (random).
+# Second-model robustness run (planned 2026-11-26, after the freeze, before seeing test results).
+# Purpose: check whether H1 (oracle gap) and H2 (dilution) hold beyond qwen3.5-9b. L3 only (all 188 test
+# targets, where the signal is); 4 systems. 752 calls.
+# Same frozen pipeline; only the chat model differs. Thinking control for Qwen3 decided by a 1-call check
+# (reasoning_effort vs "/no_think" suffix), recorded in docs before the run.
+split: dev
+n_per_family:
+  interaction_experience: 0
+  experience_generalization: 0
+sample_seed: 20261125
+memory_size: -1
+seed: 0
+rrf_k: 60
+top_lessons: 3
+aliases: true
+parallel: 1
+systems:
+  no_memory: []
+  oracle:
+  - oracle
+  oracle_diluted:
+    rank:
+    - rrf
+    - - cascade
+      - structured
+      - bm25
+    - dense
+    oracle_first: true
+  hybrid:
+  - rrf
+  - - cascade
+    - structured
+    - bm25
+  - dense
+  random:
+  - random
+comparisons:
+- - oracle
+  - oracle_diluted
+- - oracle_diluted
+  - hybrid
+- - hybrid
+  - no_memory
+- - random
+  - no_memory
+run_tag: qwen3-14b-random
+model_overrides:
+  chat_model: qwen/qwen3-14b
+families:
+- experience_generalization

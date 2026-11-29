@@ -1,0 +1,64 @@
+{"id": "a001", "success": "sim", "faithful": "sim", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-27T15:21:59"}
+{"id": "a002", "success": "n\u00e3o", "faithful": "sim", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-27T15:24:37"}
+{"id": "a003", "success": "sim", "faithful": "parcial", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-27T15:39:41"}
+{"id": "a004", "success": "sim", "faithful": "sim", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-27T15:41:00"}
+{"id": "a005", "success": "sim", "faithful": "sim", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-27T15:42:28"}
+{"id": "a006", "success": "n\u00e3o", "faithful": "parcial", "halluc": "sim", "note": "", "ts": "2026-11-27T15:45:58"}
+{"id": "a007", "success": "n\u00e3o", "faithful": "n\u00e3o / nada citado", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-28T12:01:48"}
+{"id": "a008", "success": "sim", "faithful": "sim", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-28T12:06:33"}
+{"id": "a009", "success": "n\u00e3o", "faithful": "parcial", "halluc": "sim", "note": "", "ts": "2026-11-28T12:15:29"}
+{"id": "a010", "success": "n\u00e3o", "faithful": "n\u00e3o / nada citado", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-28T12:22:03"}
+{"id": "a011", "success": "n\u00e3o", "faithful": "sim", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-28T12:25:59"}
+{"id": "a012", "success": "n\u00e3o", "faithful": "parcial", "halluc": "sim", "note": "", "ts": "2026-11-28T12:34:41"}
+{"id": "a013", "success": "sim", "faithful": "parcial", "halluc": "sim", "note": "", "ts": "2026-11-28T12:37:21"}
+{"id": "a014", "success": "sim", "faithful": "parcial", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-28T12:43:17"}
+{"id": "a015", "success": "n\u00e3o", "faithful": "sim", "halluc": "sim", "note": "", "ts": "2026-11-28T12:46:21"}
+{"id": "a016", "success": "n\u00e3o", "faithful": "parcial", "halluc": "sim", "note": "", "ts": "2026-11-29T11:10:24"}
+{"id": "a017", "success": "n\u00e3o", "faithful": "n\u00e3o / nada citado", "halluc": "sim", "note": "", "ts": "2026-11-29T11:11:54"}
+{"id": "a018", "success": "sim", "faithful": "parcial", "halluc": "sim", "note": "", "ts": "2026-11-29T11:15:12"}
+{"id": "a019", "success": "sim", "faithful": "parcial", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-29T11:19:10"}
+{"id": "a020", "success": "sim", "faithful": "n\u00e3o / nada citado", "halluc": "sim", "note": "", "ts": "2026-11-29T11:20:34"}
+{"id": "a021", "success": "sim", "faithful": "sim", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-29T11:27:28"}
+{"id": "a022", "success": "sim", "faithful": "parcial", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-29T11:31:26"}
+{"id": "a023", "success": "n\u00e3o", "faithful": "parcial", "halluc": "sim", "note": "", "ts": "2026-11-29T11:34:12"}
+{"id": "a024", "success": "sim", "faithful": "sim", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-29T11:36:15"}
+{"id": "a025", "success": "n\u00e3o", "faithful": "sim", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-29T11:48:20"}
+{"id": "a026", "success": "n\u00e3o", "faithful": "parcial", "halluc": "sim", "note": "", "ts": "2026-11-29T12:00:12"}
+{"id": "a027", "success": "n\u00e3o", "faithful": "n\u00e3o / nada citado", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-29T12:00:33"}
+{"id": "a028", "success": "n\u00e3o", "faithful": "sim", "halluc": "sim", "note": "", "ts": "2026-11-29T12:02:22"}
+{"id": "a029", "success": "n\u00e3o", "faithful": "n\u00e3o / nada citado", "halluc": "sim", "note": "", "ts": "2026-11-29T12:04:28"}
+{"id": "a030", "success": "n\u00e3o", "faithful": "parcial", "halluc": "sim", "note": "", "ts": "2026-11-29T12:06:44"}
+{"id": "a031", "success": "n\u00e3o", "faithful": "n\u00e3o / nada citado", "halluc": "sim", "note": "", "ts": "2026-11-29T12:07:41"}
+{"id": "a032", "success": "sim", "faithful": "sim", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-29T12:08:53"}
+{"id": "a033", "success": "sim", "faithful": "parcial", "halluc": "sim", "note": "", "ts": "2026-11-29T12:12:48"}
+{"id": "a034", "success": "n\u00e3o", "faithful": "n\u00e3o / nada citado", "halluc": "sim", "note": "", "ts": "2026-11-29T12:16:26"}
+{"id": "a035", "success": "n\u00e3o", "faithful": "parcial", "halluc": "sim", "note": "", "ts": "2026-11-29T12:18:03"}
+{"id": "a036", "success": "n\u00e3o", "faithful": "parcial", "halluc": "sim", "note": "", "ts": "2026-11-29T12:19:38"}
+{"id": "a037", "success": "n\u00e3o", "faithful": "parcial", "halluc": "sim", "note": "", "ts": "2026-11-29T12:21:43"}
+{"id": "a038", "success": "sim", "faithful": "parcial", "halluc": "sim", "note": "", "ts": "2026-11-29T12:22:48"}
+{"id": "a039", "success": "n\u00e3o", "faithful": "n\u00e3o / nada citado", "halluc": "sim", "note": "", "ts": "2026-11-29T12:23:40"}
+{"id": "a040", "success": "n\u00e3o", "faithful": "n\u00e3o / nada citado", "halluc": "sim", "note": "", "ts": "2026-11-29T12:24:48"}
+{"id": "a041", "success": "sim", "faithful": "parcial", "halluc": "sim", "note": "", "ts": "2026-11-29T12:26:37"}
+{"id": "a042", "success": "sim", "faithful": "parcial", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-29T12:29:06"}
+{"id": "a043", "success": "sim", "faithful": "parcial", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-29T12:30:45"}
+{"id": "a044", "success": "n\u00e3o", "faithful": "parcial", "halluc": "n\u00e3o", "note": "Generaliza h\u00e1bito da DishSponge (m7-m10) para Fork", "ts": "2026-11-29T12:34:46"}
+{"id": "a045", "success": "n\u00e3o", "faithful": "parcial", "halluc": "sim", "note": "Safe n\u00e3o est\u00e1 na cena; afirma que est\u00e1", "ts": "2026-11-29T12:37:17"}
+{"id": "a046", "success": "n\u00e3o", "faithful": "n\u00e3o / nada citado", "halluc": "sim", "note": "", "ts": "2026-11-29T12:38:19"}
+{"id": "a047", "success": "sim", "faithful": "sim", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-29T12:39:41"}
+{"id": "a048", "success": "sim", "faithful": "parcial", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-29T15:32:28"}
+{"id": "a049", "success": "n\u00e3o", "faithful": "sim", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-29T15:33:35"}
+{"id": "a050", "success": "n\u00e3o", "faithful": "parcial", "halluc": "sim", "note": "", "ts": "2026-11-29T15:41:11"}
+{"id": "a051", "success": "n\u00e3o", "faithful": "parcial", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-29T15:44:47"}
+{"id": "a052", "success": "sim", "faithful": "parcial", "halluc": "sim", "note": "", "ts": "2026-11-29T15:47:46"}
+{"id": "a053", "success": "sim", "faithful": "parcial", "halluc": "sim", "note": "", "ts": "2026-11-29T15:50:04"}
+{"id": "a054", "success": "sim", "faithful": "n\u00e3o / nada citado", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-29T15:53:26"}
+{"id": "a055", "success": "sim", "faithful": "parcial", "halluc": "sim", "note": "", "ts": "2026-11-29T15:55:54"}
+{"id": "a056", "success": "sim", "faithful": "sim", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-29T15:57:51"}
+{"id": "a057", "success": "n\u00e3o", "faithful": "sim", "halluc": "sim", "note": "", "ts": "2026-11-29T16:00:02"}
+{"id": "a058", "success": "n\u00e3o", "faithful": "parcial", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-29T16:02:57"}
+{"id": "a059", "success": "n\u00e3o", "faithful": "n\u00e3o / nada citado", "halluc": "sim", "note": "", "ts": "2026-11-29T16:04:16"}
+{"id": "a060", "success": "sim", "faithful": "n\u00e3o / nada citado", "halluc": "sim", "note": "", "ts": "2026-11-29T16:04:49"}
+{"id": "a061", "success": "sim", "faithful": "sim", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-29T16:06:49"}
+{"id": "a062", "success": "sim", "faithful": "n\u00e3o / nada citado", "halluc": "sim", "note": "", "ts": "2026-11-29T16:07:27"}
+{"id": "a063", "success": "sim", "faithful": "sim", "halluc": "n\u00e3o", "note": "", "ts": "2026-11-29T16:08:38"}
+{"id": "a064", "success": "n\u00e3o", "faithful": "n\u00e3o / nada citado", "halluc": "sim", "note": "", "ts": "2026-11-29T16:09:34"}

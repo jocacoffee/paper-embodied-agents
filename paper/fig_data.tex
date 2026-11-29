@@ -1,0 +1,39 @@
+% Data figure (TikZ). Real content of test episode ep_l3_bathing_cleaning_supplies_bathtubbasin_placement_release_v2
+% (memory lines rendered by the pipeline; simulator ids omitted for space). Counts from data/eval + corpus.
+\begin{tikzpicture}[font=\footnotesize, >={Stealth[length=4pt]},
+  box/.style={draw, rounded corners=3pt, align=left, inner sep=4pt, text width=8.6cm},
+  ttl/.style={font=\footnotesize\bfseries, anchor=south west, inner sep=1pt}]
+
+% (a) raw episode
+\node[box, draw=black!50, fill=black!3] (raw) at (0,0) {%
+  \textbf{(a) Episode JSON} (L3, 4 sessions, 109 steps)\\[1pt]
+  \begin{tabular}{@{}l@{\ }l@{}}
+  session 1, Bathroom FloorPlan427: & tidying, one placement corrected\\
+  session 2, Bathroom FloorPlan404: & tidying, one placement corrected\\
+  sessions 3--4, other bathrooms: & distractor tasks\\
+  probe, Bathroom FloorPlan429: & \emph{``store this ScrubBrush \ldots\ habit''}
+  \end{tabular}\\[2pt]
+  {\color{green!40!black}kept:} action, target, success, simulator message, held and visible objects, scene, time\\
+  {\color{red!70!black}dropped:} hidden rule (\emph{``soap and scrub brushes are kept in the bathtub basin''}),
+  memory cues, event tags, session names and descriptions, scripted action text, images};
+
+% (b) memory lines
+\node[box, draw=orange!80!black, fill=orange!5, below=6mm of raw] (mem) {%
+  \textbf{(b) Memory lines} (one per step; session 1 shown)\\[1pt]
+  {\ttfamily\scriptsize\relax
+  {[}Bathroom FloorPlan427] Navigate GarbageCan holding SoapBottle $\rightarrow$ OK\\
+  \colorbox{orange!25}{[Bathroom FloorPlan427] PutObject GarbageCan holding SoapBottle}\\
+  \colorbox{orange!25}{\quad$\rightarrow$ FAILED: Preference Violation: \ldots\ household habit.}\\
+  {[}Bathroom FloorPlan427] HumanIntervention holding SoapBottle $\rightarrow$ OK\\
+  {[}Bathroom FloorPlan427] PutObject BathtubBasin $\rightarrow$ OK}};
+
+% (c) store and probe
+\node[box, draw=blue!60!black, fill=blue!4, below=6mm of mem] (store) {%
+  \textbf{(c) Lifelong store and probe}\\[1pt]
+  this episode pooled with all compatible ones, ${\approx}$700--765 episodes in total (from L2: 263, L3: 203,
+  distractors: 300; 64.8k steps) $\rightarrow$ retriever $\rightarrow$ ${\le}$40 lines $\rightarrow$ planner $\rightarrow$
+  plan. Success iff the planned receptacle type is \textbf{BathtubBasin}.};
+
+\draw[->, thick, black!50] (raw.south) -- node[right, font=\scriptsize, text=black!60]{whitelisted ingestion} (mem.north);
+\draw[->, thick, black!50] (mem.south) -- node[right, font=\scriptsize, text=black!60]{pooled with other episodes} (store.north);
+\end{tikzpicture}

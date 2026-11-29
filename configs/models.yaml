@@ -1,0 +1,13 @@
+# OpenAI-compatible endpoint. Default: LM Studio local server (no API key).
+# To use a hosted provider instead: change base_url/chat_model and set api_key_env to an env var name.
+base_url: http://localhost:1234/v1
+chat_model: qwen/qwen3.5-9b          # alternatives available locally: qwen/qwen3-14b, google/gemma-4-e4b
+embed_model: text-embedding-nomic-embed-text-v1.5
+embed_doc_prefix: "search_document: "  # nomic-embed task prefixes
+embed_query_prefix: "search_query: "
+api_key_env: ""
+temperature: 0.0
+seed: 0
+reasoning_effort: none   # thinking off: measured 299/299 tokens spent on reasoning with 300-token budget
+timeout_s: 300
+cache_path: experiments/cache/llm_cache.sqlite

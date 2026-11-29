@@ -1,0 +1,33 @@
+# Placebo control (added 2026-11-27, after the test run; NOT pre-registered, reported as post hoc).
+# Question 1: is the prior-override effect caused by memory content, or by any 40 lines of extra context?
+#   compare random vs no_memory, on all L3 probes and on the prior-aligned subset.
+# Question 2: is dilution caused by plausible hybrid filler or by length alone?
+#   compare oracle_random vs oracle and vs oracle_diluted.
+# Filler = steps drawn uniformly at random from other episodes of the same lifelong store (+ the same
+# neighbour expansion and 40-line budget); the target episode is excluded.
+# Same frozen pipeline, model and prompt as the qwen3.5-9b test run. The three existing systems are repeated so
+# that the results file is self-contained: their prompts are identical, so they are served from the LLM cache
+# (no new calls). New calls: 2 x 188 = 376.
+split: test
+n_per_family:
+  interaction_experience: 0
+  experience_generalization: 0
+sample_seed: 20261125
+memory_size: -1
+seed: 0
+rrf_k: 60
+top_lessons: 3
+aliases: true
+parallel: 1
+families: [experience_generalization]
+run_tag: placebo
+systems:
+  no_memory: []
+  oracle: [oracle]
+  oracle_diluted: {rank: [rrf, [cascade, structured, bm25], dense], oracle_first: true}
+  random: [random]
+  oracle_random: {rank: [random], oracle_first: true}
+comparisons:
+  - [random, no_memory]
+  - [oracle, oracle_random]
+  - [oracle_random, oracle_diluted]

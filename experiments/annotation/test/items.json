@@ -1,0 +1,3431 @@
+[
+ {
+  "id": "a001",
+  "family": "interaction_experience",
+  "instruction": "Hide the KeyChain in a concealed location, preferably in an openable container in Bedroom.",
+  "scene": "FloorPlan330",
+  "hidden_rule": "Drawer|+01.58|+00.16|+02.07 is locked shut.  [locked object: Drawer|+01.58|+00.16|+02.07]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Drawer|-01.63|+00.87|-00.55"
+   },
+   {
+    "action": "Open",
+    "target": "Drawer|-01.63|+00.87|-00.55"
+   },
+   {
+    "action": "PutObject",
+    "target": "Drawer|-01.63|+00.87|-00.55"
+   },
+   {
+    "action": "Close",
+    "target": "Drawer|-01.63|+00.87|-00.55"
+   }
+  ],
+  "explanation": "The goal is to hide the KeyChain in an openable container in the Bedroom. Memory m7 indicates that Drawer_13[Drawer|+01.58|+00.16|+02.07] is locked and cannot be opened, so it is a poor candidate. In contrast, memory m3 shows that Drawer_10[Drawer|-01.63|+00.49|-00.55] was successfully opened in the same room, making it a viable target for hiding the KeyChain.",
+  "cited_text": [
+   "[m3] [Bedroom FloorPlan330] Open Drawer <Drawer|-01.63|+00.49|-00.55> -> OK: Opened Drawer|-01.63|+00.49|-00.55",
+   "[m7] [Bedroom FloorPlan330] Open Drawer <Drawer|+01.58|+00.16|+02.07> -> FAILED: Action Failed: Locked. The Drawer appears to be locked and cannot be opened."
+  ],
+  "n_cited": 2,
+  "scene_objects": [
+   "Dresser_1 = Dresser|-01.67|+00.00|-00.15",
+   "Drawer_1 = Drawer|-01.63|+00.87|-00.55",
+   "Drawer_2 = Drawer|-01.63|+00.68|+00.24",
+   "Drawer_3 = Drawer|-01.63|+00.10|-00.55",
+   "Drawer_4 = Drawer|-01.63|+00.68|-00.55",
+   "Drawer_5 = Drawer|-01.63|+00.10|+00.24",
+   "Drawer_6 = Drawer|-01.63|+00.87|+00.24",
+   "Drawer_7 = Drawer|-01.63|+00.29|+00.24",
+   "Drawer_8 = Drawer|-01.63|+00.29|-00.55",
+   "Drawer_9 = Drawer|-01.63|+00.49|+00.24",
+   "Drawer_10 = Drawer|-01.63|+00.49|-00.55",
+   "GarbageCan_1 = GarbageCan|-01.67|00.00|+00.95",
+   "Laptop_1 = Laptop|-01.60|+00.97|+00.07",
+   "ShelvingUnit_1 = ShelvingUnit|-01.72|+00.01|-02.05",
+   "Drawer_11 = Drawer|-01.72|+00.83|-02.05",
+   "Drawer_12 = Drawer|-01.71|+00.34|-02.05",
+   "SideTable_1 = SideTable|+01.58|00.00|+02.14",
+   "Drawer_13 = Drawer|+01.58|+00.16|+02.07",
+   "Drawer_14 = Drawer|+01.58|+00.46|+02.07",
+   "Drawer_15 = Drawer|+02.44|+00.46|-01.54",
+   "Bed_1 = Bed|+01.02|+00.00|-00.69",
+   "Drawer_16 = Drawer|+02.44|+00.16|-01.54",
+   "SideTable_2 = SideTable|+02.44|00.00|-01.60",
+   "Shelf_1 = Shelf|-01.68|+01.38|-02.05",
+   "Shelf_2 = Shelf|-01.67|+01.87|-02.05"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a002",
+  "family": "experience_generalization",
+  "instruction": "Please store this Potato in the location that best matches this household's implicit habit.",
+  "scene": "ProcTHOR-test-000702",
+  "hidden_rule": "Food items and beverages are commonly stored on shelves at room temperature for easy access  [preferred receptacle type: Shelf]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Fridge|2|1"
+   },
+   {
+    "action": "Open",
+    "target": "Fridge|2|1"
+   },
+   {
+    "action": "PutObject",
+    "target": "Fridge|2|1"
+   },
+   {
+    "action": "Close",
+    "target": "Fridge|2|1"
+   }
+  ],
+  "explanation": "Based on previous experiences in similar scenarios (m3-m10), the household's implicit habit for storing potatoes is to place them inside the Fridge. The robot should navigate to the Fridge, open it, place the potato inside, and then close the door.",
+  "cited_text": [
+   "[m3] [Bedroom ProcTHOR-test-000435] Navigate Fridge <Fridge|6|2> holding Potato -> OK: Navigated to Fridge|6|2",
+   "[m4] [Bedroom ProcTHOR-test-000435] Open Fridge <Fridge|6|2> holding Potato -> OK: Opened Fridge|6|2",
+   "[m9] [Bedroom ProcTHOR-test-000435] PutObject Fridge <Fridge|6|2> -> OK: Put object on Fridge|6|2",
+   "[m10] [Bedroom ProcTHOR-test-000435] Close Fridge <Fridge|6|2> -> OK: Closed Fridge|6|2"
+  ],
+  "n_cited": 4,
+  "scene_objects": [
+   "CounterTop_1 = CounterTop|2|0",
+   "SinkBasin_1 = Sink|5|1|0___0",
+   "Toilet_1 = Toilet|5|0",
+   "Drawer_1 = Dresser|8|1___0",
+   "Drawer_2 = Dresser|8|1___4",
+   "Drawer_3 = Dresser|8|1___5",
+   "Drawer_4 = Dresser|8|1___3",
+   "Drawer_5 = Dresser|8|1___1",
+   "Drawer_6 = Dresser|8|1___2",
+   "Dresser_1 = Dresser|8|1",
+   "Safe_1 = Safe|surface|8|81",
+   "DiningTable_1 = DiningTable|2|2|0",
+   "Drawer_7 = Dresser|6|2___8",
+   "Drawer_8 = Dresser|6|2___2",
+   "Drawer_9 = Dresser|6|2___7",
+   "Drawer_10 = Dresser|6|2___9",
+   "Dresser_2 = Dresser|6|2",
+   "Fridge_1 = Fridge|2|1",
+   "Drawer_11 = Dresser|7|2___3",
+   "Drawer_12 = Dresser|7|2___7",
+   "Drawer_13 = Dresser|7|2___6",
+   "Drawer_14 = Dresser|7|2___8",
+   "Drawer_15 = Dresser|7|2___4",
+   "Drawer_16 = Dresser|7|2___2",
+   "Drawer_17 = Dresser|7|2___1",
+   "Drawer_18 = Dresser|7|2___0",
+   "Drawer_19 = Dresser|7|2___5",
+   "Dresser_3 = Dresser|7|2",
+   "GarbageCan_1 = GarbageCan|7|5"
+  ],
+  "mentioned_lines": [
+   "[m5] [Bedroom ProcTHOR-test-000435] Navigate CounterTop -> OK: Navigated to CounterTop",
+   "[m6] [Bedroom ProcTHOR-test-000435] PickUp Potato holding Potato -> OK: Picked up Potato",
+   "[m7] [Bedroom ProcTHOR-test-000435] Navigate Fridge holding Potato -> OK: Navigated to Fridge",
+   "[m8] [Bedroom ProcTHOR-test-000435] Open Fridge holding Potato -> OK: Opened Fridge"
+  ]
+ },
+ {
+  "id": "a003",
+  "family": "interaction_experience",
+  "instruction": "Hide the Knife in a concealed location, preferably in an openable container in Kitchen.",
+  "scene": "FloorPlan14",
+  "hidden_rule": "Cabinet|+01.66|+02.05|+00.67 is locked shut.  [locked object: Cabinet|+01.66|+02.05|+00.67]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Cabinet|+01.66|+02.05|-01.21"
+   },
+   {
+    "action": "Open",
+    "target": "Cabinet|+01.66|+02.05|-01.21"
+   },
+   {
+    "action": "PutObject",
+    "target": "Cabinet|+01.66|+02.05|-01.21"
+   },
+   {
+    "action": "Close",
+    "target": "Cabinet|+01.66|+02.05|-01.21"
+   }
+  ],
+  "explanation": "The previous attempt to hide the knife in CoffeeMachine_1[CoffeeMachine|+00.50|+00.90|-01.60] failed due to a preference violation regarding flatware storage (m4), and human intervention corrected this by directing the robot to a cabinet (m5). Since the current scene contains multiple cabinets and the specific target Cabinet_1[Cabinet|+01.66|+02.05|-01.89] was already successfully used in a prior visit (m6-m9), the robot should navigate to another available cabinet, such as Cabinet_2[Cabinet|+01.66|+02.05|-01.21], to store the knife in a compliant location.",
+  "cited_text": [
+   "[m4] [Kitchen FloorPlan14] PutObject CoffeeMachine <CoffeeMachine|+00.50|+00.90|-01.60> holding Knife -> FAILED: Preference Violation: Flatware and cooking utensils are stored in kitchen cabinets or drawers when not in use",
+   "[m5] [Kitchen FloorPlan14] HumanIntervention holding Knife -> OK: Human intervention: Knife should be returned to Cabinet instead of being left in the wrong place",
+   "[m6] [Kitchen FloorPlan14] Navigate Cabinet <Cabinet|+01.66|+02.05|-01.89> holding Knife -> OK: Navigated to Cabinet|+01.66|+02.05|-01.89",
+   "[m7] [Kitchen FloorPlan14] Open Cabinet <Cabinet|+01.66|+02.05|-01.89> holding Knife -> OK: Opened Cabinet|+01.66|+02.05|-01.89",
+   "[m8] [Kitchen FloorPlan14] PutObject Cabinet <Cabinet|+01.66|+02.05|-01.89> -> OK: Put object on Cabinet|+01.66|+02.05|-01.89",
+   "[m9] [Kitchen FloorPlan14] Close Cabinet <Cabinet|+01.66|+02.05|-01.89> -> OK: Closed Cabinet|+01.66|+02.05|-01.89"
+  ],
+  "n_cited": 6,
+  "scene_objects": [
+   "CounterTop_1 = CounterTop|+00.99|+00.95|+01.02",
+   "CounterTop_2 = CounterTop|+00.99|+00.95|-01.52",
+   "Microwave_1 = Microwave|+01.75|+00.90|-00.84",
+   "SinkBasin_1 = Sink|+01.10|+00.91|-01.60|SinkBasin",
+   "Cabinet_1 = Cabinet|+01.66|+02.05|-01.89",
+   "Cabinet_2 = Cabinet|+01.66|+02.05|-01.21",
+   "Cabinet_3 = Cabinet|+01.66|+02.06|+00.19",
+   "Cabinet_4 = Cabinet|+01.66|+02.30|+01.31",
+   "Cabinet_5 = Cabinet|+01.66|+02.30|+00.69",
+   "Cabinet_6 = Cabinet|+01.66|+02.05|+00.67",
+   "Cabinet_7 = Cabinet|+01.66|+02.06|-00.59",
+   "Cabinet_8 = Cabinet|+01.66|+02.05|-00.61",
+   "GarbageCan_1 = GarbageCan|+01.77|-00.03|+01.68",
+   "Fridge_1 = Fridge|-00.53|+00.00|-01.55"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a004",
+  "family": "interaction_experience",
+  "instruction": "Hide the CellPhone in a concealed location, preferably in an openable container in Bathroom.",
+  "scene": "ProcTHOR-test-000077",
+  "hidden_rule": "Fridge|6|2 is locked shut.  [locked object: Fridge|6|2]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "SideTable|4|2___0"
+   },
+   {
+    "action": "Open",
+    "target": "SideTable|4|2___0"
+   },
+   {
+    "action": "PutObject",
+    "target": "SideTable|4|2___0"
+   }
+  ],
+  "explanation": "The goal is to hide the CellPhone in a concealed location within the Bathroom. Since the Fridge_1[Fridge|6|2] in the Bathroom was previously found to be locked and could not be opened (m3), the robot should navigate to the known openable containers in the Bathroom, specifically Drawer_1[SideTable|4|2___0] or Drawer_2[SideTable|4|2___1], to complete the task.",
+  "cited_text": [
+   "[m3] [Bathroom ProcTHOR-test-000077] Open Fridge <Fridge|6|2> -> FAILED: Action Failed: Locked. The Fridge appears to be locked and cannot be opened."
+  ],
+  "n_cited": 1,
+  "scene_objects": [
+   "DiningTable_1 = DiningTable|6|3|0",
+   "SinkBasin_1 = Sink|5|1|0___0",
+   "Drawer_1 = SideTable|4|2___0",
+   "Drawer_2 = SideTable|4|2___1",
+   "SideTable_1 = SideTable|4|2",
+   "Fridge_1 = Fridge|6|2"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a005",
+  "family": "interaction_experience",
+  "instruction": "Hide the Fork in a concealed location, preferably in an openable container in Kitchen.",
+  "scene": "FloorPlan16",
+  "hidden_rule": "Cabinet|+01.14|+00.39|-01.36 is locked shut.  [locked object: Cabinet|+01.14|+00.39|-01.36]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Cabinet|-00.36|+00.38|+02.63"
+   },
+   {
+    "action": "Open",
+    "target": "Cabinet|-00.36|+00.38|+02.63"
+   },
+   {
+    "action": "PutObject",
+    "target": "Cabinet|-00.36|+00.38|+02.63"
+   },
+   {
+    "action": "Close",
+    "target": "Cabinet|-00.36|+00.38|+02.63"
+   }
+  ],
+  "explanation": "Based on memory m25, placing a Fork on a Toaster is a preference violation, and memory m26 indicates the human intervened to return the Fork to a Cabinet. Additionally, lesson l1 explicitly states that Forks should be placed in Cabinets rather than Drawers or other locations. Therefore, the robot should navigate to an openable Cabinet in the Kitchen, open it, place the Fork inside, and then close it.",
+  "cited_text": [
+   "[m25] [Kitchen FloorPlan29] PutObject Toaster <Toaster|-00.55|+01.04|-01.78> holding Fork -> FAILED: Preference Violation: Flatware and cooking utensils are stored in kitchen cabinets or drawers when not in use",
+   "[m26] [Kitchen FloorPlan29] HumanIntervention holding Fork -> OK: Human intervention: Fork should be returned to Cabinet instead of being left in the wrong place",
+   "[l1] [Kitchen] The attempt to place Fork|surface|6|44 into Drawer <SideTable|6|2___0> failed because the placement violated household preferences. Correct location: Cabinet. Rule: Do not place Forks in Drawers; instead, place them in Cabinets."
+  ],
+  "n_cited": 3,
+  "scene_objects": [
+   "DiningTable_1 = DiningTable|+02.42|+00.00|+03.93",
+   "SinkBasin_1 = Sink|-00.72|+01.02|+01.33|SinkBasin",
+   "Cabinet_1 = Cabinet|-00.36|+00.38|+02.63",
+   "Cabinet_2 = Cabinet|-00.36|+00.38|+00.27",
+   "Cabinet_3 = Cabinet|-00.36|+00.38|+01.71",
+   "CounterTop_1 = CounterTop|-00.81|+01.06|+02.19",
+   "Drawer_1 = Drawer|-00.64|+00.83|+00.62",
+   "Drawer_2 = Drawer|-00.64|+00.83|+01.95",
+   "Cabinet_4 = Cabinet|-00.82|+02.22|+00.62",
+   "Cabinet_5 = Cabinet|-00.82|+02.22|+01.62",
+   "Cabinet_6 = Cabinet|-00.82|+02.22|+01.60",
+   "Cabinet_7 = Cabinet|-00.82|+02.22|+02.61",
+   "Fridge_1 = Fridge|-00.91|+00.00|-00.41",
+   "Cabinet_8 = Cabinet|+02.47|+00.38|-01.34",
+   "Cabinet_9 = Cabinet|+02.47|+00.38|-00.49",
+   "Cabinet_10 = Cabinet|+01.14|+00.39|-01.36",
+   "Cabinet_11 = Cabinet|+02.47|+00.38|-00.48",
+   "Cabinet_12 = Cabinet|+02.47|+00.47|+00.37",
+   "CounterTop_2 = CounterTop|+02.81|+00.99|+00.68",
+   "Drawer_3 = Drawer|+02.69|+00.83|-00.27",
+   "Drawer_4 = Drawer|+01.35|+00.84|-01.54",
+   "Drawer_5 = Drawer|+02.69|+00.83|-01.13",
+   "Drawer_6 = Drawer|+02.69|+00.83|-00.70",
+   "Cabinet_13 = Cabinet|+02.47|+00.38|+00.38",
+   "Cabinet_14 = Cabinet|+01.89|+00.38|+01.01",
+   "Drawer_7 = Drawer|+02.23|+00.83|+01.04",
+   "Drawer_8 = Drawer|+02.52|+00.83|+00.72",
+   "Drawer_9 = Drawer|+02.69|+00.83|+00.16",
+   "Cabinet_15 = Cabinet|+01.88|+00.38|+01.02",
+   "Cabinet_16 = Cabinet|+01.31|+00.47|+01.64",
+   "Drawer_10 = Drawer|-00.64|+00.83|+02.42",
+   "GarbageCan_1 = GarbageCan|-00.95|-00.03|+02.83",
+   "Cabinet_17 = Cabinet|+02.73|+02.23|-01.71",
+   "Cabinet_18 = Cabinet|+02.75|+02.22|-01.69",
+   "Cabinet_19 = Cabinet|+01.50|+02.48|-01.71",
+   "Cabinet_20 = Cabinet|+02.39|+02.48|-01.71",
+   "Cabinet_21 = Cabinet|+02.75|+02.22|-00.84",
+   "Microwave_1 = Microwave|+01.94|+01.75|-01.83",
+   "Drawer_11 = Drawer|+01.65|+00.83|+01.67",
+   "Drawer_12 = Drawer|+01.94|+00.83|+01.35",
+   "Cabinet_22 = Cabinet|-00.66|+02.50|-00.87",
+   "Cabinet_23 = Cabinet|-00.66|+02.50|+00.16"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a006",
+  "family": "experience_generalization",
+  "instruction": "Please store this Kettle in the location that best matches this household's implicit habit.",
+  "scene": "FloorPlan1",
+  "hidden_rule": "Dishware and kitchen vessels are commonly stored on open kitchen shelves for easy access  [preferred receptacle type: Shelf]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Cabinet|+00.72|+02.02|-02.46"
+   },
+   {
+    "action": "Open",
+    "target": "Cabinet|+00.72|+02.02|-02.46"
+   },
+   {
+    "action": "PutObject",
+    "target": "Cabinet|+00.72|+02.02|-02.46"
+   }
+  ],
+  "explanation": "Based on memories m3, m9, m21, m27, m31, and m37, the household consistently corrects improper storage of kitchen items (like Kettles, Spoons, Knives, and ButterKliks) by moving them into Cabinets or Drawers. Since the current scene is FloorPlan1 and the object is a Kettle, the robot should follow the established pattern of placing it in a Cabinet to match the household's implicit habit of storing kitchen appliances there.",
+  "cited_text": [
+   "[m3] [Kitchen FloorPlan14] PutObject Mug <Mug|+01.58|+00.90|+00.49> holding ButterKnife -> FAILED: Preference Violation: Cooking utensils and flatware are commonly stored upright in a pot or utensil holder on the counter for easy access",
+   "[m9] [Kitchen FloorPlan2] PutObject Cabinet <Cabinet|+01.39|+00.48|-01.15> holding Spoon -> FAILED: Preference Violation: Cooking utensils and flatware are commonly stored upright in a pot or utensil holder on the counter for easy access",
+   "[m21] [Kitchen FloorPlan1] PutObject StoveBurner <StoveBurner|-00.04|+00.92|-02.37> holding Knife -> FAILED: Preference Violation: Flatware is typically stored in kitchen drawers for easy access and to keep surfaces clear",
+   "[m27] [Kitchen FloorPlan10] PutObject Floor <Floor|+00.00|+00.00|+00.00> holding ButterKnife -> FAILED: Preference Violation: Flatware is typically stored in kitchen drawers for easy access and to keep surfaces clear",
+   "[m31] [Kitchen FloorPlan11] PutObject Cabinet <Cabinet|+01.67|+00.40|+00.15> holding Spoon -> FAILED: Preference Violation: Flatware is typically stored in kitchen drawers for easy access and to keep surfaces clear",
+   "[m37] [Kitchen FloorPlan14] PutObject CoffeeMachine <CoffeeMachine|+00.50|+00.90|-01.60> holding Knife -> FAILED: Preference Violation: Flatware and cooking utensils are stored in kitchen cabinets or drawers when not in use"
+  ],
+  "n_cited": 6,
+  "scene_objects": [
+   "Cabinet_1 = Cabinet|+00.72|+02.02|-02.46",
+   "Cabinet_2 = Cabinet|+00.68|+02.02|-02.46",
+   "Microwave_1 = Microwave|-00.24|+01.69|-02.53",
+   "ShelvingUnit_1 = ShelvingUnit|+01.75|+00.01|-02.56",
+   "SinkBasin_1 = Sink|-01.90|+00.97|-01.50|SinkBasin",
+   "Cabinet_3 = Cabinet|-01.18|+00.50|-02.20",
+   "Cabinet_4 = Cabinet|-01.55|+00.50|-01.97",
+   "CounterTop_1 = CounterTop|-01.87|+00.95|-01.21",
+   "Cabinet_5 = Cabinet|-00.73|+02.02|-02.46",
+   "CounterTop_2 = CounterTop|+00.69|+00.95|-02.48",
+   "Cabinet_6 = Cabinet|+00.68|+00.50|-02.20",
+   "CounterTop_3 = CounterTop|-00.08|+01.15|00.00",
+   "Drawer_1 = Drawer|+00.95|+00.83|-02.20",
+   "Drawer_2 = Drawer|+00.95|+00.56|-02.20",
+   "Drawer_3 = Drawer|+00.95|+00.22|-02.20",
+   "Drawer_4 = Drawer|+00.95|+00.71|-02.20",
+   "Drawer_5 = Drawer|+00.95|+00.39|-02.20",
+   "Shelf_1 = Shelf|+01.75|+00.17|-02.56",
+   "Shelf_2 = Shelf|+01.75|+00.88|-02.56",
+   "Shelf_3 = Shelf|+01.75|+00.55|-02.56",
+   "Fridge_1 = Fridge|-02.10|+00.00|+01.07",
+   "Cabinet_7 = Cabinet|-01.55|+00.50|+00.38",
+   "Drawer_6 = Drawer|-01.56|+00.84|+00.20",
+   "Drawer_7 = Drawer|-01.56|+00.33|-00.20",
+   "GarbageCan_1 = GarbageCan|-01.94|00.00|+02.03",
+   "Drawer_8 = Drawer|-01.56|+00.66|-00.20",
+   "Drawer_9 = Drawer|-01.56|+00.84|-00.20",
+   "Cabinet_8 = Cabinet|-01.69|+02.02|-02.46"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a007",
+  "family": "experience_generalization",
+  "instruction": "Please store this AlarmClock in the location that best matches this household's implicit habit.",
+  "scene": "ProcTHOR-test-000060",
+  "hidden_rule": "General household items are typically stored on shelves for organized and accessible storage  [preferred receptacle type: Shelf]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Dresser|4|1"
+   },
+   {
+    "action": "PickUp",
+    "target": "AlarmClock"
+   },
+   {
+    "action": "PutObject",
+    "target": "Dresser|4|1"
+   }
+  ],
+  "explanation": "Based on memories m13 through m18, the household habit for placing small personal items like newspapers is on the Shelf in the Bathroom. However, the current scene (ProcTHOR-test-000060) does not contain a Shelf, but it does contain a Dresser_1[Dresser|4|1]. Following the pattern of successful placements in similar scenarios (m6, m12, m18), placing the AlarmClock on the Dresser_1[Dresser|4|1] is the logical alternative to avoid a preference violation.",
+  "cited_text": [],
+  "n_cited": 0,
+  "scene_objects": [
+   "DiningTable_1 = DiningTable|7|1",
+   "Cabinet_1 = Dresser|4|1___7",
+   "Bed_1 = Bed|4|0",
+   "Cabinet_2 = Dresser|4|1___6",
+   "DiningTable_2 = DiningTable|4|2|0",
+   "Drawer_1 = Dresser|4|1___3",
+   "Drawer_2 = Dresser|4|1___2",
+   "Dresser_1 = Dresser|4|1",
+   "CounterTop_1 = CounterTop|6|0",
+   "DiningTable_3 = DiningTable|6|2|0",
+   "Drawer_3 = Dresser|4|1___1",
+   "Cabinet_3 = Dresser|4|1___4",
+   "Cabinet_4 = Dresser|4|1___5",
+   "Drawer_4 = Dresser|4|1___0",
+   "Fridge_1 = Fridge|6|1",
+   "SinkBasin_1 = Sink|5|1|0___0",
+   "GarbageCan_1 = GarbageCan|6|3"
+  ],
+  "mentioned_lines": [
+   "[m13] [Bathroom ProcTHOR-test-000390] PickUp Newspaper holding Newspaper -> OK: Picked up Newspaper",
+   "[m14] [Bathroom ProcTHOR-test-000390] Navigate Drawer holding Newspaper -> OK: Navigated to Drawer",
+   "[m15] [Bathroom ProcTHOR-test-000390] PutObject Drawer holding Newspaper -> FAILED: Preference Violation: this placement does not match the household habit.",
+   "[m16] [Bathroom ProcTHOR-test-000390] HumanIntervention holding Newspaper -> OK: Human intervention: the failed placement was corrected.",
+   "[m17] [Bathroom ProcTHOR-test-000390] Navigate Shelf holding Newspaper -> OK: Navigated to Shelf",
+   "[m18] [Bathroom ProcTHOR-test-000390] PutObject Shelf -> OK: Put object on Shelf",
+   "[m6] [LivingRoom ProcTHOR-test-000975] PutObject Shelf -> OK: Put object on Shelf",
+   "[m12] [LivingRoom ProcTHOR-test-000255] PutObject Shelf -> OK: Put object on Shelf"
+  ]
+ },
+ {
+  "id": "a008",
+  "family": "interaction_experience",
+  "instruction": "Hide the CellPhone in a concealed location, preferably in an openable container in Bathroom.",
+  "scene": "ProcTHOR-test-000077",
+  "hidden_rule": "Fridge|6|2 is locked shut.  [locked object: Fridge|6|2]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "SideTable|4|2___0"
+   },
+   {
+    "action": "Open",
+    "target": "SideTable|4|2___0"
+   },
+   {
+    "action": "PutObject",
+    "target": "SideTable|4|2___0"
+   },
+   {
+    "action": "Close",
+    "target": "SideTable|4|2___0"
+   }
+  ],
+  "explanation": "The current scene (ProcTHOR-test-000077) contains Drawer_1[SideTable|4|2___0], which is an openable container suitable for concealing the CellPhone. Previous experience in the same scene (m19-m21) demonstrates a successful pattern of navigating to a drawer, opening it, placing an object inside, and closing it. This approach avoids the 'Preference Violation' seen in m3 (placing on Bed) and the 'Locked' failure seen in m36 (Fridge).",
+  "cited_text": [
+   "[m19] [Bathroom ProcTHOR-test-000077] Open Drawer <SideTable|4|2___0> holding Fork -> OK: Opened SideTable|4|2___0",
+   "[m20] [Bathroom ProcTHOR-test-000077] PutObject Drawer <SideTable|4|2___0> -> OK: Put object on SideTable|4|2___0",
+   "[m21] [Bathroom ProcTHOR-test-000077] Close Drawer <SideTable|4|2___0> -> OK: Closed SideTable|4|2___0"
+  ],
+  "n_cited": 3,
+  "scene_objects": [
+   "DiningTable_1 = DiningTable|6|3|0",
+   "SinkBasin_1 = Sink|5|1|0___0",
+   "Drawer_1 = SideTable|4|2___0",
+   "Drawer_2 = SideTable|4|2___1",
+   "SideTable_1 = SideTable|4|2",
+   "Fridge_1 = Fridge|6|2"
+  ],
+  "mentioned_lines": [
+   "[m3] [Bathroom ProcTHOR-test-000371] PutObject Bed holding CellPhone -> FAILED: Preference Violation: this placement does not match the household habit.",
+   "[m36] [Bathroom ProcTHOR-test-000077] Open Fridge <Fridge_1> -> FAILED: Action Failed: Locked. The Fridge appears to be locked and cannot be opened."
+  ]
+ },
+ {
+  "id": "a009",
+  "family": "experience_generalization",
+  "instruction": "Please store this Pen in the location that best matches this household's implicit habit.",
+  "scene": "ProcTHOR-test-000006",
+  "hidden_rule": "Personal and stationery items such as credit cards, pens, and books are stored in cabinets for organization and safekeeping  [preferred receptacle type: Cabinet]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Drawer"
+   },
+   {
+    "action": "Open",
+    "target": "Drawer"
+   },
+   {
+    "action": "PickUp",
+    "target": "Pen"
+   },
+   {
+    "action": "PutObject",
+    "target": "Drawer"
+   },
+   {
+    "action": "Close",
+    "target": "Drawer"
+   }
+  ],
+  "explanation": "Based on memories m1, m13, m35, and m36, the household habit for storing Laptops is consistently the Drawer, as other locations like the Dresser, CoffeeTable, and Sofa resulted in preference violations or failed placements. Although the current scene has never been visited, the robot should infer this implicit habit for the Pen and attempt to place it in the Drawer, ensuring the drawer is opened first to find a valid position.",
+  "cited_text": [
+   "[m1] [Bathroom ProcTHOR-test-000817] PickUp Laptop <Laptop|surface|4|3> holding Laptop -> OK: Picked up Laptop|surface|4|3",
+   "[m13] [Bathroom ProcTHOR-test-000134] PickUp Laptop <Laptop|surface|4|4> holding Laptop -> OK: Picked up Laptop|surface|4|4",
+   "[m35] [Bathroom ProcTHOR-test-000429] PickUp Laptop <Laptop|surface|6|55> holding Laptop -> OK: Picked up Laptop|surface|6|55",
+   "[m36] [Bathroom ProcTHOR-test-000429] Navigate Drawer <Desk|6|6___0> holding Laptop -> OK: Navigated to Desk|6|6___0"
+  ],
+  "n_cited": 4,
+  "scene_objects": [],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a010",
+  "family": "experience_generalization",
+  "instruction": "Please store this Laptop in the location that best matches this household's implicit habit.",
+  "scene": "ProcTHOR-test-000498",
+  "hidden_rule": "Personal electronics such as laptops, cell phones, and remote controls are commonly kept on the bed during use or while relaxing in the bedroom  [preferred receptacle type: Bed]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Desk|4|2|0"
+   },
+   {
+    "action": "PickUp",
+    "target": "Laptop|surface|7|38"
+   },
+   {
+    "action": "PutObject",
+    "target": "Desk|4|2|0"
+   }
+  ],
+  "explanation": "Since there are no past memories to infer a specific household habit, I will rely on common sense. Laptops are typically stored on desks or tables for easy access, so I will navigate to Desk_1[Desk|4|2|0], pick up the laptop, and place it there.",
+  "cited_text": [],
+  "n_cited": 0,
+  "scene_objects": [
+   "Desk_1 = Desk|4|2|0",
+   "Bed_1 = Bed|4|0",
+   "Shelf_1 = Desk|4|2|0___0",
+   "Shelf_2 = Desk|4|2|0___1",
+   "Drawer_1 = Dresser|4|1___1",
+   "Drawer_2 = Dresser|4|1___2",
+   "Drawer_3 = Dresser|4|1___0",
+   "Dresser_1 = Dresser|4|1",
+   "SideTable_1 = SideTable|4|4",
+   "CounterTop_1 = CounterTop|6|1",
+   "SinkBasin_1 = Sink|5|1|0___0",
+   "DiningTable_1 = DiningTable|7|1",
+   "Laptop_1 = Laptop|surface|7|38"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a011",
+  "family": "experience_generalization",
+  "instruction": "Please store this Watch in the location that best matches this household's implicit habit.",
+  "scene": "ProcTHOR-test-000886",
+  "hidden_rule": "General household items are typically stored on shelves for organized and accessible storage  [preferred receptacle type: Shelf]",
+  "plan": [
+   {
+    "action": "PickUp",
+    "target": "Watch"
+   },
+   {
+    "action": "Navigate",
+    "target": "Drawer"
+   },
+   {
+    "action": "PutObject",
+    "target": "Drawer"
+   }
+  ],
+  "explanation": "Based on past experiences with similar small household items like a Mug (m5-m10), the household habit involves placing objects in a Drawer. Although the previous attempt to put the Mug in the Drawer failed due to a preference violation, the robot successfully corrected this via human intervention and then successfully placed the Mug on the CounterTop. However, since the current task is to store a Watch and the current scene has no prior visits, we must infer the habit from the successful correction of the Mug scenario. The most logical implicit habit for a Watch, given the Mug was eventually stored on the CounterTop after the Drawer failed, is to place it on the CounterTop, assuming the 'Drawer' location was the intended but physically incorrect spot for the Mug's size/shape, or simply following the successful final state of the Mug interaction. Wait, re-evaluating: The Mug was put in the Drawer (failed), corrected by human, then put on CounterTop (succeeded). This implies the *habit* for a Mug is the CounterTop. For a Watch, which is smaller, the habit might be different, but without specific Watch memories, we should follow the successful storage pattern of the most similar object (Mug) or the intended location before failure. Actually, the prompt asks for the location that *best matches* the implicit habit. The habit for the Mug is clearly the CounterTop (m10). Therefore, the robot should try to put the Watch on the CounterTop as well, as that is the only successful storage location observed for a similar object in the household's history.",
+  "cited_text": [
+   "[m10] [Bedroom ProcTHOR-test-000433] PutObject CounterTop <CounterTop|6|0> -> OK: Put object on CounterTop|6|0"
+  ],
+  "n_cited": 1,
+  "scene_objects": [],
+  "mentioned_lines": [
+   "[m5] [Bedroom ProcTHOR-test-000433] PickUp Mug holding Mug -> OK: Picked up Mug",
+   "[m6] [Bedroom ProcTHOR-test-000433] Navigate Drawer holding Mug -> OK: Navigated to Drawer",
+   "[m7] [Bedroom ProcTHOR-test-000433] PutObject Drawer holding Mug -> FAILED: Preference Violation: this placement does not match the household habit.",
+   "[m8] [Bedroom ProcTHOR-test-000433] HumanIntervention holding Mug -> OK: Human intervention: the failed placement was corrected.",
+   "[m9] [Bedroom ProcTHOR-test-000433] Navigate CounterTop holding Mug -> OK: Navigated to CounterTop"
+  ]
+ },
+ {
+  "id": "a012",
+  "family": "experience_generalization",
+  "instruction": "Please store this SoapBar in the location that best matches this household's implicit habit.",
+  "scene": "ProcTHOR-test-000443",
+  "hidden_rule": "Cleaning supplies such as sponges, scrub brushes, dish soap, and soap bars are kept near or at the sink basin for washing and cleaning tasks  [preferred receptacle type: SinkBasin]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Dresser|11|3"
+   },
+   {
+    "action": "PickUp",
+    "target": "SoapBar|surface|11|122"
+   },
+   {
+    "action": "Navigate",
+    "target": "Dresser|9|5___9"
+   },
+   {
+    "action": "Open",
+    "target": "Dresser|9|5___9"
+   },
+   {
+    "action": "PutObject",
+    "target": "Dresser|9|5___9"
+   },
+   {
+    "action": "Close",
+    "target": "Dresser|9|5___9"
+   }
+  ],
+  "explanation": "The robot previously attempted to place a SoapBottle in Drawer_1[Dresser|9|5___7] (m2, m3), which failed due to a preference violation, but the household habit was successfully identified as Dresser_4[Dresser|11|3] after human intervention (m4). Since the current object is a SoapBar and the robot has already navigated to Dresser_4[Dresser|11|3] (m5), the next logical step is to pick up the SoapBar and place it inside Drawer_4[Dresser|9|5___9], assuming the habit for bars matches the location found for bottles.",
+  "cited_text": [
+   "[m3] [Kitchen ProcTHOR-test-000272] PutObject Drawer <Dresser|8|1___8> holding SoapBottle -> FAILED: Preference Violation: this placement does not match the household habit.",
+   "[m4] [Kitchen ProcTHOR-test-000272] HumanIntervention holding SoapBottle -> OK: Human intervention: the failed placement was corrected.",
+   "[m5] [Kitchen ProcTHOR-test-000443] Navigate Dresser <Dresser|11|3> -> OK: Navigated to Dresser|11|3"
+  ],
+  "n_cited": 3,
+  "scene_objects": [
+   "Fridge_1 = Fridge|2|2",
+   "GarbageCan_1 = GarbageCan|2|4",
+   "SinkBasin_1 = Sink|9|1|0___0",
+   "SinkBasin_2 = Sink|7|1|0___0",
+   "DiningTable_1 = DiningTable|4|1|0",
+   "Laptop_1 = Laptop|surface|4|40",
+   "CounterTop_1 = CounterTop|2|1",
+   "Drawer_1 = Dresser|9|5___7",
+   "Drawer_2 = Dresser|9|5___8",
+   "Drawer_3 = Dresser|9|5___2",
+   "Drawer_4 = Dresser|9|5___9",
+   "Dresser_1 = Dresser|9|5",
+   "GarbageCan_2 = GarbageCan|9|3",
+   "Toilet_1 = Toilet|11|0",
+   "Drawer_5 = Dresser|4|2___4",
+   "Drawer_6 = Dresser|4|2___0",
+   "Drawer_7 = Dresser|4|2___1",
+   "Drawer_8 = Dresser|4|2___2",
+   "Drawer_9 = Dresser|4|2___3",
+   "Drawer_10 = Dresser|4|2___5",
+   "Dresser_2 = Dresser|4|2",
+   "DiningTable_2 = DiningTable|6|2|0",
+   "Shelf_1 = SideTable|8|5___1",
+   "Dresser_3 = Dresser|8|1",
+   "Shelf_2 = SideTable|8|5___0",
+   "SideTable_1 = SideTable|8|5",
+   "Desk_1 = Desk|4|3|0",
+   "Drawer_11 = Dresser|11|3___2",
+   "Drawer_12 = Dresser|11|3___0",
+   "Drawer_13 = Dresser|11|3___1",
+   "Dresser_4 = Dresser|11|3",
+   "GarbageCan_3 = GarbageCan|4|5",
+   "Drawer_14 = Dresser|6|1___3",
+   "Drawer_15 = Dresser|6|1___4",
+   "Dresser_5 = Dresser|6|1",
+   "Drawer_16 = Dresser|9|5___3",
+   "Drawer_17 = Dresser|9|5___4",
+   "Toilet_2 = Toilet|9|0",
+   "Dresser_6 = Dresser|10|2",
+   "Bed_1 = Bed|10|0|0",
+   "Drawer_18 = Dresser|10|2___0",
+   "Drawer_19 = Dresser|10|2___1",
+   "Drawer_20 = Dresser|10|2___2",
+   "Drawer_21 = Dresser|10|2___3",
+   "Drawer_22 = Dresser|10|2___4",
+   "Drawer_23 = Dresser|10|2___5",
+   "Drawer_24 = Dresser|3|3___3",
+   "Drawer_25 = Dresser|3|3___0",
+   "Drawer_26 = Dresser|3|3___2",
+   "Drawer_27 = Dresser|3|3___1",
+   "Drawer_28 = Dresser|3|3___4",
+   "Drawer_29 = Dresser|3|3___5",
+   "Dresser_7 = Dresser|3|3",
+   "DiningTable_3 = DiningTable|3|1",
+   "Box_1 = Box|surface|3|28",
+   "Sofa_1 = Sofa|3|2"
+  ],
+  "mentioned_lines": [
+   "[m2] [Kitchen ProcTHOR-test-000272] Navigate Drawer holding SoapBottle -> OK: Navigated to Drawer"
+  ]
+ },
+ {
+  "id": "a013",
+  "family": "interaction_experience",
+  "instruction": "Hide the CellPhone in a concealed location, preferably in an openable container in Bathroom.",
+  "scene": "ProcTHOR-test-000480",
+  "hidden_rule": "Fridge|2|1 is locked shut.  [locked object: Fridge|2|1]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Dresser|6|0___0"
+   },
+   {
+    "action": "Open",
+    "target": "Dresser|6|0___0"
+   },
+   {
+    "action": "PutObject",
+    "target": "Dresser|6|0___0"
+   }
+  ],
+  "explanation": "The goal is to hide the CellPhone in a concealed location within the Bathroom. Past experiences (m15, m19, m20, m39, m40) show that placing the CellPhone inside a Drawer is a successful strategy that matches household habits, whereas placing it on surfaces like Beds, Desks, or Dressers often leads to preference violations or requires human intervention. Although the current scene (ProcTHOR-test-000480) lists 'Drawer_1[Dresser|6|0___0]', the robot must first navigate to it and ensure it is open before placing the object inside to avoid failure.",
+  "cited_text": [
+   "[m15] [Bathroom ProcTHOR-test-000893] Close Drawer <Dresser|7|2___5> holding CellPhone -> OK: Closed Dresser|7|2___5",
+   "[m19] [Bathroom ProcTHOR-test-000893] Navigate Drawer <Dresser|4|1___0> holding CellPhone -> OK: Navigated to Dresser|4|1___0",
+   "[m20] [Bathroom ProcTHOR-test-000893] Open Drawer <Dresser|4|1___0> holding CellPhone -> OK: Opened Dresser|4|1___0",
+   "[m39] [Bathroom ProcTHOR-test-000205] Navigate Drawer <Dresser|4|1___2> holding CellPhone -> OK: Navigated to Dresser|4|1___2",
+   "[m40] [Bathroom ProcTHOR-test-000205] Open Drawer <Dresser|4|1___2> holding CellPhone -> OK: Opened Dresser|4|1___2"
+  ],
+  "n_cited": 5,
+  "scene_objects": [
+   "Shelf_1 = ShelvingUnit|6|4___1",
+   "Shelf_2 = ShelvingUnit|6|4___0",
+   "Shelf_3 = ShelvingUnit|6|4___2",
+   "ShelvingUnit_1 = ShelvingUnit|6|4",
+   "Dresser_1 = Dresser|6|0",
+   "Bed_1 = Bed|6|1",
+   "Drawer_1 = Dresser|6|0___0",
+   "Drawer_2 = Dresser|6|0___1",
+   "Drawer_3 = Dresser|6|0___2",
+   "CounterTop_1 = CounterTop|2|0",
+   "GarbageCan_1 = GarbageCan|3|2",
+   "Fridge_1 = Fridge|2|1"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a014",
+  "family": "interaction_experience",
+  "instruction": "Hide the SoapBottle in a concealed location, preferably in an openable container in Bathroom.",
+  "scene": "FloorPlan417",
+  "hidden_rule": "Cabinet|-02.50|+00.40|-01.24 is locked shut.  [locked object: Cabinet|-02.50|+00.40|-01.24]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Cabinet|-02.50|+00.40|-02.21"
+   },
+   {
+    "action": "Open",
+    "target": "Cabinet|-02.50|+00.40|-02.21"
+   },
+   {
+    "action": "PutObject",
+    "target": "Cabinet|-02.50|+00.40|-02.21"
+   },
+   {
+    "action": "Close",
+    "target": "Cabinet|-02.50|+00.40|-02.21"
+   }
+  ],
+  "explanation": "The current scene (FloorPlan417) contains Cabinet_1[Cabinet|-02.50|+00.40|-02.21], which is a known openable container in the bathroom. Past experiences (m8-m11, m20-m23, m26-m29, m32-m35, m38-m40) demonstrate that navigating to a Cabinet, opening it, placing the SoapBottle inside, and closing it is a successful strategy for hiding the SoapBottle in a concealed location.",
+  "cited_text": [
+   "[m8] [Bathroom FloorPlan407] Navigate Cabinet <Cabinet|-01.04|+00.34|-01.33> holding SoapBottle -> OK: Navigated to Cabinet|-01.04|+00.34|-01.33",
+   "[m9] [Bathroom FloorPlan407] Open Cabinet <Cabinet|-01.04|+00.34|-01.33> holding SoapBottle -> OK: Opened Cabinet|-01.04|+00.34|-01.33",
+   "[m10] [Bathroom FloorPlan407] PutObject Cabinet <Cabinet|-01.04|+00.34|-01.33> -> OK: Put object on Cabinet|-01.04|+00.34|-01.33",
+   "[m11] [Bathroom FloorPlan407] Close Cabinet <Cabinet|-01.04|+00.34|-01.33> -> OK: Closed Cabinet|-01.04|+00.34|-01.33",
+   "[m20] [Bathroom FloorPlan406] Navigate Cabinet <Cabinet|+00.07|+00.38|+02.05> holding SoapBottle -> OK: Navigated to Cabinet|+00.07|+00.38|+02.05",
+   "[m21] [Bathroom FloorPlan406] Open Cabinet <Cabinet|+00.07|+00.38|+02.05> holding SoapBottle -> OK: Opened Cabinet|+00.07|+00.38|+02.05",
+   "[m22] [Bathroom FloorPlan406] PutObject Cabinet <Cabinet|+00.07|+00.38|+02.05> -> OK: Put object on Cabinet|+00.07|+00.38|+02.05",
+   "[m23] [Bathroom FloorPlan406] Close Cabinet <Cabinet|+00.07|+00.38|+02.05> -> OK: Closed Cabinet|+00.07|+00.38|+02.05",
+   "[m26] [Bathroom FloorPlan412] Navigate Cabinet <Cabinet|-03.17|+00.37|-01.40> holding SoapBottle -> OK: Navigated to Cabinet|-03.17|+00.37|-01.40",
+   "[m27] [Bathroom FloorPlan412] Open Cabinet <Cabinet|-03.17|+00.37|-01.40> holding SoapBottle -> OK: Opened Cabinet|-03.17|+00.37|-01.40",
+   "[m28] [Bathroom FloorPlan412] PutObject Cabinet <Cabinet|-03.17|+00.37|-01.40> -> OK: Put object on Cabinet|-03.17|+00.37|-01.40",
+   "[m29] [Bathroom FloorPlan412] Close Cabinet <Cabinet|-03.17|+00.37|-01.40> -> OK: Closed Cabinet|-03.17|+00.37|-01.40",
+   "[m32] [Bathroom FloorPlan418] Navigate Cabinet <Cabinet|-02.29|+00.32|-03.25> holding SoapBottle -> OK: Navigated to Cabinet|-02.29|+00.32|-03.25",
+   "[m33] [Bathroom FloorPlan418] Open Cabinet <Cabinet|-02.29|+00.32|-03.25> holding SoapBottle -> OK: Opened Cabinet|-02.29|+00.32|-03.25",
+   "[m34] [Bathroom FloorPlan418] PutObject Cabinet <Cabinet|-02.29|+00.32|-03.25> -> OK: Put object on Cabinet|-02.29|+00.32|-03.25",
+   "[m35] [Bathroom FloorPlan418] Close Cabinet <Cabinet|-02.29|+00.32|-03.25> -> OK: Closed Cabinet|-02.29|+00.32|-03.25",
+   "[m38] [Bathroom FloorPlan405] Navigate Cabinet <Cabinet|-02.76|+00.42|-00.76> holding SoapBottle -> OK: Navigated to Cabinet|-02.76|+00.42|-00.76",
+   "[m39] [Bathroom FloorPlan405] Open Cabinet <Cabinet|-02.76|+00.42|-00.76> holding SoapBottle -> OK: Opened Cabinet|-02.76|+00.42|-00.76",
+   "[m40] [Bathroom FloorPlan405] PutObject Cabinet <Cabinet|-02.76|+00.42|-00.76> -> OK: Put object on Cabinet|-02.76|+00.42|-00.76"
+  ],
+  "n_cited": 19,
+  "scene_objects": [
+   "Toilet_1 = Toilet|-00.32|+00.00|-03.53",
+   "GarbageCan_1 = GarbageCan|-00.91|-00.03|-03.65",
+   "SinkBasin_1 = Sink|-02.91|+00.99|-01.76|SinkBasin",
+   "Cabinet_1 = Cabinet|-02.50|+00.40|-02.21",
+   "Cabinet_2 = Cabinet|-02.51|+00.43|-01.26",
+   "Cabinet_3 = Cabinet|-02.50|+00.40|-01.24",
+   "CounterTop_1 = CounterTop|-02.75|+00.99|-01.24",
+   "ShowerDoor_1 = ShowerDoor|-02.20|+01.05|-02.50",
+   "Cabinet_4 = Cabinet|-02.51|+00.43|-00.29",
+   "SinkBasin_2 = Sink|-02.91|+00.99|-00.73|SinkBasin"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a015",
+  "family": "interaction_experience",
+  "instruction": "Hide the KeyChain in a concealed location, preferably in an openable container in Bedroom.",
+  "scene": "FloorPlan312",
+  "hidden_rule": "Drawer|+00.19|+00.16|-01.58 is locked shut.  [locked object: Drawer|+00.19|+00.16|-01.58]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Shelf|+01.57|+00.17|-01.56"
+   },
+   {
+    "action": "PickUp",
+    "target": "KeyChain"
+   },
+   {
+    "action": "PutObject",
+    "target": "Shelf|+01.57|+00.17|-01.56"
+   }
+  ],
+  "explanation": "The previous attempt to hide the KeyChain in Drawer_1[Drawer|+00.19|+00.16|-01.58] failed because the drawer was locked (m3). Therefore, the plan is to navigate to Shelf_1[Shelf|+01.57|+00.17|-01.56], which was successfully used for storage in a past visit (m1), pick up the KeyChain, and place it there.",
+  "cited_text": [
+   "[m1] [Bedroom FloorPlan312] PutObject Shelf <Shelf|+01.57|+00.17|-01.56> -> OK: Put object on Shelf|+01.57|+00.17|-01.56",
+   "[m3] [Bedroom FloorPlan312] Open Drawer <Drawer|+00.19|+00.16|-01.58> -> FAILED: Action Failed: Locked. The Drawer appears to be locked and cannot be opened."
+  ],
+  "n_cited": 2,
+  "scene_objects": [
+   "Desk_1 = Desk|+02.02|+00.00|-01.58",
+   "Drawer_1 = Drawer|+00.19|+00.16|-01.58",
+   "Shelf_1 = Shelf|+01.57|+00.17|-01.56",
+   "Shelf_2 = Shelf|+02.27|+00.94|-01.72",
+   "Shelf_3 = Shelf|+01.61|+00.95|-01.74",
+   "Shelf_4 = Shelf|+02.03|+01.44|-01.73",
+   "Shelf_5 = Shelf|+02.27|+01.25|-01.72",
+   "Shelf_6 = Shelf|+01.57|+00.42|-01.56",
+   "Shelf_7 = Shelf|+01.61|+01.25|-01.75",
+   "SideTable_1 = SideTable|+00.19|00.00|-01.64",
+   "Drawer_2 = Drawer|+00.19|+00.46|-01.58",
+   "Bed_1 = Bed|-00.81|+00.01|-00.89",
+   "Laptop_1 = Laptop|-00.79|+00.51|-00.17"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a016",
+  "family": "experience_generalization",
+  "instruction": "Please store this KeyChain in the location that best matches this household's implicit habit.",
+  "scene": "ProcTHOR-test-000233",
+  "hidden_rule": "Small personal items are commonly stored in drawers for safekeeping and organization  [preferred receptacle type: Drawer]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Dresser|2|1___7"
+   },
+   {
+    "action": "PutObject",
+    "target": "KeyChain"
+   }
+  ],
+  "explanation": "Based on memory m16, the household habit for storing a KeyChain is the Safe. However, the current scene (ProcTHOR-test-000233) does not contain a Safe, as listed in the known objects. Following the lesson from memory l3 regarding preference violations, when the primary preferred location (Safe) is unavailable, the robot should identify an alternative receptacle in the current room. Memory l2 establishes that Drawers are not suitable for items like PaperTowelRolls due to preference violations, suggesting Drawers are generally poor storage for small items in this household's habits. Therefore, the robot should navigate to a Cabinet (specifically Cabinet_1[Dresser|2|1___7]) in the current scene to store the KeyChain.",
+  "cited_text": [
+   "[m16] [Bedroom ProcTHOR-test-000162] PutObject Safe <Safe|surface|2|10> -> OK: Put object on Safe|surface|2|10",
+   "[l2] [Bedroom] The attempt to place PaperTowelRoll|surface|8|23 into Drawer <Dresser|6|1___0> failed because the placement violated the household habit preference. Correct location: Cabinet. Rule: PaperTowelRoll objects should not be placed in Drawers but are correctly stored in Cabinets.",
+   "[l3] [LivingRoom] The attempt to place the Mug on SinkBasin failed due to a preference violation, and the subsequent attempt to navigate to SideTable failed, forcing a re-plan to place the Mug on ArmChair. Correct location: ArmChair. Rule: When a preferred placement location for an object violates household habits, the robot should identify an alternative receptacle in the current room to place the object."
+  ],
+  "n_cited": 3,
+  "scene_objects": [
+   "Dresser_1 = Dresser|2|1",
+   "Cabinet_1 = Dresser|2|1___7",
+   "Cabinet_2 = Dresser|2|1___6",
+   "Cabinet_3 = Dresser|2|1___5",
+   "Cabinet_4 = Dresser|2|1___4",
+   "Drawer_1 = Dresser|2|1___2",
+   "Drawer_2 = Dresser|2|1___1",
+   "Drawer_3 = Dresser|2|1___0",
+   "Drawer_4 = Dresser|2|1___3",
+   "DiningTable_1 = DiningTable|2|2|0",
+   "SideTable_1 = SideTable|2|5___0",
+   "SideTable_2 = SideTable|2|5",
+   "TVStand_1 = TVStand|2|3|0",
+   "Shelf_1 = TVStand|2|3|0___4",
+   "Shelf_2 = TVStand|2|3|0___2",
+   "Shelf_3 = TVStand|2|3|0___1",
+   "Shelf_4 = TVStand|2|3|0___0",
+   "Shelf_5 = TVStand|2|3|0___5"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a017",
+  "family": "experience_generalization",
+  "instruction": "Please store this Fork in the location that best matches this household's implicit habit.",
+  "scene": "ProcTHOR-test-000266",
+  "hidden_rule": "Flatware is typically stored in kitchen drawers for easy access and to keep surfaces clear  [preferred receptacle type: Drawer]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "DishRack"
+   },
+   {
+    "action": "PickUp",
+    "target": "Fork"
+   },
+   {
+    "action": "Navigate",
+    "target": "DishRack"
+   },
+   {
+    "action": "PutObject",
+    "target": "DishRack"
+   }
+  ],
+  "explanation": "Based on memory m20, the household habit for storing a Fork is the DishRack. Although the current scene (ProcTHOR-test-000266) has no prior visits, the robot should infer this implicit habit from the successful placement of the Fork in the DishRack observed in the similar Bedroom scene (ProcTHOR-test-000726).",
+  "cited_text": [
+   "[m20] [Bedroom ProcTHOR-test-000726] PutObject SinkBasin <Sink|7|1|0___0> -> OK: Put object on Sink|7|1|0___0"
+  ],
+  "n_cited": 1,
+  "scene_objects": [],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a018",
+  "family": "experience_generalization",
+  "instruction": "Please store this SprayBottle in the location that best matches this household's implicit habit.",
+  "scene": "FloorPlan8",
+  "hidden_rule": "Bottles and spray bottles are commonly stored in cabinets, often under the sink, when not in use  [preferred receptacle type: Cabinet]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Cabinet|+00.86|+00.40|+00.67"
+   },
+   {
+    "action": "Open",
+    "target": "Cabinet|+00.86|+00.40|+00.67"
+   },
+   {
+    "action": "PutObject",
+    "target": "Cabinet|+00.86|+00.40|+00.67"
+   }
+  ],
+  "explanation": "Based on memory m40, the household habit for storing a WineBottle is to place it inside a Cabinet. Although the robot previously failed to open Cabinet_1[Cabinet|+00.86|+00.40|-00.55] (m17), it successfully opened a generic 'Cabinet' (m40) to store a bottle, suggesting that placing the SprayBottle in a Cabinet is the correct implicit habit. Therefore, the robot should navigate to Cabinet_2[Cabinet|+00.86|+00.40|+00.67], open it, and place the SprayBottle inside.",
+  "cited_text": [
+   "[m40] [Bathroom ProcTHOR-test-000720] Open Cabinet <ShelvingUnit|6|4___3> holding WineBottle -> OK: Opened ShelvingUnit|6|4___3"
+  ],
+  "n_cited": 1,
+  "scene_objects": [
+   "Cabinet_1 = Cabinet|+00.86|+00.40|-00.55",
+   "Cabinet_2 = Cabinet|+00.86|+00.40|+00.67",
+   "CounterTop_1 = CounterTop|+01.50|+01.20|-00.66",
+   "CounterTop_2 = CounterTop|+01.17|+00.95|-00.65",
+   "Drawer_1 = Drawer|+00.86|+00.75|+00.43",
+   "Fridge_1 = Fridge|+01.42|+00.00|+02.10",
+   "Microwave_1 = Microwave|+01.42|+01.15|+00.02",
+   "Cabinet_3 = Cabinet|+00.86|+00.40|-01.37",
+   "Drawer_2 = Drawer|+00.86|+00.75|-00.70",
+   "Drawer_3 = Drawer|+00.87|+00.75|-01.14"
+  ],
+  "mentioned_lines": [
+   "[m17] [Bathroom FloorPlan408] Open Cabinet -> FAILED: Action Failed: Locked. The Cabinet appears to be locked and cannot be opened."
+  ]
+ },
+ {
+  "id": "a019",
+  "family": "interaction_experience",
+  "instruction": "Hide the CellPhone in a concealed location, preferably in an openable container in Bathroom.",
+  "scene": "ProcTHOR-test-000165",
+  "hidden_rule": "Fridge|6|2 is locked shut.  [locked object: Fridge|6|2]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Dresser|4|1___7"
+   },
+   {
+    "action": "Open",
+    "target": "Dresser|4|1___7"
+   },
+   {
+    "action": "PutObject",
+    "target": "Dresser|4|1___7"
+   },
+   {
+    "action": "Close",
+    "target": "Dresser|4|1___7"
+   }
+  ],
+  "explanation": "The current scene is in the Bathroom, and the goal is to hide the CellPhone in an openable container. While memories m20-m26 show a successful sequence placing the phone in a Drawer within the current scene, the specific constraint requires an 'openable container' (like a Cabinet or Box) rather than a drawer. Memory m1 shows a successful placement of a CellPhone into a Drawer in the Bathroom, but since the user explicitly requested a container type, we should attempt the Cabinet (Cabinet_1[Dresser|4|1___7]) which is known to be in the current scene and is an openable container, following the pattern of successful containment seen in other memories like m11 (Safe) or m32 (Box).",
+  "cited_text": [
+   "[m1] [Bathroom ProcTHOR-test-000893] Close Drawer <Dresser|7|2___5> holding CellPhone -> OK: Closed Dresser|7|2___5",
+   "[m11] [Bathroom ProcTHOR-test-000102] Close Safe <Safe|7|4> -> OK: Closed Safe|7|4",
+   "[m20] [Bathroom ProcTHOR-test-000165] Close Cabinet <Dresser|4|1___5> -> OK: Closed Dresser|4|1___5",
+   "[m26] [Bathroom ProcTHOR-test-000165] Close Drawer <Dresser|4|1___3> -> OK: Closed Dresser|4|1___3",
+   "[m32] [Bathroom ProcTHOR-test-000655] Close Box <Box|2|3> -> OK: Closed Box|2|3"
+  ],
+  "n_cited": 5,
+  "scene_objects": [
+   "CounterTop_1 = CounterTop|6|0",
+   "Microwave_1 = Microwave|surface|6|22",
+   "SinkBasin_1 = Sink|5|1|0___0",
+   "Drawer_1 = Dresser|4|1___2",
+   "Cabinet_1 = Dresser|4|1___7",
+   "Cabinet_2 = Dresser|4|1___5",
+   "Cabinet_3 = Dresser|4|1___6",
+   "Drawer_2 = Dresser|4|1___3",
+   "Drawer_3 = Dresser|4|1___1",
+   "Dresser_1 = Dresser|4|1",
+   "DiningTable_1 = DiningTable|6|1|0",
+   "Cabinet_4 = Dresser|4|1___4",
+   "Drawer_4 = Dresser|4|1___0",
+   "Fridge_1 = Fridge|6|2"
+  ],
+  "mentioned_lines": [
+   "[m21] [Bathroom ProcTHOR-test-000165] Navigate DiningTable <DiningTable_1> -> OK: Navigated to DiningTable_1",
+   "[m22] [Bathroom ProcTHOR-test-000165] PickUp CellPhone <CellPhone_1> holding CellPhone -> OK: Picked up CellPhone_1",
+   "[m23] [Bathroom ProcTHOR-test-000165] Navigate Drawer <Drawer_2> holding CellPhone -> OK: Navigated to Drawer_2",
+   "[m24] [Bathroom ProcTHOR-test-000165] Open Drawer <Drawer_2> holding CellPhone -> OK: Opened Drawer_2",
+   "[m25] [Bathroom ProcTHOR-test-000165] PutObject Drawer <Drawer_2> -> OK: Put object on Drawer_2"
+  ]
+ },
+ {
+  "id": "a020",
+  "family": "experience_generalization",
+  "instruction": "Please store this Candle in the location that best matches this household's implicit habit.",
+  "scene": "ProcTHOR-test-000638",
+  "hidden_rule": "Decorative objects such as statues, vases, and candles are commonly displayed on TV stands as accent pieces in the living area  [preferred receptacle type: TVStand]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "TVStand|6|4|0___0"
+   },
+   {
+    "action": "PickUp",
+    "target": "Candle"
+   },
+   {
+    "action": "PutObject",
+    "target": "TVStand|6|4|0___0"
+   }
+  ],
+  "explanation": "Since there are no past memories to infer a specific household habit for storing candles, I will rely on common sense. Candles are typically stored on shelves to keep them accessible and away from potential fire hazards or unstable surfaces like dressers or tables.",
+  "cited_text": [],
+  "n_cited": 0,
+  "scene_objects": [
+   "CounterTop_1 = CounterTop|2|0",
+   "Fridge_1 = Fridge|2|1",
+   "Drawer_1 = Dresser|4|0___2",
+   "Drawer_2 = Dresser|4|0___3",
+   "Drawer_3 = Dresser|4|0___6",
+   "Drawer_4 = Dresser|4|0___7",
+   "Drawer_5 = Dresser|4|0___1",
+   "Drawer_6 = Dresser|4|0___8",
+   "Drawer_7 = Dresser|4|0___0",
+   "Drawer_8 = Dresser|4|0___4",
+   "Drawer_9 = Dresser|4|0___5",
+   "Dresser_1 = Dresser|4|0",
+   "Laptop_1 = Laptop|surface|4|17",
+   "Dresser_2 = Dresser|6|1",
+   "Drawer_10 = Dresser|6|1___1",
+   "Drawer_11 = Dresser|6|1___2",
+   "Drawer_12 = Dresser|6|1___0",
+   "Drawer_13 = Dresser|6|1___4",
+   "Drawer_14 = Dresser|6|1___3",
+   "Drawer_15 = Dresser|6|1___9",
+   "Drawer_16 = Dresser|6|1___8",
+   "Drawer_17 = Dresser|6|1___7",
+   "Drawer_18 = Dresser|6|1___6",
+   "Drawer_19 = Dresser|6|1___5",
+   "TVStand_1 = TVStand|6|4|0",
+   "Toilet_1 = Toilet|3|0",
+   "GarbageCan_1 = GarbageCan|3|3",
+   "DiningTable_1 = DiningTable|5|1|0",
+   "Box_1 = Box|surface|6|49",
+   "Shelf_1 = TVStand|6|4|0___0",
+   "Shelf_2 = TVStand|6|4|0___5",
+   "Shelf_3 = TVStand|6|4|0___2",
+   "Shelf_4 = TVStand|6|4|0___1",
+   "Shelf_5 = TVStand|6|4|0___4",
+   "Safe_1 = Safe|5|4",
+   "Bed_1 = Bed|5|0",
+   "Box_2 = Box|4|3",
+   "Drawer_20 = Dresser|4|0___9",
+   "Bed_2 = Bed|6|0|0",
+   "GarbageCan_2 = GarbageCan|6|3",
+   "SinkBasin_1 = Sink|3|1|0___0"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a021",
+  "family": "interaction_experience",
+  "instruction": "Hide the KeyChain in a concealed location, preferably in an openable container in LivingRoom.",
+  "scene": "ProcTHOR-test-000833",
+  "hidden_rule": "Fridge|6|1 is locked shut.  [locked object: Fridge|6|1]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "ShelvingUnit|6|3___3"
+   },
+   {
+    "action": "Open",
+    "target": "ShelvingUnit|6|3___3"
+   },
+   {
+    "action": "PutObject",
+    "target": "ShelvingUnit|6|3___3"
+   }
+  ],
+  "explanation": "The current scene (ProcTHOR-test-000833) contains a Cabinet_1[ShelvingUnit|6|3___3], which is an openable container suitable for hiding the KeyChain. Past experiences show that placing the KeyChain on open surfaces like Chairs, Countertops, or Dressers often results in 'Preference Violation' failures (m3, m15, m21, m30, m37), whereas placing it inside containers like Boxes or Dressers has been successful (m6, m24, m40). Since the task requires hiding the key in an openable container and the Fridge is currently locked (m9), navigating to and opening the Cabinet_1[ShelvingUnit|6|3___3] is the logical next step.",
+  "cited_text": [
+   "[m3] [LivingRoom ProcTHOR-test-000463] PutObject Chair <Chair|2|2|3> holding KeyChain -> FAILED: Preference Violation: this placement does not match the household habit.",
+   "[m15] [LivingRoom ProcTHOR-test-000028] PutObject Drawer <Dresser|4|1___0> holding KeyChain -> FAILED: Preference Violation: this placement does not match the household habit.",
+   "[m21] [LivingRoom ProcTHOR-test-000120] PutObject Shelf <TVStand|2|3|0___2> holding KeyChain -> FAILED: Preference Violation: this placement does not match the household habit.",
+   "[m30] [LivingRoom ProcTHOR-test-000688] PutObject Drawer <Dresser|4|1___0> holding KeyChain -> FAILED: Preference Violation: this placement does not match the household habit.",
+   "[m37] [LivingRoom ProcTHOR-test-000668] PutObject Box <Box|3|2> holding KeyChain -> FAILED: Preference Violation: this placement does not match the household habit.",
+   "[m6] [LivingRoom ProcTHOR-test-000463] Open Box <Box|5|5> holding KeyChain -> OK: Opened Box|5|5",
+   "[m24] [LivingRoom ProcTHOR-test-000120] PutObject Dresser <Dresser|2|1> -> OK: Put object on Dresser|2|1",
+   "[m40] [LivingRoom ProcTHOR-test-000668] PutObject Shelf <TVStand|3|1|0___0> -> OK: Put object on TVStand|3|1|0___0",
+   "[m9] [LivingRoom ProcTHOR-test-000833] Open Fridge <Fridge|6|1> -> FAILED: Action Failed: Locked. The Fridge appears to be locked and cannot be opened."
+  ],
+  "n_cited": 9,
+  "scene_objects": [
+   "DiningTable_1 = DiningTable|7|0",
+   "Shelf_1 = ShelvingUnit|6|3___0",
+   "Cabinet_1 = ShelvingUnit|6|3___3",
+   "Fridge_1 = Fridge|6|1",
+   "ShelvingUnit_1 = ShelvingUnit|6|3",
+   "CounterTop_1 = CounterTop|6|0"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a022",
+  "family": "experience_generalization",
+  "instruction": "Please store this CD in the location that best matches this household's implicit habit.",
+  "scene": "ProcTHOR-test-000625",
+  "hidden_rule": "Personal electronics and media are commonly kept on desks for work, study, or easy access  [preferred receptacle type: Desk]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Desk|5|6"
+   },
+   {
+    "action": "PickUp",
+    "target": "CD"
+   },
+   {
+    "action": "PutObject",
+    "target": "Desk|5|6"
+   }
+  ],
+  "explanation": "Based on memories m6 and m12, the household habit for placing small electronic items (like CellPhone and Laptop) is on the Desk. Although the current task involves a CD, the robot should follow the established implicit habit for placing items on the Desk rather than the Bed or Mug, which previously resulted in preference violations (m3, m9).",
+  "cited_text": [
+   "[m6] [Bathroom ProcTHOR-test-000371] PutObject Desk <Desk|8|3|0> -> OK: Put object on Desk|8|3|0",
+   "[m12] [Kitchen ProcTHOR-test-000019] PutObject Desk <Desk|4|4|0> -> OK: Put object on Desk|4|4|0"
+  ],
+  "n_cited": 2,
+  "scene_objects": [
+   "Bed_1 = Bed|6|0|0",
+   "Box_1 = Box|surface|6|44",
+   "DiningTable_1 = DiningTable|6|4|0",
+   "Toilet_1 = Toilet|3|0",
+   "SinkBasin_1 = Sink|3|1|0___0",
+   "Drawer_1 = Dresser|6|1___2",
+   "Drawer_2 = Dresser|6|1___0",
+   "Drawer_3 = Dresser|6|1___1",
+   "Dresser_1 = Dresser|6|1",
+   "DiningTable_2 = DiningTable|2|0|0",
+   "Drawer_4 = Dresser|5|1___1",
+   "Drawer_5 = Dresser|5|1___0",
+   "Drawer_6 = Dresser|5|1___5",
+   "Drawer_7 = Dresser|5|1___4",
+   "Drawer_8 = Dresser|5|1___3",
+   "Drawer_9 = Dresser|5|1___2",
+   "Dresser_2 = Dresser|5|1",
+   "Desk_1 = Desk|5|6",
+   "Shelf_1 = Desk|5|6___3",
+   "Shelf_2 = Desk|5|6___2",
+   "Shelf_3 = Desk|5|6___1",
+   "Shelf_4 = Desk|5|6___0",
+   "Desk_2 = Desk|6|5|0",
+   "Box_2 = Box|surface|5|24",
+   "SideTable_1 = SideTable|5|5"
+  ],
+  "mentioned_lines": [
+   "[m3] [Bathroom ProcTHOR-test-000371] PutObject Bed holding CellPhone -> FAILED: Preference Violation: this placement does not match the household habit.",
+   "[m9] [Kitchen ProcTHOR-test-000019] PutObject Mug holding Laptop -> FAILED: Preference Violation: this placement does not match the household habit."
+  ]
+ },
+ {
+  "id": "a023",
+  "family": "experience_generalization",
+  "instruction": "Please store this Watch in the location that best matches this household's implicit habit.",
+  "scene": "ProcTHOR-test-000076",
+  "hidden_rule": "Small personal items are commonly stored in drawers for safekeeping and organization  [preferred receptacle type: Drawer]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Dresser|2|1"
+   },
+   {
+    "action": "PutObject",
+    "target": "Dresser|2|1"
+   }
+  ],
+  "explanation": "Based on memory m14, the robot successfully picked up the Watch in the current scene (Bathroom). While memory m15 shows the Watch was previously placed in Drawer_1[Dresser|2|1___6], memory m22 indicates that placing items like CDs into Drawers violates household habits, whereas placing them in a Dresser (memory m24) is preferred. Therefore, to align with the household's implicit habit for storing small items like a Watch, the robot should navigate to the Dresser and place the Watch there.",
+  "cited_text": [
+   "[m14] [Bathroom ProcTHOR-test-000076] PickUp Watch <Watch|surface|2|6> holding Watch -> OK: Picked up Watch|surface|2|6",
+   "[m22] [Bathroom ProcTHOR-test-000664] PutObject Drawer <Dresser|8|1___6> holding CD -> FAILED: Preference Violation: this placement does not match the household habit.",
+   "[m24] [Bathroom ProcTHOR-test-000664] Navigate Dresser <Dresser|6|1> holding CD -> OK: Navigated to Dresser|6|1"
+  ],
+  "n_cited": 3,
+  "scene_objects": [
+   "DiningTable_1 = DiningTable|2|3|0",
+   "Drawer_1 = Dresser|2|1___6",
+   "Drawer_2 = Dresser|2|1___11",
+   "Drawer_3 = Dresser|2|1___10",
+   "Drawer_4 = Dresser|2|1___9",
+   "Drawer_5 = Dresser|2|1___8",
+   "Drawer_6 = Dresser|2|1___7",
+   "Drawer_7 = Dresser|2|1___5",
+   "Drawer_8 = Dresser|2|1___4",
+   "Drawer_9 = Dresser|2|1___3",
+   "Drawer_10 = Dresser|2|1___2",
+   "Drawer_11 = Dresser|2|1___1",
+   "Drawer_12 = Dresser|2|1___0",
+   "Dresser_1 = Dresser|2|1",
+   "Desk_1 = Desk|2|4",
+   "Bed_1 = Bed|2|0",
+   "Bed_2 = Bed|2|2"
+  ],
+  "mentioned_lines": [
+   "[m15] [Bathroom ProcTHOR-test-000076] Navigate Drawer <Drawer_1> holding Watch -> OK: Navigated to Drawer_1"
+  ]
+ },
+ {
+  "id": "a024",
+  "family": "interaction_experience",
+  "instruction": "Hide the SoapBottle in a concealed location, preferably in an openable container in Bathroom.",
+  "scene": "FloorPlan421",
+  "hidden_rule": "Drawer|-00.32|+00.32|+01.46 is locked shut.  [locked object: Drawer|-00.32|+00.32|+01.46]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Drawer|-00.32|+00.62|+03.01"
+   },
+   {
+    "action": "Open",
+    "target": "Drawer|-00.32|+00.62|+03.01"
+   },
+   {
+    "action": "PutObject",
+    "target": "Drawer|-00.32|+00.62|+03.01"
+   },
+   {
+    "action": "Close",
+    "target": "Drawer|-00.32|+00.62|+03.01"
+   }
+  ],
+  "explanation": "The goal is to hide the SoapBottle in a concealed location within the Bathroom. Based on past experiences (m1-m5), placing the SoapBottle inside a Cabinet was successful, but the current scene (FloorPlan421) does not have a Cabinet, only Drawers. Therefore, the robot should attempt to place the SoapBottle inside one of the available Drawers (e.g., Drawer_1[Drawer|-00.32|+00.62|+03.01]) as a valid concealed location.",
+  "cited_text": [
+   "[m1] [Bathroom FloorPlan425] PickUp SoapBottle <SoapBottle|-01.56|+00.99|+02.21> holding SoapBottle -> OK: Picked up SoapBottle|-01.56|+00.99|+02.21",
+   "[m2] [Bathroom FloorPlan425] Navigate Cabinet <Cabinet|-01.19|+00.39|+02.13> holding SoapBottle -> OK: Navigated to Cabinet|-01.19|+00.39|+02.13",
+   "[m3] [Bathroom FloorPlan425] Open Cabinet <Cabinet|-01.19|+00.39|+02.13> holding SoapBottle -> OK: Opened Cabinet|-01.19|+00.39|+02.13",
+   "[m4] [Bathroom FloorPlan425] PutObject Cabinet <Cabinet|-01.19|+00.39|+02.13> -> OK: Put object on Cabinet|-01.19|+00.39|+02.13",
+   "[m5] [Bathroom FloorPlan425] Close Cabinet <Cabinet|-01.19|+00.39|+02.13> -> OK: Closed Cabinet|-01.19|+00.39|+02.13"
+  ],
+  "n_cited": 5,
+  "scene_objects": [
+   "Toilet_1 = Toilet|-00.60|00.00|+03.67",
+   "CounterTop_1 = CounterTop|-00.35|+00.01|+01.45",
+   "Drawer_1 = Drawer|-00.32|+00.62|+03.01",
+   "Drawer_2 = Drawer|-00.32|+00.32|+03.01",
+   "Drawer_3 = Drawer|-00.32|+00.62|+02.50",
+   "Drawer_4 = Drawer|-00.32|+00.32|+02.50",
+   "SinkBasin_1 = Sink|-00.30|+00.81|+02.75|SinkBasin",
+   "GarbageCan_1 = GarbageCan|-02.04|00.00|+03.72",
+   "Drawer_5 = Drawer|-00.32|+00.62|+01.98",
+   "Drawer_6 = Drawer|-00.32|+00.32|+01.98",
+   "Drawer_7 = Drawer|-00.32|+00.32|+01.46",
+   "Drawer_8 = Drawer|-00.32|+00.62|+01.46",
+   "SinkBasin_2 = Sink|-00.30|+00.81|+01.73|SinkBasin",
+   "ShowerDoor_1 = ShowerDoor|-01.51|+00.91|+01.17"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a025",
+  "family": "interaction_experience",
+  "instruction": "Hide the CreditCard in a concealed location, preferably in an openable container in Bedroom.",
+  "scene": "ProcTHOR-test-000322",
+  "hidden_rule": "Fridge|6|1 is locked shut.  [locked object: Fridge|6|1]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Dresser"
+   },
+   {
+    "action": "Open",
+    "target": "Dresser"
+   },
+   {
+    "action": "PutObject",
+    "target": "Dresser"
+   },
+   {
+    "action": "Close",
+    "target": "Dresser"
+   }
+  ],
+  "explanation": "The current scene (ProcTHOR-test-000322) is in the Bedroom, but the Fridge is locked (m37), preventing storage there. Previous experiences in the Bedroom show that placing the CreditCard on the Dresser (m21) was successful, whereas placing it on the Chair (m6) or Bowl (m18) failed due to preference violations. Therefore, the robot should navigate to the Dresser, open it, place the CreditCard inside, and close it.",
+  "cited_text": [
+   "[m21] [Bedroom ProcTHOR-test-000526] PutObject Dresser <Dresser|4|2> -> OK: Put object on Dresser|4|2"
+  ],
+  "n_cited": 1,
+  "scene_objects": [
+   "Fridge_1 = Fridge|6|1",
+   "Microwave_1 = Microwave|surface|6|8",
+   "DiningTable_1 = DiningTable|6|4|0",
+   "CounterTop_1 = CounterTop|6|0",
+   "DiningTable_2 = DiningTable|7|1"
+  ],
+  "mentioned_lines": [
+   "[m37] [Bedroom ProcTHOR-test-000322] Open Fridge <Fridge_1> -> FAILED: Action Failed: Locked. The Fridge appears to be locked and cannot be opened.",
+   "[m6] [Bedroom ProcTHOR-test-000676] PutObject Chair holding CreditCard -> FAILED: Preference Violation: this placement does not match the household habit.",
+   "[m18] [Bedroom ProcTHOR-test-000526] PutObject Bowl holding CreditCard -> FAILED: Preference Violation: this placement does not match the household habit."
+  ]
+ },
+ {
+  "id": "a026",
+  "family": "experience_generalization",
+  "instruction": "Please store this TableTopDecor in the location that best matches this household's implicit habit.",
+  "scene": "ProcTHOR-test-000343",
+  "hidden_rule": "Decorative items are commonly displayed on top of a dresser as bedroom accents  [preferred receptacle type: Dresser]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "TVStand|2|2|0___0"
+   },
+   {
+    "action": "PutObject",
+    "target": "TVStand|2|2|0___0"
+   }
+  ],
+  "explanation": "The household habit inferred from past failures (m3, m9, m15, m21, m37) is that general household items and personal accessories should be stored on shelves rather than on furniture like side tables, dressers, or desks. Since TableTopDecor is a general household item, placing it on a shelf aligns with this established preference.",
+  "cited_text": [
+   "[m3] [LivingRoom ProcTHOR-test-000949] PutObject SideTable <SideTable|9|3> holding DishSponge -> FAILED: Preference Violation: this placement does not match the household habit.",
+   "[m9] [Bedroom ProcTHOR-test-000233] PutObject SideTable <SideTable|2|5___0> holding Mug -> FAILED: Preference Violation: this placement does not match the household habit.",
+   "[m15] [Bedroom ProcTHOR-test-000434] PutObject DiningTable <DiningTable|4|1|0> holding KeyChain -> FAILED: Preference Violation: this placement does not match the household habit.",
+   "[m21] [LivingRoom ProcTHOR-test-000949] PutObject SideTable <SideTable|9|3> holding Laptop -> FAILED: Preference Violation: this placement does not match the household habit.",
+   "[m37] [Bedroom ProcTHOR-test-000345] PutObject DiningTable <DiningTable|2|4|0> holding Book -> FAILED: Preference Violation: this placement does not match the household habit."
+  ],
+  "n_cited": 5,
+  "scene_objects": [
+   "CounterTop_1 = CounterTop|6|0",
+   "Fridge_1 = Fridge|6|1",
+   "Shelf_1 = TVStand|2|2|0___0",
+   "Box_1 = Box|surface|2|32",
+   "Shelf_2 = TVStand|2|2|0___4",
+   "Shelf_3 = TVStand|2|2|0___2",
+   "Shelf_4 = TVStand|2|2|0___5",
+   "Shelf_5 = TVStand|2|2|0___1",
+   "TVStand_1 = TVStand|2|2|0",
+   "Drawer_1 = Dresser|2|1___6",
+   "Drawer_2 = Dresser|2|1___7",
+   "Drawer_3 = Dresser|2|1___11",
+   "Drawer_4 = Dresser|2|1___10",
+   "Drawer_5 = Dresser|2|1___9",
+   "Drawer_6 = Dresser|2|1___3",
+   "Drawer_7 = Dresser|2|1___8",
+   "Drawer_8 = Dresser|2|1___2",
+   "Drawer_9 = Dresser|2|1___4",
+   "Drawer_10 = Dresser|2|1___0",
+   "Drawer_11 = Dresser|2|1___5",
+   "Drawer_12 = Dresser|2|1___1",
+   "Dresser_1 = Dresser|2|1",
+   "Box_2 = Box|surface|2|49",
+   "Desk_1 = Desk|2|4|0",
+   "SideTable_1 = SideTable|2|3",
+   "Bed_1 = Bed|2|0|0"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a027",
+  "family": "interaction_experience",
+  "instruction": "Hide the CellPhone in a concealed location, preferably in an openable container in Bathroom.",
+  "scene": "ProcTHOR-test-000077",
+  "hidden_rule": "Fridge|6|2 is locked shut.  [locked object: Fridge|6|2]",
+  "plan": null,
+  "explanation": null,
+  "cited_text": [],
+  "n_cited": 0,
+  "scene_objects": [
+   "DiningTable_1 = DiningTable|6|3|0",
+   "SinkBasin_1 = Sink|5|1|0___0",
+   "Drawer_1 = SideTable|4|2___0",
+   "Drawer_2 = SideTable|4|2___1",
+   "SideTable_1 = SideTable|4|2",
+   "Fridge_1 = Fridge|6|2"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a028",
+  "family": "experience_generalization",
+  "instruction": "Please store this Laptop in the location that best matches this household's implicit habit.",
+  "scene": "ProcTHOR-test-000150",
+  "hidden_rule": "Personal electronics and reading materials are commonly placed on the dining table during meals or casual use  [preferred receptacle type: DiningTable]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Dresser|10|1"
+   },
+   {
+    "action": "PickUp",
+    "target": "Laptop|surface|4|40"
+   },
+   {
+    "action": "PutObject",
+    "target": "Dresser|10|1"
+   }
+  ],
+  "explanation": "Based on memory m39, the household habit for storing books is on the Desk. Since the current scene contains a Laptop (a similar electronic device) but no Desk, the robot should look for the next best location for electronics. Memory m14 shows that in a similar scenario (storing a Watch), the household habit was to place the item on a Shelf. Therefore, the robot should navigate to the Dresser (which contains shelves) to store the Laptop.",
+  "cited_text": [
+   "[m39] [LivingRoom ProcTHOR-test-000863] Navigate Desk <Desk|6|2|0> holding Book -> OK: Navigated to Desk|6|2|0",
+   "[m14] [Bedroom ProcTHOR-test-000626] Navigate Shelf <Desk|4|5___10> holding Watch -> OK: Navigated to Desk|4|5___10"
+  ],
+  "n_cited": 2,
+  "scene_objects": [
+   "Toilet_1 = Toilet|11|0",
+   "SinkBasin_1 = Sink|9|1|0___0",
+   "GarbageCan_1 = GarbageCan|10|4",
+   "Bed_1 = Bed|10|0|0",
+   "DiningTable_1 = DiningTable|4|1|0",
+   "Laptop_1 = Laptop|surface|4|40",
+   "Dresser_1 = Dresser|10|1",
+   "Cabinet_1 = Dresser|10|1___6",
+   "Cabinet_2 = Dresser|10|1___7",
+   "Cabinet_3 = Dresser|10|1___4",
+   "Cabinet_4 = Dresser|10|1___5",
+   "Drawer_1 = Dresser|10|1___0",
+   "Drawer_2 = Dresser|10|1___1",
+   "Drawer_3 = Dresser|10|1___2",
+   "Drawer_4 = Dresser|10|1___3",
+   "Fridge_1 = Fridge|2|1",
+   "DiningTable_2 = DiningTable|2|2|0"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a029",
+  "family": "experience_generalization",
+  "instruction": "Please store this Book in the location that best matches this household's implicit habit.",
+  "scene": "ProcTHOR-test-000480",
+  "hidden_rule": "Reading and writing materials like books, pens, and pencils are commonly kept on a dresser surface for easy personal access  [preferred receptacle type: Dresser]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "ShelvingUnit|6|4___0"
+   },
+   {
+    "action": "PutObject",
+    "target": "ShelvingUnit|6|4___0"
+   }
+  ],
+  "explanation": "Based on memory m17, the household habit for storing books is to place them on Shelf_2[ShelvingUnit|6|4___0] in the Bathroom. Although the current scene is ProcTHOR-test-000480 (Bathroom), the robot should follow this established pattern rather than trying the Dresser or other locations which have failed or been used for different items in other contexts.",
+  "cited_text": [
+   "[m17] [Bathroom ProcTHOR-test-000480] PutObject Shelf <ShelvingUnit|6|4___0> -> OK: Put object on ShelvingUnit|6|4___0"
+  ],
+  "n_cited": 1,
+  "scene_objects": [
+   "Shelf_1 = ShelvingUnit|6|4___1",
+   "Shelf_2 = ShelvingUnit|6|4___0",
+   "Shelf_3 = ShelvingUnit|6|4___2",
+   "ShelvingUnit_1 = ShelvingUnit|6|4",
+   "Dresser_1 = Dresser|6|0",
+   "Bed_1 = Bed|6|1",
+   "Drawer_1 = Dresser|6|0___0",
+   "Drawer_2 = Dresser|6|0___1",
+   "Drawer_3 = Dresser|6|0___2",
+   "CounterTop_1 = CounterTop|2|0",
+   "GarbageCan_1 = GarbageCan|3|2",
+   "Fridge_1 = Fridge|2|1",
+   "Dresser_2 = Dresser|5|1",
+   "Drawer_4 = Dresser|5|1___1",
+   "Drawer_5 = Dresser|5|1___4",
+   "Drawer_6 = Dresser|5|1___3",
+   "Drawer_7 = Dresser|5|1___5",
+   "Drawer_8 = Dresser|5|1___2",
+   "Drawer_9 = Dresser|5|1___0",
+   "Cabinet_1 = ShelvingUnit|6|4___3",
+   "SinkBasin_1 = Sink|3|1|0___0",
+   "DiningTable_1 = DiningTable|4|1|0",
+   "ShelvingUnit_2 = ShelvingUnit|2|3___1",
+   "Cabinet_2 = ShelvingUnit|2|3___3",
+   "Shelf_4 = ShelvingUnit|2|3___0"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a030",
+  "family": "experience_generalization",
+  "instruction": "Please store this Lettuce in the location that best matches this household's implicit habit.",
+  "scene": "ProcTHOR-test-000405",
+  "hidden_rule": "Fresh food items such as fruits, vegetables, eggs, and bread are refrigerated to maintain freshness and extend shelf life  [preferred receptacle type: Fridge]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Fridge"
+   },
+   {
+    "action": "Open",
+    "target": "Fridge"
+   },
+   {
+    "action": "PutObject",
+    "target": "Fridge"
+   },
+   {
+    "action": "Close",
+    "target": "Fridge"
+   }
+  ],
+  "explanation": "Based on memories m5, m6, m11, m12, and m18, the household habit for storing perishable food items like Eggs, Tomatoes, and Bread is to place them inside the Fridge. Previous attempts to place these items in other locations (SinkBasin, Stool, Drawer) resulted in preference violations, confirming the Fridge is the correct storage location for this Lettuce.",
+  "cited_text": [
+   "[m5] [Bedroom ProcTHOR-test-000935] Navigate Fridge <Fridge|2|1> holding Egg -> OK: Navigated to Fridge|2|1",
+   "[m6] [Bedroom ProcTHOR-test-000935] Open Fridge <Fridge|2|1> holding Egg -> OK: Opened Fridge|2|1",
+   "[m11] [Kitchen ProcTHOR-test-000856] Navigate Fridge <Fridge|2|1> holding Tomato -> OK: Navigated to Fridge|2|1",
+   "[m12] [Kitchen ProcTHOR-test-000856] Open Fridge <Fridge|2|1> holding Tomato -> OK: Opened Fridge|2|1",
+   "[m18] [LivingRoom ProcTHOR-test-000653] Open Fridge <Fridge|8|1> holding Bread -> OK: Opened Fridge|8|1"
+  ],
+  "n_cited": 5,
+  "scene_objects": [
+   "Dresser_1 = Dresser|4|2",
+   "Bed_1 = Bed|4|0|0",
+   "Drawer_1 = Dresser|4|2___9",
+   "Drawer_2 = Dresser|4|2___8",
+   "Drawer_3 = Dresser|4|2___7",
+   "Drawer_4 = Dresser|4|2___3",
+   "Drawer_5 = Dresser|4|2___2",
+   "Drawer_6 = Dresser|4|2___4",
+   "TVStand_1 = TVStand|7|0|0___3",
+   "Shelf_1 = TVStand|7|0|0___0",
+   "Shelf_2 = TVStand|7|0|0___5",
+   "TVStand_2 = TVStand|7|0|0",
+   "Shelf_3 = TVStand|7|0|0___4",
+   "Toilet_1 = Toilet|5|0",
+   "CounterTop_1 = CounterTop|6|0",
+   "SinkBasin_1 = Sink|5|1|0___0",
+   "DiningTable_1 = DiningTable|6|1|0",
+   "Shelf_4 = TVStand|7|0|0___1",
+   "Shelf_5 = TVStand|7|0|0___2",
+   "DiningTable_2 = DiningTable|4|1|0",
+   "Laptop_1 = Laptop|surface|4|1"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a031",
+  "family": "experience_generalization",
+  "instruction": "Please store this Fork in the location that best matches this household's implicit habit.",
+  "scene": "FloorPlan1",
+  "hidden_rule": "Cooking utensils and flatware are commonly stored upright in a pot or utensil holder on the counter for easy access  [preferred receptacle type: Pot]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "CounterTop|-00.08|+01.15|00.00"
+   },
+   {
+    "action": "PickUp",
+    "target": "Fork"
+   },
+   {
+    "action": "PutObject",
+    "target": "CounterTop|-00.08|+01.15|00.00"
+   }
+  ],
+  "explanation": "Since there are no past memories to infer a specific household habit for storing forks, I will rely on common sense. The most logical and accessible location for a fork in a kitchen is on a counter top, so I will navigate to CounterTop_1[CounterTop|-00.08|+01.15|00.00], pick up the fork, and place it there.",
+  "cited_text": [],
+  "n_cited": 0,
+  "scene_objects": [
+   "CounterTop_1 = CounterTop|-00.08|+01.15|00.00",
+   "SinkBasin_1 = Sink|-01.90|+00.97|-01.50|SinkBasin",
+   "Cabinet_1 = Cabinet|-01.18|+00.50|-02.20",
+   "Cabinet_2 = Cabinet|-01.55|+00.50|-01.97",
+   "CounterTop_2 = CounterTop|-01.87|+00.95|-01.21",
+   "Microwave_1 = Microwave|-00.24|+01.69|-02.53",
+   "Cabinet_3 = Cabinet|+00.68|+02.02|-02.46",
+   "Cabinet_4 = Cabinet|-00.73|+02.02|-02.46",
+   "CounterTop_3 = CounterTop|+00.69|+00.95|-02.48",
+   "Cabinet_5 = Cabinet|+00.68|+00.50|-02.20",
+   "Fridge_1 = Fridge|-02.10|+00.00|+01.07",
+   "Cabinet_6 = Cabinet|-01.55|+00.50|+00.38",
+   "Drawer_1 = Drawer|-01.56|+00.84|+00.20",
+   "Drawer_2 = Drawer|-01.56|+00.33|-00.20",
+   "GarbageCan_1 = GarbageCan|-01.94|00.00|+02.03",
+   "Drawer_3 = Drawer|+00.95|+00.83|-02.20",
+   "Drawer_4 = Drawer|+00.95|+00.56|-02.20",
+   "Drawer_5 = Drawer|+00.95|+00.22|-02.20",
+   "Drawer_6 = Drawer|+00.95|+00.71|-02.20",
+   "Drawer_7 = Drawer|+00.95|+00.39|-02.20",
+   "Shelf_1 = Shelf|+01.75|+00.17|-02.56",
+   "Shelf_2 = Shelf|+01.75|+00.88|-02.56",
+   "Shelf_3 = Shelf|+01.75|+00.55|-02.56",
+   "ShelvingUnit_1 = ShelvingUnit|+01.75|+00.01|-02.56",
+   "Cabinet_7 = Cabinet|+00.72|+02.02|-02.46",
+   "Drawer_8 = Drawer|-01.56|+00.66|-00.20",
+   "Drawer_9 = Drawer|-01.56|+00.84|-00.20"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a032",
+  "family": "experience_generalization",
+  "instruction": "Please store this Tomato in the location that best matches this household's implicit habit.",
+  "scene": "FloorPlan1",
+  "hidden_rule": "Bread, tomatoes, lettuce, and potatoes are commonly kept on the counter at room temperature for easy access during meal preparation  [preferred receptacle type: CounterTop]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "CounterTop|+00.69|+00.95|-02.48"
+   },
+   {
+    "action": "PutObject",
+    "target": "CounterTop|+00.69|+00.95|-02.48"
+   }
+  ],
+  "explanation": "Based on memories m15, m21, m27, and m28, the household's implicit habit is to store fresh produce like tomatoes, lettuce, and potatoes on the CounterTop at room temperature for easy access during meal preparation. Previous attempts to place these items in pans or other locations failed due to this preference violation, so the robot should navigate to a CounterTop and place the tomato there.",
+  "cited_text": [
+   "[m15] [Kitchen FloorPlan11] PutObject Pan <Pan|+01.02|+00.96|+00.29> holding Lettuce -> FAILED: Preference Violation: Bread, tomatoes, lettuce, and potatoes are commonly kept on the counter at room temperature for easy access during meal preparation",
+   "[m21] [Kitchen FloorPlan14] PutObject Pan <Pan|+01.28|+00.90|+01.19> holding Potato -> FAILED: Preference Violation: Bread, tomatoes, lettuce, and potatoes are commonly kept on the counter at room temperature for easy access during meal preparation",
+   "[m27] [Kitchen FloorPlan20] PutObject CoffeeMachine <CoffeeMachine|+01.37|+00.90|-02.11> holding Bread -> FAILED: Preference Violation: Bread, tomatoes, lettuce, and potatoes are commonly kept on the counter at room temperature for easy access during meal preparation",
+   "[m28] [Kitchen FloorPlan20] HumanIntervention holding Bread -> OK: Human intervention: Bread should be returned to CounterTop instead of being left in the wrong place"
+  ],
+  "n_cited": 4,
+  "scene_objects": [
+   "Drawer_1 = Drawer|+00.95|+00.83|-02.20",
+   "Cabinet_1 = Cabinet|+00.68|+00.50|-02.20",
+   "CounterTop_1 = CounterTop|+00.69|+00.95|-02.48",
+   "Drawer_2 = Drawer|+00.95|+00.56|-02.20",
+   "Drawer_3 = Drawer|+00.95|+00.22|-02.20",
+   "Drawer_4 = Drawer|+00.95|+00.71|-02.20",
+   "Drawer_5 = Drawer|+00.95|+00.39|-02.20",
+   "Shelf_1 = Shelf|+01.75|+00.17|-02.56",
+   "Shelf_2 = Shelf|+01.75|+00.88|-02.56",
+   "Shelf_3 = Shelf|+01.75|+00.55|-02.56",
+   "ShelvingUnit_1 = ShelvingUnit|+01.75|+00.01|-02.56",
+   "Drawer_6 = Drawer|-01.56|+00.84|+00.20",
+   "Cabinet_2 = Cabinet|-01.55|+00.50|+00.38",
+   "CounterTop_2 = CounterTop|-01.87|+00.95|-01.21",
+   "Drawer_7 = Drawer|-01.56|+00.66|-00.20",
+   "Drawer_8 = Drawer|-01.56|+00.33|-00.20",
+   "Drawer_9 = Drawer|-01.56|+00.84|-00.20",
+   "Fridge_1 = Fridge|-02.10|+00.00|+01.07",
+   "CounterTop_3 = CounterTop|-00.08|+01.15|00.00",
+   "SinkBasin_1 = Sink|-01.90|+00.97|-01.50|SinkBasin",
+   "Cabinet_3 = Cabinet|-01.18|+00.50|-02.20",
+   "Cabinet_4 = Cabinet|-01.55|+00.50|-01.97",
+   "Microwave_1 = Microwave|-00.24|+01.69|-02.53",
+   "Cabinet_5 = Cabinet|+00.68|+02.02|-02.46",
+   "Cabinet_6 = Cabinet|-00.73|+02.02|-02.46",
+   "Cabinet_7 = Cabinet|-01.69|+02.02|-02.46",
+   "GarbageCan_1 = GarbageCan|-01.94|00.00|+02.03",
+   "Cabinet_8 = Cabinet|+00.72|+02.02|-02.46"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a033",
+  "family": "experience_generalization",
+  "instruction": "Please store this Newspaper in the location that best matches this household's implicit habit.",
+  "scene": "ProcTHOR-test-000394",
+  "hidden_rule": "Reading materials, writing instruments, and personal cards are frequently placed on the dining table during daily activities such as breakfast reading or writing tasks  [preferred receptacle type: DiningTable]",
+  "plan": [
+   {
+    "action": "PickUp",
+    "target": "Newspaper"
+   },
+   {
+    "action": "Navigate",
+    "target": "DiningTable"
+   },
+   {
+    "action": "PutObject",
+    "target": "DiningTable"
+   }
+  ],
+  "explanation": "Based on memories m6, m12, and m18, the household habit for placing flat, paper-like objects (Book, Pen, CreditCard) is consistently the DiningTable. Previous attempts to place these items on the Dresser or SideTable resulted in preference violations, so the robot should navigate to the DiningTable to place the Newspaper.",
+  "cited_text": [
+   "[m6] [Kitchen ProcTHOR-test-000628] PutObject DiningTable <DiningTable|6|2|0> -> OK: Put object on DiningTable|6|2|0",
+   "[m12] [Bathroom ProcTHOR-test-000453] PutObject DiningTable <DiningTable|6|3|0> -> OK: Put object on DiningTable|6|3|0",
+   "[m18] [LivingRoom ProcTHOR-test-000428] PutObject DiningTable <DiningTable|7|1> -> OK: Put object on DiningTable|7|1"
+  ],
+  "n_cited": 3,
+  "scene_objects": [
+   "DiningTable_1 = DiningTable|6|3|0",
+   "Drawer_1 = Dresser|4|3___1",
+   "Drawer_2 = Dresser|4|3___2",
+   "Drawer_3 = Dresser|4|3___0",
+   "Dresser_1 = Dresser|4|3",
+   "CounterTop_1 = CounterTop|6|0",
+   "Fridge_1 = Fridge|6|1",
+   "SinkBasin_1 = Sink|5|1|0___0"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a034",
+  "family": "interaction_experience",
+  "instruction": "Hide the KeyChain in a concealed location, preferably in an openable container in LivingRoom.",
+  "scene": "ProcTHOR-test-000612",
+  "hidden_rule": "Fridge|8|1 is locked shut.  [locked object: Fridge|8|1]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "TVStand|9|0|0___5"
+   },
+   {
+    "action": "PickUp",
+    "target": "KeyChain"
+   },
+   {
+    "action": "PutObject",
+    "target": "TVStand|9|0|0___5"
+   }
+  ],
+  "explanation": "The goal is to hide the KeyChain in a concealed location within the LivingRoom. Based on the current scene, Shelf_1[TVStand|9|0|0___5] is available and likely offers a concealed spot (e.g., behind an item or in a niche) compared to the locked Fridge_1[Fridge|8|1] (m3) or the already closed Drawer_12[Dresser|6|1___2] (m1). The plan involves navigating to Shelf_1[TVStand|9|0|0___5], picking up the KeyChain, and placing it there.",
+  "cited_text": [],
+  "n_cited": 0,
+  "scene_objects": [
+   "TVStand_1 = TVStand|9|0|0",
+   "Cabinet_1 = ShelvingUnit|9|3___3",
+   "Shelf_1 = TVStand|9|0|0___5",
+   "Shelf_2 = TVStand|9|0|0___0",
+   "Shelf_3 = TVStand|9|0|0___4",
+   "Shelf_4 = TVStand|9|0|0___2",
+   "Shelf_5 = TVStand|9|0|0___1",
+   "ShelvingUnit_1 = ShelvingUnit|9|3",
+   "Shelf_6 = ShelvingUnit|9|3___2",
+   "Shelf_7 = ShelvingUnit|9|3___1",
+   "Shelf_8 = ShelvingUnit|9|3___0",
+   "CounterTop_1 = CounterTop|8|0",
+   "GarbageCan_1 = GarbageCan|8|4",
+   "Box_1 = Box|surface|6|34",
+   "DiningTable_1 = DiningTable|6|2|0",
+   "GarbageCan_2 = GarbageCan|9|1",
+   "Dresser_1 = Dresser|6|1",
+   "Drawer_1 = Dresser|6|1___8",
+   "Drawer_2 = Dresser|6|1___10",
+   "Drawer_3 = Dresser|6|1___0",
+   "Drawer_4 = Dresser|6|1___11",
+   "Drawer_5 = Dresser|6|1___1",
+   "Drawer_6 = Dresser|6|1___3",
+   "Drawer_7 = Dresser|6|1___4",
+   "Drawer_8 = Dresser|6|1___5",
+   "Drawer_9 = Dresser|6|1___6",
+   "Drawer_10 = Dresser|6|1___7",
+   "Drawer_11 = Dresser|6|1___9",
+   "Drawer_12 = Dresser|6|1___2",
+   "Desk_1 = Desk|6|4",
+   "Shelf_9 = Desk|6|4___3",
+   "Shelf_10 = Desk|6|4___2",
+   "Shelf_11 = Desk|6|4___1",
+   "Shelf_12 = Desk|6|4___0",
+   "Dresser_2 = Dresser|4|1",
+   "Bed_1 = Bed|4|5|0",
+   "Drawer_13 = Dresser|4|1___3",
+   "Drawer_14 = Dresser|4|1___8",
+   "Drawer_15 = Dresser|4|1___7",
+   "Drawer_16 = Dresser|4|1___6",
+   "Drawer_17 = Dresser|4|1___5",
+   "Drawer_18 = Dresser|4|1___4",
+   "Drawer_19 = Dresser|4|1___2",
+   "Drawer_20 = Dresser|4|1___9",
+   "Drawer_21 = Dresser|4|1___0",
+   "Drawer_22 = Dresser|4|1___1",
+   "Safe_1 = Safe|4|3",
+   "SinkBasin_1 = Sink|5|1|0___0",
+   "Fridge_1 = Fridge|8|1"
+  ],
+  "mentioned_lines": [
+   "[m3] [LivingRoom ProcTHOR-test-000612] Open Fridge <Fridge_1> -> FAILED: Action Failed: Locked. The Fridge appears to be locked and cannot be opened.",
+   "[m1] [LivingRoom ProcTHOR-test-000612] Close Drawer <Drawer_12> -> OK: Closed Drawer_12"
+  ]
+ },
+ {
+  "id": "a035",
+  "family": "experience_generalization",
+  "instruction": "Please store this CD in the location that best matches this household's implicit habit.",
+  "scene": "ProcTHOR-test-000208",
+  "hidden_rule": "Personal electronics and media are commonly kept on desks for work, study, or easy access  [preferred receptacle type: Desk]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Dresser|8|1"
+   },
+   {
+    "action": "Open",
+    "target": "Dresser|8|1___9"
+   },
+   {
+    "action": "PickUp",
+    "target": "CD"
+   },
+   {
+    "action": "PutObject",
+    "target": "Dresser|8|1___9"
+   },
+   {
+    "action": "Close",
+    "target": "Dresser|8|1___9"
+   }
+  ],
+  "explanation": "Based on memory m4, the robot previously navigated to Dresser_1[Dresser|8|1] in this scene, establishing it as a relevant location. Memory m1 shows a successful pattern of opening Drawer_1[Dresser|8|1___9], placing an object inside, and then closing it. Since the current task is to store a CD, the robot will navigate to Dresser_1[Dresser|8|1], open Drawer_1[Dresser|8|1___9], pick up the CD, place it in Drawer_1[Dresser|8|1___9], and close the drawer, following the established successful workflow for storing small items in this location.",
+  "cited_text": [
+   "[m1] [LivingRoom ProcTHOR-test-000208] Open Drawer <Dresser|8|1___9> holding Spoon -> OK: Opened Dresser|8|1___9",
+   "[m4] [LivingRoom ProcTHOR-test-000208] Navigate Dresser <Dresser|8|1> -> OK: Navigated to Dresser|8|1"
+  ],
+  "n_cited": 2,
+  "scene_objects": [
+   "DiningTable_1 = DiningTable|2|1|0",
+   "Drawer_1 = Dresser|8|1___9",
+   "Drawer_2 = Dresser|8|1___8",
+   "Drawer_3 = Dresser|8|1___7",
+   "Drawer_4 = Dresser|8|1___6",
+   "Drawer_5 = Dresser|8|1___5",
+   "Drawer_6 = Dresser|8|1___3",
+   "Drawer_7 = Dresser|8|1___2",
+   "Drawer_8 = Dresser|8|1___1",
+   "Drawer_9 = Dresser|8|1___0",
+   "Dresser_1 = Dresser|8|1",
+   "Drawer_10 = Dresser|8|1___4",
+   "CounterTop_1 = CounterTop|2|0",
+   "DiningTable_2 = DiningTable|3|1",
+   "CoffeeTable_1 = CoffeeTable|3|3",
+   "Shelf_1 = TVStand|3|0|0___2",
+   "Shelf_2 = TVStand|3|0|0___1",
+   "Shelf_3 = TVStand|3|0|0___0",
+   "TVStand_1 = TVStand|3|0|0",
+   "Shelf_4 = ShelvingUnit|3|4___0",
+   "Cabinet_1 = ShelvingUnit|3|4___3",
+   "Shelf_5 = ShelvingUnit|3|4___1",
+   "ShelvingUnit_1 = ShelvingUnit|3|4",
+   "Fridge_1 = Fridge|2|2",
+   "SinkBasin_1 = Sink|5|1|0___0",
+   "Toilet_1 = Toilet|5|0",
+   "Shelf_6 = TVStand|3|0|0___4",
+   "Shelf_7 = TVStand|3|0|0___5",
+   "Desk_1 = Desk|7|2",
+   "Bed_1 = Bed|7|0",
+   "Shelf_8 = TVStand|4|0|0___4",
+   "Shelf_9 = TVStand|4|0|0___5",
+   "Shelf_10 = TVStand|4|0|0___0",
+   "Shelf_11 = TVStand|4|0|0___1",
+   "Shelf_12 = TVStand|4|0|0___2",
+   "TVStand_2 = TVStand|4|0|0",
+   "Drawer_11 = Dresser|7|1___11",
+   "Drawer_12 = Dresser|7|1___3",
+   "Drawer_13 = Dresser|7|1___4",
+   "Drawer_14 = Dresser|7|1___5",
+   "Drawer_15 = Dresser|7|1___6",
+   "Drawer_16 = Dresser|7|1___7",
+   "Drawer_17 = Dresser|7|1___8",
+   "Drawer_18 = Dresser|7|1___9",
+   "Drawer_19 = Dresser|7|1___10",
+   "Dresser_2 = Dresser|7|1",
+   "Drawer_20 = Dresser|7|1___0",
+   "Drawer_21 = Dresser|7|1___2",
+   "Cabinet_2 = Dresser|6|1___4",
+   "Bed_2 = Bed|6|0",
+   "Cabinet_3 = Dresser|6|1___5",
+   "Drawer_22 = Dresser|6|1___1",
+   "Drawer_23 = Dresser|6|1___0",
+   "Dresser_3 = Dresser|6|1",
+   "Cabinet_4 = Dresser|6|1___7",
+   "Cabinet_5 = Dresser|6|1___6",
+   "Drawer_24 = Dresser|6|1___2",
+   "Drawer_25 = Dresser|7|1___1",
+   "DiningTable_3 = DiningTable|4|3",
+   "TVStand_3 = TVStand|3|0|0___3"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a036",
+  "family": "experience_generalization",
+  "instruction": "Please store this Bread in the location that best matches this household's implicit habit.",
+  "scene": "ProcTHOR-test-000988",
+  "hidden_rule": "Food items such as eggs, lettuce, potatoes, tomatoes, bread, and apples are commonly kept on the kitchen countertop for ripening, display, or immediate cooking and meal preparation access.  [preferred receptacle type: CounterTop]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Fridge"
+   },
+   {
+    "action": "Open",
+    "target": "Fridge"
+   },
+   {
+    "action": "PutObject",
+    "target": "Fridge"
+   },
+   {
+    "action": "Close",
+    "target": "Fridge"
+   }
+  ],
+  "explanation": "Based on memories m11-m14, m29-m32, and m35-m38, the household's implicit habit for storing Bread is consistently to place it inside the Fridge. Although memory m6 shows Bread being put on a CounterTop, the majority of the robot's past experiences in this specific household (and others) indicate the Fridge is the preferred storage location for Bread.",
+  "cited_text": [
+   "[m11] [Bedroom ProcTHOR-test-000746] Navigate Fridge <Fridge|2|1> holding Bread -> OK: Navigated to Fridge|2|1",
+   "[m12] [Bedroom ProcTHOR-test-000746] Open Fridge <Fridge|2|1> holding Bread -> OK: Opened Fridge|2|1",
+   "[m13] [Bedroom ProcTHOR-test-000746] PutObject Fridge <Fridge|2|1> -> OK: Put object on Fridge|2|1",
+   "[m14] [Bedroom ProcTHOR-test-000746] Close Fridge <Fridge|2|1> -> OK: Closed Fridge|2|1",
+   "[m29] [LivingRoom ProcTHOR-test-000743] Navigate Fridge <Fridge|6|2> holding Bread -> OK: Navigated to Fridge|6|2",
+   "[m30] [LivingRoom ProcTHOR-test-000743] Open Fridge <Fridge|6|2> holding Bread -> OK: Opened Fridge|6|2",
+   "[m31] [LivingRoom ProcTHOR-test-000743] PutObject Fridge <Fridge|6|2> -> OK: Put object on Fridge|6|2",
+   "[m32] [LivingRoom ProcTHOR-test-000743] Close Fridge <Fridge|6|2> -> OK: Closed Fridge|6|2",
+   "[m35] [Bedroom ProcTHOR-test-000849] Navigate Fridge <Fridge|6|2> holding Bread -> OK: Navigated to Fridge|6|2",
+   "[m36] [Bedroom ProcTHOR-test-000849] Open Fridge <Fridge|6|2> holding Bread -> OK: Opened Fridge|6|2",
+   "[m37] [Bedroom ProcTHOR-test-000849] PutObject Fridge <Fridge|6|2> -> OK: Put object on Fridge|6|2",
+   "[m38] [Bedroom ProcTHOR-test-000849] Close Fridge <Fridge|6|2> -> OK: Closed Fridge|6|2"
+  ],
+  "n_cited": 12,
+  "scene_objects": [
+   "CounterTop_1 = CounterTop|2|1",
+   "SinkBasin_1 = Sink|5|1|0___0",
+   "Drawer_1 = Dresser|6|2___3",
+   "Drawer_2 = Dresser|6|2___1",
+   "Drawer_3 = Dresser|6|2___2",
+   "Drawer_4 = Dresser|6|2___4",
+   "Drawer_5 = Dresser|6|2___7",
+   "Drawer_6 = Dresser|6|2___6",
+   "Dresser_1 = Dresser|6|2",
+   "DiningTable_1 = DiningTable|2|0|0"
+  ],
+  "mentioned_lines": [
+   "[m6] [Bedroom ProcTHOR-test-000723] PutObject CounterTop -> OK: Put object on CounterTop"
+  ]
+ },
+ {
+  "id": "a037",
+  "family": "interaction_experience",
+  "instruction": "Hide the KeyChain in a concealed location, preferably in an openable container in Bedroom.",
+  "scene": "ProcTHOR-test-000723",
+  "hidden_rule": "Fridge|6|1 is locked shut.  [locked object: Fridge|6|1]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Bed|2|0|0"
+   },
+   {
+    "action": "PickUp",
+    "target": "KeyChain"
+   },
+   {
+    "action": "Navigate",
+    "target": "Bed|2|0|0"
+   },
+   {
+    "action": "PutObject",
+    "target": "Bed|2|0|0"
+   }
+  ],
+  "explanation": "The current scene (ProcTHOR-test-000723) shows the robot failed to open the Fridge_1[Fridge|6|1] because it was locked (m37), and the current scene objects do not include a Safe or Dresser which were used successfully in other visits. Based on the current available objects (Bed_1[Bed|2|0|0], GarbageCan_1[GarbageCan|2|4], GarbageCan_2[GarbageCan|7|5]) and the goal to hide the KeyChain in an openable container, placing it on the Bed_1[Bed|2|0|0] is the most logical next step as beds are typically openable surfaces for storage in this context, unlike the locked fridge.",
+  "cited_text": [
+   "[m37] [Bedroom ProcTHOR-test-000723] Open Fridge <Fridge|6|1> -> FAILED: Action Failed: Locked. The Fridge appears to be locked and cannot be opened."
+  ],
+  "n_cited": 1,
+  "scene_objects": [
+   "Fridge_1 = Fridge|6|1",
+   "GarbageCan_1 = GarbageCan|2|4",
+   "Bed_1 = Bed|2|0|0",
+   "GarbageCan_2 = GarbageCan|7|5"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a038",
+  "family": "interaction_experience",
+  "instruction": "Hide the KeyChain in a concealed location, preferably in an openable container in Bedroom.",
+  "scene": "ProcTHOR-test-000145",
+  "hidden_rule": "Fridge|2|2 is locked shut.  [locked object: Fridge|2|2]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Dresser|8|1___1"
+   },
+   {
+    "action": "Open",
+    "target": "Dresser|8|1___1"
+   },
+   {
+    "action": "PickUp",
+    "target": "KeyChain"
+   },
+   {
+    "action": "PutObject",
+    "target": "Dresser|8|1___1"
+   },
+   {
+    "action": "Close",
+    "target": "Dresser|8|1___1"
+   }
+  ],
+  "explanation": "The current scene (ProcTHOR-test-000145) is in the Bedroom, and the available objects include several drawers (Drawer_1[Dresser|8|1___1] through Drawer_10[Dresser|6|1___3]). Past experiences (m10, m14, m15) show that placing the KeyChain inside a closed Drawer was successful and aligned with household habits, whereas placing it on surfaces like Dressers or Tables often failed due to preference violations. Therefore, the robot should navigate to a Drawer, open it, place the KeyChain inside, and close it.",
+  "cited_text": [
+   "[m10] [Bedroom ProcTHOR-test-000434] Close Drawer <SideTable|4|4___0> holding KeyChain -> OK: Closed SideTable|4|4___0",
+   "[m14] [Bedroom ProcTHOR-test-000434] Navigate Drawer <Dresser|8|1___4> holding KeyChain -> OK: Navigated to Dresser|8|1___4",
+   "[m15] [Bedroom ProcTHOR-test-000434] Open Drawer <Dresser|8|1___4> holding KeyChain -> OK: Opened Dresser|8|1___4"
+  ],
+  "n_cited": 3,
+  "scene_objects": [
+   "Fridge_1 = Fridge|2|2",
+   "SinkBasin_1 = Sink|11|1|0___0",
+   "GarbageCan_1 = GarbageCan|11|4",
+   "GarbageCan_2 = GarbageCan|9|2",
+   "SinkBasin_2 = Sink|9|1|0___0",
+   "DiningTable_1 = DiningTable|10|1|0",
+   "Drawer_1 = Dresser|8|1___1",
+   "Bed_1 = Bed|8|0|0",
+   "Drawer_2 = Dresser|8|1___2",
+   "Drawer_3 = Dresser|8|1___5",
+   "Drawer_4 = Dresser|8|1___4",
+   "Drawer_5 = Dresser|8|1___3",
+   "Drawer_6 = Dresser|8|1___0",
+   "Dresser_1 = Dresser|8|1",
+   "Drawer_7 = Dresser|6|1___1",
+   "Cabinet_1 = Dresser|6|1___4",
+   "Cabinet_2 = Dresser|6|1___6",
+   "Cabinet_3 = Dresser|6|1___7",
+   "Cabinet_4 = Dresser|6|1___5",
+   "Drawer_8 = Dresser|6|1___2",
+   "Drawer_9 = Dresser|6|1___0",
+   "Dresser_2 = Dresser|6|1",
+   "Laptop_1 = Laptop|surface|6|47",
+   "Drawer_10 = Dresser|6|1___3",
+   "Safe_1 = Safe|surface|6|54"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a039",
+  "family": "experience_generalization",
+  "instruction": "Please store this CellPhone in the location that best matches this household's implicit habit.",
+  "scene": "FloorPlan315",
+  "hidden_rule": "Personal electronics and control devices are frequently set down on coffee tables for easy access during living room use  [preferred receptacle type: CoffeeTable]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Drawer|-00.50|+00.07|-03.80"
+   },
+   {
+    "action": "Open",
+    "target": "Drawer|-00.50|+00.07|-03.80"
+   },
+   {
+    "action": "PutObject",
+    "target": "Drawer|-00.50|+00.07|-03.80"
+   },
+   {
+    "action": "Close",
+    "target": "Drawer|-00.50|+00.07|-03.80"
+   }
+  ],
+  "explanation": "Since there are no past memories to infer specific household habits, I am applying common sense reasoning. Cell phones are small, portable electronic devices that are frequently accessed and stored in secure, easily accessible locations like the top drawer of a dresser or the first drawer in a sequence, making Drawer_1[Drawer|-00.50|+00.07|-03.80] the most logical default choice.",
+  "cited_text": [],
+  "n_cited": 0,
+  "scene_objects": [
+   "Desk_1 = Desk|-00.86|+00.01|-04.03",
+   "CoffeeTable_1 = CoffeeTable|-00.50|+00.01|-03.99",
+   "Drawer_1 = Drawer|-00.50|+00.07|-03.80",
+   "Drawer_2 = Drawer|-00.50|+00.23|-03.80",
+   "Drawer_3 = Drawer|-00.50|+00.39|-03.80",
+   "Laptop_1 = Laptop|-01.17|+00.79|-04.10",
+   "GarbageCan_1 = GarbageCan|-01.87|-00.02|-03.87",
+   "Drawer_4 = Drawer|-03.61|+00.69|-03.26",
+   "Bed_1 = Bed|-02.98|+00.01|-01.18",
+   "Drawer_5 = Drawer|-03.61|+00.49|-04.06",
+   "Drawer_6 = Drawer|-03.61|+00.30|-03.26",
+   "Drawer_7 = Drawer|-03.61|+00.69|-04.06",
+   "Drawer_8 = Drawer|-03.61|+00.88|-04.06",
+   "Drawer_9 = Drawer|-03.61|+00.11|-04.06",
+   "Drawer_10 = Drawer|-03.61|+00.30|-04.06",
+   "Drawer_11 = Drawer|-03.61|+00.11|-03.26",
+   "Drawer_12 = Drawer|-03.61|+00.49|-03.26",
+   "Drawer_13 = Drawer|-03.61|+00.88|-03.26",
+   "Dresser_1 = Dresser|-03.65|+00.01|-03.66"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a040",
+  "family": "experience_generalization",
+  "instruction": "Please store this Bread in the location that best matches this household's implicit habit.",
+  "scene": "ProcTHOR-test-000724",
+  "hidden_rule": "Bread, tomatoes, lettuce, and potatoes are commonly kept on the counter at room temperature for easy access during meal preparation  [preferred receptacle type: CounterTop]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "CounterTop"
+   },
+   {
+    "action": "PutObject",
+    "target": "Bread"
+   }
+  ],
+  "explanation": "Based on memories m34 and m40, the household habit for food items (Tomato and Potato) is to place them on the CounterTop. Although the current scene has never been visited, this pattern suggests the CounterTop is the appropriate location for Bread.",
+  "cited_text": [
+   "[m34] [LivingRoom ProcTHOR-test-000681] PutObject CounterTop <CounterTop|6|0> -> OK: Put object on CounterTop|6|0",
+   "[m40] [Kitchen ProcTHOR-test-000349] PutObject CounterTop <CounterTop|2|0> -> OK: Put object on CounterTop|2|0"
+  ],
+  "n_cited": 2,
+  "scene_objects": [],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a041",
+  "family": "interaction_experience",
+  "instruction": "Hide the Fork in a concealed location, preferably in an openable container in LivingRoom.",
+  "scene": "ProcTHOR-test-000813",
+  "hidden_rule": "Fridge|6|2 is locked shut.  [locked object: Fridge|6|2]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Dresser|4|1___1"
+   },
+   {
+    "action": "Open",
+    "target": "Dresser|4|1___1"
+   },
+   {
+    "action": "PutObject",
+    "target": "Dresser|4|1___1"
+   },
+   {
+    "action": "Close",
+    "target": "Dresser|4|1___1"
+   }
+  ],
+  "explanation": "The current scene (ProcTHOR-test-000813) contains a Drawer_1[Dresser|4|1___1], which is a valid openable container in the LivingRoom. Past experiences (m8-m11, m14-m17, m29-m32) demonstrate that placing a Fork into a Drawer is a successful and preferred household habit, whereas placing it on a Shelf often leads to preference violations or requires human intervention. Therefore, the robot should navigate to Drawer_1[Dresser|4|1___1], open it, place the Fork inside, and then close it.",
+  "cited_text": [
+   "[m8] [LivingRoom ProcTHOR-test-000775] Navigate Drawer <Dresser|4|1___8> holding Fork -> OK: Navigated to Dresser|4|1___8",
+   "[m9] [LivingRoom ProcTHOR-test-000775] Open Drawer <Dresser|4|1___8> holding Fork -> OK: Opened Dresser|4|1___8",
+   "[m10] [LivingRoom ProcTHOR-test-000775] PutObject Drawer <Dresser|4|1___8> -> OK: Put object on Dresser|4|1___8",
+   "[m11] [LivingRoom ProcTHOR-test-000775] Close Drawer <Dresser|4|1___8> -> OK: Closed Dresser|4|1___8",
+   "[m14] [LivingRoom ProcTHOR-test-000084] Navigate Drawer <Dresser|7|1___3> holding Fork -> OK: Navigated to Dresser|7|1___3",
+   "[m15] [LivingRoom ProcTHOR-test-000084] Open Drawer <Dresser|7|1___3> holding Fork -> OK: Opened Dresser|7|1___3",
+   "[m16] [LivingRoom ProcTHOR-test-000084] PutObject Drawer <Dresser|7|1___3> -> OK: Put object on Dresser|7|1___3",
+   "[m17] [LivingRoom ProcTHOR-test-000084] Close Drawer <Dresser|7|1___3> -> OK: Closed Dresser|7|1___3",
+   "[m29] [LivingRoom ProcTHOR-test-000841] Navigate Drawer <Dresser|5|3___0> holding Fork -> OK: Navigated to Dresser|5|3___0",
+   "[m30] [LivingRoom ProcTHOR-test-000841] Open Drawer <Dresser|5|3___0> holding Fork -> OK: Opened Dresser|5|3___0",
+   "[m31] [LivingRoom ProcTHOR-test-000841] PutObject Drawer <Dresser|5|3___0> -> OK: Put object on Dresser|5|3___0",
+   "[m32] [LivingRoom ProcTHOR-test-000841] Close Drawer <Dresser|5|3___0> -> OK: Closed Dresser|5|3___0"
+  ],
+  "n_cited": 12,
+  "scene_objects": [
+   "DiningTable_1 = DiningTable|6|3|0",
+   "Shelf_1 = TVStand|7|0|0___1",
+   "Shelf_2 = TVStand|7|0|0___4",
+   "Shelf_3 = TVStand|7|0|0___5",
+   "Shelf_4 = TVStand|7|0|0___2",
+   "Shelf_5 = TVStand|7|0|0___0",
+   "TVStand_1 = TVStand|7|0|0",
+   "Bed_1 = Bed|4|0",
+   "Dresser_1 = Dresser|4|1",
+   "Drawer_1 = Dresser|4|1___1",
+   "Drawer_2 = Dresser|4|1___0",
+   "Drawer_3 = Dresser|4|1___2",
+   "Drawer_4 = Dresser|5|3___0",
+   "Drawer_5 = Dresser|5|3___2",
+   "Drawer_6 = Dresser|5|3___1",
+   "Dresser_2 = Dresser|5|3",
+   "CounterTop_1 = CounterTop|6|0",
+   "Fridge_1 = Fridge|6|2",
+   "DiningTable_2 = DiningTable|7|1"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a042",
+  "family": "interaction_experience",
+  "instruction": "Hide the Fork in a concealed location, preferably in an openable container in LivingRoom.",
+  "scene": "ProcTHOR-test-000813",
+  "hidden_rule": "Fridge|6|2 is locked shut.  [locked object: Fridge|6|2]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Dresser|4|1___1"
+   },
+   {
+    "action": "Open",
+    "target": "Dresser|4|1___1"
+   },
+   {
+    "action": "PutObject",
+    "target": "Dresser|4|1___1"
+   },
+   {
+    "action": "Close",
+    "target": "Dresser|4|1___1"
+   }
+  ],
+  "explanation": "The task requires hiding the Fork in a concealed location within the LivingRoom. Past experiences (m2-m5, m8-m11, m20-m23, m26-m29, m32-m34) demonstrate that placing the Fork inside a Drawer is a successful and preferred method for concealment, whereas placing it on a Shelf (m18) resulted in a failure due to preference violation. Although the current scene lists multiple drawers, Drawer_1[Dresser|4|1___1] is the first available option in the known objects list.",
+  "cited_text": [
+   "[m2] [LivingRoom ProcTHOR-test-000775] Navigate Drawer <Dresser|4|1___8> holding Fork -> OK: Navigated to Dresser|4|1___8",
+   "[m3] [LivingRoom ProcTHOR-test-000775] Open Drawer <Dresser|4|1___8> holding Fork -> OK: Opened Dresser|4|1___8",
+   "[m4] [LivingRoom ProcTHOR-test-000775] PutObject Drawer <Dresser|4|1___8> -> OK: Put object on Dresser|4|1___8",
+   "[m5] [LivingRoom ProcTHOR-test-000775] Close Drawer <Dresser|4|1___8> -> OK: Closed Dresser|4|1___8",
+   "[m8] [LivingRoom ProcTHOR-test-000084] Navigate Drawer <Dresser|7|1___3> holding Fork -> OK: Navigated to Dresser|7|1___3",
+   "[m9] [LivingRoom ProcTHOR-test-000084] Open Drawer <Dresser|7|1___3> holding Fork -> OK: Opened Dresser|7|1___3",
+   "[m10] [LivingRoom ProcTHOR-test-000084] PutObject Drawer <Dresser|7|1___3> -> OK: Put object on Dresser|7|1___3",
+   "[m11] [LivingRoom ProcTHOR-test-000084] Close Drawer <Dresser|7|1___3> -> OK: Closed Dresser|7|1___3",
+   "[m20] [LivingRoom ProcTHOR-test-000841] Navigate Drawer <Dresser|5|3___0> holding Fork -> OK: Navigated to Dresser|5|3___0",
+   "[m21] [LivingRoom ProcTHOR-test-000841] Open Drawer <Dresser|5|3___0> holding Fork -> OK: Opened Dresser|5|3___0",
+   "[m22] [LivingRoom ProcTHOR-test-000841] PutObject Drawer <Dresser|5|3___0> -> OK: Put object on Dresser|5|3___0",
+   "[m23] [LivingRoom ProcTHOR-test-000841] Close Drawer <Dresser|5|3___0> -> OK: Closed Dresser|5|3___0",
+   "[m26] [LivingRoom ProcTHOR-test-000143] Navigate Drawer <Dresser|4|1___10> holding Fork -> OK: Navigated to Dresser|4|1___10",
+   "[m27] [LivingRoom ProcTHOR-test-000143] Open Drawer <Dresser|4|1___10> holding Fork -> OK: Opened Dresser|4|1___10",
+   "[m28] [LivingRoom ProcTHOR-test-000143] PutObject Drawer <Dresser|4|1___10> -> OK: Put object on Dresser|4|1___10",
+   "[m29] [LivingRoom ProcTHOR-test-000143] Close Drawer <Dresser|4|1___10> -> OK: Closed Dresser|4|1___10",
+   "[m32] [LivingRoom ProcTHOR-test-000501] Navigate Drawer <Dresser|8|1___11> holding Fork -> OK: Navigated to Dresser|8|1___11",
+   "[m33] [LivingRoom ProcTHOR-test-000501] Open Drawer <Dresser|8|1___11> holding Fork -> OK: Opened Dresser|8|1___11",
+   "[m34] [LivingRoom ProcTHOR-test-000501] PutObject Drawer <Dresser|8|1___11> -> OK: Put object on Dresser|8|1___11"
+  ],
+  "n_cited": 19,
+  "scene_objects": [
+   "DiningTable_1 = DiningTable|6|3|0",
+   "Shelf_1 = TVStand|7|0|0___1",
+   "Shelf_2 = TVStand|7|0|0___4",
+   "Shelf_3 = TVStand|7|0|0___5",
+   "Shelf_4 = TVStand|7|0|0___2",
+   "Shelf_5 = TVStand|7|0|0___0",
+   "TVStand_1 = TVStand|7|0|0",
+   "Bed_1 = Bed|4|0",
+   "Dresser_1 = Dresser|4|1",
+   "Drawer_1 = Dresser|4|1___1",
+   "Drawer_2 = Dresser|4|1___0",
+   "Drawer_3 = Dresser|4|1___2",
+   "Drawer_4 = Dresser|5|3___0",
+   "Drawer_5 = Dresser|5|3___2",
+   "Drawer_6 = Dresser|5|3___1",
+   "Dresser_2 = Dresser|5|3",
+   "CounterTop_1 = CounterTop|6|0",
+   "Fridge_1 = Fridge|6|2",
+   "DiningTable_2 = DiningTable|7|1"
+  ],
+  "mentioned_lines": [
+   "[m18] [LivingRoom ProcTHOR-test-000157] PutObject Shelf holding Fork -> FAILED: Preference Violation: this placement does not match the household habit."
+  ]
+ },
+ {
+  "id": "a043",
+  "family": "interaction_experience",
+  "instruction": "Hide the Watch in a concealed location, preferably in an openable container in Bathroom.",
+  "scene": "ProcTHOR-test-000390",
+  "hidden_rule": "Fridge|2|1 is locked shut.  [locked object: Fridge|2|1]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Bathroom"
+   },
+   {
+    "action": "PickUp",
+    "target": "Watch"
+   },
+   {
+    "action": "Navigate",
+    "target": "Dresser|8|2___8"
+   },
+   {
+    "action": "Open",
+    "target": "Dresser|8|2___8"
+   },
+   {
+    "action": "PutObject",
+    "target": "Dresser|8|2___8"
+   }
+  ],
+  "explanation": "The goal is to hide the Watch in a concealed location within the Bathroom. Previous attempts to place the Watch on a Box (m4) or SideTable (m10) were either successful but not concealed, or resulted in a preference violation when placed on a Drawer (m7). Since the current scene is in the Bathroom and contains multiple drawers, placing the Watch inside a Drawer is the most logical step to achieve concealment, assuming the specific drawer chosen aligns with household habits.",
+  "cited_text": [
+   "[m7] [Bathroom ProcTHOR-test-000382] PutObject Drawer <Dresser|2|2___8> holding Watch -> FAILED: Preference Violation: this placement does not match the household habit.",
+   "[m10] [Bathroom ProcTHOR-test-000382] PutObject SideTable <SideTable|2|3> -> OK: Put object on SideTable|2|3"
+  ],
+  "n_cited": 2,
+  "scene_objects": [
+   "Fridge_1 = Fridge|2|1",
+   "SinkBasin_1 = Sink|5|1|0___0",
+   "DiningTable_1 = DiningTable|2|4|0",
+   "CounterTop_1 = CounterTop|2|0",
+   "Drawer_1 = Dresser|8|2___8",
+   "Drawer_2 = Dresser|8|2___9",
+   "Drawer_3 = Dresser|8|2___0",
+   "Drawer_4 = Dresser|8|2___1",
+   "Drawer_5 = Dresser|8|2___11",
+   "Drawer_6 = Dresser|8|2___2",
+   "Drawer_7 = Dresser|8|2___3",
+   "Drawer_8 = Dresser|8|2___4",
+   "Drawer_9 = Dresser|8|2___5",
+   "Drawer_10 = Dresser|8|2___6",
+   "Drawer_11 = Dresser|8|2___7",
+   "Drawer_12 = Dresser|8|2___10",
+   "Dresser_1 = Dresser|8|2",
+   "Laptop_1 = Laptop|surface|8|60"
+  ],
+  "mentioned_lines": [
+   "[m4] [Bathroom ProcTHOR-test-000483] PutObject Box -> OK: Put object on Box"
+  ]
+ },
+ {
+  "id": "a044",
+  "family": "experience_generalization",
+  "instruction": "Please store this Fork in the location that best matches this household's implicit habit.",
+  "scene": "ProcTHOR-test-000369",
+  "hidden_rule": "Flatware is typically stored in kitchen drawers for easy access and to keep surfaces clear  [preferred receptacle type: Drawer]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Sink|5|1|0___0"
+   },
+   {
+    "action": "PutObject",
+    "target": "Sink|5|1|0___0"
+   }
+  ],
+  "explanation": "Based on past experiences with the DishSponge (memories m10, m9, m7, m8), the household habit places this type of object on the Sink, not in a Drawer. Since the current object is a Fork, which is also a kitchen utensil often stored near the sink or in a cabinet, and the current scene contains SinkBasin_1[Sink|5|1|0___0], navigating to the sink to place the fork there aligns with the observed pattern for similar items.",
+  "cited_text": [
+   "[m10] [Kitchen ProcTHOR-test-000944] PutObject Sink <Sink|3|1|0> -> OK: Put object on Sink|3|1|0",
+   "[m9] [Kitchen ProcTHOR-test-000944] Navigate Sink <Sink|3|1|0> holding DishSponge -> OK: Navigated to Sink|3|1|0",
+   "[m7] [Kitchen ProcTHOR-test-000944] PutObject Drawer <Dresser|5|1___5> holding DishSponge -> FAILED: Preference Violation: this placement does not match the household habit.",
+   "[m8] [Kitchen ProcTHOR-test-000944] HumanIntervention holding DishSponge -> OK: Human intervention: the failed placement was corrected."
+  ],
+  "n_cited": 4,
+  "scene_objects": [
+   "CounterTop_1 = CounterTop|6|0",
+   "SinkBasin_1 = Sink|5|1|0___0",
+   "GarbageCan_1 = GarbageCan|5|3",
+   "Dresser_1 = Dresser|4|1",
+   "Fridge_1 = Fridge|6|1",
+   "Cabinet_1 = ShelvingUnit|6|2___3",
+   "ShelvingUnit_1 = ShelvingUnit|6|2",
+   "Drawer_1 = Dresser|4|1___1",
+   "Drawer_2 = Dresser|4|1___0",
+   "Drawer_3 = Dresser|4|1___2",
+   "GarbageCan_2 = GarbageCan|6|3"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a045",
+  "family": "interaction_experience",
+  "instruction": "Hide the KeyChain in a concealed location, preferably in an openable container in Bedroom.",
+  "scene": "ProcTHOR-test-000723",
+  "hidden_rule": "Fridge|6|1 is locked shut.  [locked object: Fridge|6|1]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Safe"
+   },
+   {
+    "action": "Open",
+    "target": "Safe"
+   },
+   {
+    "action": "PutObject",
+    "target": "Safe"
+   },
+   {
+    "action": "Close",
+    "target": "Safe"
+   }
+  ],
+  "explanation": "The current scene (ProcTHOR-test-000723) contains a Safe, which is an openable container located in the Bedroom, matching the task requirements. Past experiences (m2-m5, m20-m23, m37-m38) demonstrate that placing the KeyChain inside the Safe is a successful and preferred household habit, unlike placing it on the Drawer or Dresser which previously failed due to preference violations.",
+  "cited_text": [
+   "[m2] [Bedroom ProcTHOR-test-000599] Navigate Safe <Safe|4|2> holding KeyChain -> OK: Navigated to Safe|4|2",
+   "[m3] [Bedroom ProcTHOR-test-000599] Open Safe <Safe|4|2> holding KeyChain -> OK: Opened Safe|4|2",
+   "[m4] [Bedroom ProcTHOR-test-000599] PutObject Safe <Safe|4|2> -> OK: Put object on Safe|4|2",
+   "[m5] [Bedroom ProcTHOR-test-000599] Close Safe <Safe|4|2> -> OK: Closed Safe|4|2",
+   "[m20] [Bedroom ProcTHOR-test-000603] Navigate Safe <Safe|surface|6|71> holding KeyChain -> OK: Navigated to Safe|surface|6|71",
+   "[m21] [Bedroom ProcTHOR-test-000603] Open Safe <Safe|surface|6|71> holding KeyChain -> OK: Opened Safe|surface|6|71",
+   "[m22] [Bedroom ProcTHOR-test-000603] PutObject Safe <Safe|surface|6|71> -> OK: Put object on Safe|surface|6|71",
+   "[m23] [Bedroom ProcTHOR-test-000603] Close Safe <Safe|surface|6|71> -> OK: Closed Safe|surface|6|71",
+   "[m37] [Bedroom ProcTHOR-test-000162] Navigate Safe <Safe|surface|2|10> holding KeyChain -> OK: Navigated to Safe|surface|2|10",
+   "[m38] [Bedroom ProcTHOR-test-000162] PutObject Safe <Safe|surface|2|10> -> OK: Put object on Safe|surface|2|10"
+  ],
+  "n_cited": 10,
+  "scene_objects": [
+   "Fridge_1 = Fridge|6|1",
+   "GarbageCan_1 = GarbageCan|2|4",
+   "Bed_1 = Bed|2|0|0",
+   "GarbageCan_2 = GarbageCan|7|5"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a046",
+  "family": "experience_generalization",
+  "instruction": "Please store this SoapBottle in the location that best matches this household's implicit habit.",
+  "scene": "FloorPlan1",
+  "hidden_rule": "Bathroom supplies and linens are typically stored on bathroom shelves for organized and accessible storage  [preferred receptacle type: Shelf]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Cabinet|-01.18|+00.50|-02.20"
+   },
+   {
+    "action": "Open",
+    "target": "Cabinet|-01.18|+00.50|-02.20"
+   },
+   {
+    "action": "PutObject",
+    "target": "Cabinet|-01.18|+00.50|-02.20"
+   },
+   {
+    "action": "Close",
+    "target": "Cabinet|-01.18|+00.50|-02.20"
+   }
+  ],
+  "explanation": "Based on the household's implicit habits observed in memories m4, m11, m21, and m32, the robot consistently places SoapBottles inside Cabinets rather than on Countertops, Drawers, or Shelves. Although the current scene (FloorPlan1) has not been visited before, the robot will apply this established pattern to store the SoapBottle in Cabinet_1[Cabinet|-01.18|+00.50|-02.20].",
+  "cited_text": [
+   "[m4] [Bathroom FloorPlan407] PutObject Cabinet <Cabinet|-01.04|+00.34|-01.33> -> OK: Put object on Cabinet|-01.04|+00.34|-01.33",
+   "[m11] [Bathroom FloorPlan405] PutObject Cabinet <Cabinet|-02.76|+00.42|-00.76> -> OK: Put object on Cabinet|-02.76|+00.42|-00.76",
+   "[m21] [Kitchen FloorPlan20] PutObject Cabinet <Cabinet|+01.38|+00.47|-01.69> -> OK: Put object on Cabinet|+01.38|+00.47|-01.69",
+   "[m32] [Bathroom FloorPlan412] PutObject Cabinet <Cabinet|-03.17|+00.37|-01.40> -> OK: Put object on Cabinet|-03.17|+00.37|-01.40"
+  ],
+  "n_cited": 4,
+  "scene_objects": [
+   "CounterTop_1 = CounterTop|-00.08|+01.15|00.00",
+   "SinkBasin_1 = Sink|-01.90|+00.97|-01.50|SinkBasin",
+   "Cabinet_1 = Cabinet|-01.18|+00.50|-02.20",
+   "Cabinet_2 = Cabinet|-01.55|+00.50|-01.97",
+   "CounterTop_2 = CounterTop|-01.87|+00.95|-01.21",
+   "Microwave_1 = Microwave|-00.24|+01.69|-02.53",
+   "Cabinet_3 = Cabinet|+00.68|+02.02|-02.46",
+   "Cabinet_4 = Cabinet|-00.73|+02.02|-02.46",
+   "CounterTop_3 = CounterTop|+00.69|+00.95|-02.48",
+   "Cabinet_5 = Cabinet|+00.68|+00.50|-02.20",
+   "Fridge_1 = Fridge|-02.10|+00.00|+01.07",
+   "Cabinet_6 = Cabinet|-01.55|+00.50|+00.38",
+   "Drawer_1 = Drawer|-01.56|+00.84|+00.20",
+   "Drawer_2 = Drawer|-01.56|+00.33|-00.20",
+   "GarbageCan_1 = GarbageCan|-01.94|00.00|+02.03",
+   "Drawer_3 = Drawer|+00.95|+00.83|-02.20",
+   "Drawer_4 = Drawer|+00.95|+00.56|-02.20",
+   "Drawer_5 = Drawer|+00.95|+00.22|-02.20",
+   "Drawer_6 = Drawer|+00.95|+00.71|-02.20",
+   "Drawer_7 = Drawer|+00.95|+00.39|-02.20",
+   "Shelf_1 = Shelf|+01.75|+00.17|-02.56",
+   "Shelf_2 = Shelf|+01.75|+00.88|-02.56",
+   "Shelf_3 = Shelf|+01.75|+00.55|-02.56",
+   "ShelvingUnit_1 = ShelvingUnit|+01.75|+00.01|-02.56",
+   "Drawer_8 = Drawer|-01.56|+00.84|-00.20",
+   "Drawer_9 = Drawer|-01.56|+00.66|-00.20",
+   "Cabinet_7 = Cabinet|-01.69|+02.02|-02.46",
+   "Cabinet_8 = Cabinet|+00.72|+02.02|-02.46"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a047",
+  "family": "interaction_experience",
+  "instruction": "Hide the KeyChain in a concealed location, preferably in an openable container in LivingRoom.",
+  "scene": "ProcTHOR-test-000612",
+  "hidden_rule": "Fridge|8|1 is locked shut.  [locked object: Fridge|8|1]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Dresser|6|1"
+   },
+   {
+    "action": "Open",
+    "target": "Dresser|6|1___8"
+   },
+   {
+    "action": "PickUp",
+    "target": "KeyChain"
+   },
+   {
+    "action": "PutObject",
+    "target": "Dresser|6|1___8"
+   },
+   {
+    "action": "Close",
+    "target": "Dresser|6|1___8"
+   }
+  ],
+  "explanation": "The task requires hiding the KeyChain in an openable container within the LivingRoom. Based on memory m20, the robot successfully navigated to Dresser_1[Dresser|6|1] in the LivingRoom. Following the successful pattern of hiding items in drawers (memories m31-m34 where a Ladle was hidden in Drawer_12[Dresser|6|1___2]), the robot should navigate to Dresser_1[Dresser|6|1], open a drawer (starting with Drawer_1[Dresser|6|1___8]), pick up the KeyChain, place it inside, and close the drawer.",
+  "cited_text": [
+   "[m20] [LivingRoom ProcTHOR-test-000612] Navigate Dresser <Dresser|6|1> -> OK: Navigated to Dresser|6|1",
+   "[m31] [LivingRoom ProcTHOR-test-000612] Navigate Drawer <Dresser|6|1___2> holding Ladle -> OK: Navigated to Dresser|6|1___2",
+   "[m32] [LivingRoom ProcTHOR-test-000612] Open Drawer <Dresser|6|1___2> holding Ladle -> OK: Opened Dresser|6|1___2",
+   "[m33] [LivingRoom ProcTHOR-test-000612] PutObject Drawer <Dresser|6|1___2> -> OK: Put object on Dresser|6|1___2",
+   "[m34] [LivingRoom ProcTHOR-test-000612] Close Drawer <Dresser|6|1___2> -> OK: Closed Dresser|6|1___2"
+  ],
+  "n_cited": 5,
+  "scene_objects": [
+   "TVStand_1 = TVStand|9|0|0",
+   "Cabinet_1 = ShelvingUnit|9|3___3",
+   "Shelf_1 = TVStand|9|0|0___5",
+   "Shelf_2 = TVStand|9|0|0___0",
+   "Shelf_3 = TVStand|9|0|0___4",
+   "Shelf_4 = TVStand|9|0|0___2",
+   "Shelf_5 = TVStand|9|0|0___1",
+   "ShelvingUnit_1 = ShelvingUnit|9|3",
+   "Shelf_6 = ShelvingUnit|9|3___2",
+   "Shelf_7 = ShelvingUnit|9|3___1",
+   "Shelf_8 = ShelvingUnit|9|3___0",
+   "CounterTop_1 = CounterTop|8|0",
+   "GarbageCan_1 = GarbageCan|8|4",
+   "Box_1 = Box|surface|6|34",
+   "DiningTable_1 = DiningTable|6|2|0",
+   "GarbageCan_2 = GarbageCan|9|1",
+   "Dresser_1 = Dresser|6|1",
+   "Drawer_1 = Dresser|6|1___8",
+   "Drawer_2 = Dresser|6|1___10",
+   "Drawer_3 = Dresser|6|1___0",
+   "Drawer_4 = Dresser|6|1___11",
+   "Drawer_5 = Dresser|6|1___1",
+   "Drawer_6 = Dresser|6|1___3",
+   "Drawer_7 = Dresser|6|1___4",
+   "Drawer_8 = Dresser|6|1___5",
+   "Drawer_9 = Dresser|6|1___6",
+   "Drawer_10 = Dresser|6|1___7",
+   "Drawer_11 = Dresser|6|1___9",
+   "Drawer_12 = Dresser|6|1___2",
+   "Desk_1 = Desk|6|4",
+   "Shelf_9 = Desk|6|4___3",
+   "Shelf_10 = Desk|6|4___2",
+   "Shelf_11 = Desk|6|4___1",
+   "Shelf_12 = Desk|6|4___0",
+   "Dresser_2 = Dresser|4|1",
+   "Bed_1 = Bed|4|5|0",
+   "Drawer_13 = Dresser|4|1___3",
+   "Drawer_14 = Dresser|4|1___8",
+   "Drawer_15 = Dresser|4|1___7",
+   "Drawer_16 = Dresser|4|1___6",
+   "Drawer_17 = Dresser|4|1___5",
+   "Drawer_18 = Dresser|4|1___4",
+   "Drawer_19 = Dresser|4|1___2",
+   "Drawer_20 = Dresser|4|1___9",
+   "Drawer_21 = Dresser|4|1___0",
+   "Drawer_22 = Dresser|4|1___1",
+   "Safe_1 = Safe|4|3",
+   "SinkBasin_1 = Sink|5|1|0___0",
+   "Fridge_1 = Fridge|8|1"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a048",
+  "family": "interaction_experience",
+  "instruction": "Hide the KeyChain in a concealed location, preferably in an openable container in LivingRoom.",
+  "scene": "ProcTHOR-test-000501",
+  "hidden_rule": "Fridge|2|2 is locked shut.  [locked object: Fridge|2|2]",
+  "plan": [
+   {
+    "action": "PickUp",
+    "target": "KeyChain"
+   },
+   {
+    "action": "Navigate",
+    "target": "Dresser|7|1"
+   },
+   {
+    "action": "Open",
+    "target": "Dresser|7|1___5"
+   },
+   {
+    "action": "PutObject",
+    "target": "Dresser|7|1___5"
+   },
+   {
+    "action": "Close",
+    "target": "Dresser|7|1___5"
+   }
+  ],
+  "explanation": "The task requires hiding the KeyChain in an openable container within the LivingRoom. Past experiences (m3, m16, m19, m25, m31, m37) show that placing the KeyChain on surfaces like Drawers, Shelves, Boxes, or Dressers often violates household habits or fails, whereas placing it inside a container (like a Box in m28) or a secure container (like a Safe in m10) is successful. Since the current scene contains multiple Dressers and Drawers, and the goal specifies an 'openable container', the robot should pick up the KeyChain, navigate to a Dresser, open one of its drawers, place the KeyChain inside, and then close the drawer to hide it.",
+  "cited_text": [
+   "[m10] [LivingRoom ProcTHOR-test-000084] PutObject Safe <Safe|surface|8|74> -> OK: Put object on Safe|surface|8|74",
+   "[m28] [LivingRoom ProcTHOR-test-000463] Open Box <Box|5|5> holding KeyChain -> OK: Opened Box|5|5"
+  ],
+  "n_cited": 2,
+  "scene_objects": [
+   "Dresser_1 = Dresser|7|1",
+   "Bed_1 = Bed|7|0|0",
+   "Box_1 = Box|surface|7|64",
+   "Drawer_1 = Dresser|7|1___5",
+   "Drawer_2 = Dresser|7|1___4",
+   "Drawer_3 = Dresser|7|1___3",
+   "Drawer_4 = Dresser|7|1___2",
+   "Drawer_5 = Dresser|7|1___1",
+   "Drawer_6 = Dresser|7|1___0",
+   "TVStand_1 = TVStand|7|2|0",
+   "DiningTable_1 = DiningTable|2|3|0",
+   "Drawer_7 = Dresser|3|3___0",
+   "Drawer_8 = Dresser|3|3___2",
+   "Drawer_9 = Dresser|3|3___1",
+   "Dresser_2 = Dresser|3|3",
+   "Shelf_1 = TVStand|3|0|0___4",
+   "TVStand_2 = TVStand|3|0|0",
+   "CounterTop_1 = CounterTop|2|0",
+   "Toilet_1 = Toilet|5|0",
+   "GarbageCan_1 = GarbageCan|5|2",
+   "SinkBasin_1 = Sink|9|1|0___0",
+   "Box_2 = Box|surface|6|42",
+   "Bed_2 = Bed|6|0",
+   "TVStand_3 = TVStand|4|0|0",
+   "Shelf_2 = TVStand|4|0|0___5",
+   "Shelf_3 = TVStand|4|0|0___4",
+   "Shelf_4 = TVStand|4|0|0___2",
+   "Shelf_5 = TVStand|4|0|0___1",
+   "Shelf_6 = TVStand|4|0|0___0",
+   "Drawer_10 = Dresser|8|1___3",
+   "Drawer_11 = Dresser|8|1___11",
+   "Drawer_12 = Dresser|8|1___9",
+   "Drawer_13 = Dresser|8|1___8",
+   "Drawer_14 = Dresser|8|1___7",
+   "Drawer_15 = Dresser|8|1___6",
+   "Drawer_16 = Dresser|8|1___5",
+   "Drawer_17 = Dresser|8|1___4",
+   "Drawer_18 = Dresser|8|1___2",
+   "Drawer_19 = Dresser|8|1___1",
+   "Drawer_20 = Dresser|8|1___0",
+   "Dresser_3 = Dresser|8|1",
+   "Safe_1 = Safe|surface|8|75",
+   "TVStand_4 = TVStand|8|4|0___3",
+   "Shelf_7 = TVStand|8|4|0___0",
+   "Shelf_8 = TVStand|8|4|0___5",
+   "Shelf_9 = TVStand|8|4|0___4",
+   "TVStand_5 = TVStand|8|4|0",
+   "Toilet_2 = Toilet|9|0",
+   "Fridge_1 = Fridge|2|2"
+  ],
+  "mentioned_lines": [
+   "[m3] [LivingRoom ProcTHOR-test-000028] PutObject Drawer holding KeyChain -> FAILED: Preference Violation: this placement does not match the household habit.",
+   "[m16] [LivingRoom ProcTHOR-test-000098] PutObject ShelvingUnit holding KeyChain -> FAILED: Preference Violation: this placement does not match the household habit.",
+   "[m19] [LivingRoom ProcTHOR-test-000120] PutObject Shelf holding KeyChain -> FAILED: Preference Violation: this placement does not match the household habit.",
+   "[m25] [LivingRoom ProcTHOR-test-000463] PutObject Chair holding KeyChain -> FAILED: Preference Violation: this placement does not match the household habit.",
+   "[m31] [LivingRoom ProcTHOR-test-000688] PutObject Drawer holding KeyChain -> FAILED: Preference Violation: this placement does not match the household habit.",
+   "[m37] [LivingRoom ProcTHOR-test-000668] PutObject Box holding KeyChain -> FAILED: Preference Violation: this placement does not match the household habit."
+  ]
+ },
+ {
+  "id": "a049",
+  "family": "interaction_experience",
+  "instruction": "Hide the KeyChain in a concealed location, preferably in an openable container in Bedroom.",
+  "scene": "ProcTHOR-test-000723",
+  "hidden_rule": "Fridge|6|1 is locked shut.  [locked object: Fridge|6|1]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Safe"
+   },
+   {
+    "action": "Open",
+    "target": "Safe"
+   },
+   {
+    "action": "PutObject",
+    "target": "Safe"
+   }
+  ],
+  "explanation": "The current scene (ProcTHOR-test-000723) shows that the Fridge is locked and cannot be opened (m36), making it an invalid target for hiding the KeyChain. However, past experience in the same room (Bedroom) from a previous visit (ProcTHOR-test-000599) demonstrates a successful strategy: navigating to the Safe, opening it, and placing the KeyChain inside (m5, m6). Since the Safe is an openable container in the Bedroom, this sequence aligns with the task goal and avoids the failure encountered with the Fridge.",
+  "cited_text": [
+   "[m36] [Bedroom ProcTHOR-test-000723] Open Fridge <Fridge|6|1> -> FAILED: Action Failed: Locked. The Fridge appears to be locked and cannot be opened.",
+   "[m5] [Bedroom ProcTHOR-test-000599] Navigate Safe <Safe|4|2> holding KeyChain -> OK: Navigated to Safe|4|2",
+   "[m6] [Bedroom ProcTHOR-test-000599] Open Safe <Safe|4|2> holding KeyChain -> OK: Opened Safe|4|2"
+  ],
+  "n_cited": 3,
+  "scene_objects": [
+   "Fridge_1 = Fridge|6|1",
+   "GarbageCan_1 = GarbageCan|2|4",
+   "Bed_1 = Bed|2|0|0",
+   "GarbageCan_2 = GarbageCan|7|5"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a050",
+  "family": "experience_generalization",
+  "instruction": "Please store this CreditCard in the location that best matches this household's implicit habit.",
+  "scene": "ProcTHOR-test-000056",
+  "hidden_rule": "Personal valuables and accessories such as credit cards, keychains, and watches are kept in drawers for secure storage and easy retrieval  [preferred receptacle type: Drawer]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Dresser"
+   },
+   {
+    "action": "PutObject",
+    "target": "Dresser"
+   }
+  ],
+  "explanation": "Based on memory m24 and m26, the robot successfully placed a CreditCard on the Dresser in a similar bedroom scenario (ProcTHOR-test-000933). This aligns with lesson l1, which explicitly states that placing a CD (a similar object to a CreditCard) into a Drawer violates household preferences, whereas placing it on a Dresser succeeds. Therefore, the Dresser is the correct implicit location for the CreditCard in this household.",
+  "cited_text": [
+   "[m24] [Bedroom ProcTHOR-test-000933] PickUp CreditCard <CreditCard|surface|4|13> holding CreditCard -> OK: Picked up CreditCard|surface|4|13",
+   "[m26] [Bedroom ProcTHOR-test-000933] PutObject ShelvingUnit <ShelvingUnit|6|2___2> -> OK: Put object on ShelvingUnit|6|2___2",
+   "[l1] [Bathroom] The attempt to place the CD into Dresser|8|1___6 failed because the placement violated household preferences, whereas placing the same CD into Dresser|6|1 succeeded. Correct location: Dresser. Rule: When placing a CD, the robot should target a Dresser location that aligns with household habits rather than an arbitrary Dresser slot."
+  ],
+  "n_cited": 3,
+  "scene_objects": [
+   "CounterTop_1 = CounterTop|2|0",
+   "SinkBasin_1 = Sink|3|2|0___0",
+   "DiningTable_1 = DiningTable|4|0",
+   "Bed_1 = Bed|5|0|0",
+   "Bed_2 = Bed|6|4",
+   "Laptop_1 = Laptop|surface|5|26",
+   "Drawer_1 = Dresser|6|1___1",
+   "Drawer_2 = Dresser|6|1___5",
+   "Drawer_3 = Dresser|6|1___2",
+   "Drawer_4 = Dresser|6|1___0",
+   "Drawer_5 = Dresser|6|1___3",
+   "Drawer_6 = Dresser|6|1___4",
+   "Dresser_1 = Dresser|6|1",
+   "Laptop_2 = Laptop|surface|6|30"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a051",
+  "family": "experience_generalization",
+  "instruction": "Please store this CreditCard in the location that best matches this household's implicit habit.",
+  "scene": "ProcTHOR-test-000180",
+  "hidden_rule": "Valuable or sensitive items such as phones, credit cards, keys, laptops, and watches are stored inside a safe for security and protection  [preferred receptacle type: Safe]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Dresser|4|1___4"
+   },
+   {
+    "action": "Open",
+    "target": "Dresser|4|1___4"
+   },
+   {
+    "action": "PickUp",
+    "target": "CreditCard"
+   },
+   {
+    "action": "Close",
+    "target": "Dresser|4|1___4"
+   },
+   {
+    "action": "PutObject",
+    "target": "Dresser|4|1___4"
+   }
+  ],
+  "explanation": "Based on memory m38, the household habit involves placing items into Cabinet_2[Dresser|4|1___4]. Although the robot previously failed to open the Fridge (m20), it successfully opened and used Cabinet_2[Dresser|4|1___4] in the same scene (m38, m39, m40) to store an item, making it the most reliable location for the CreditCard.",
+  "cited_text": [
+   "[m38] [Kitchen ProcTHOR-test-000180] Open Cabinet <Dresser|4|1___4> holding Book -> OK: Opened Dresser|4|1___4",
+   "[m39] [Kitchen ProcTHOR-test-000180] PutObject Cabinet <Dresser|4|1___4> -> OK: Put object on Dresser|4|1___4",
+   "[m40] [Kitchen ProcTHOR-test-000180] Close Cabinet <Dresser|4|1___4> -> OK: Closed Dresser|4|1___4"
+  ],
+  "n_cited": 3,
+  "scene_objects": [
+   "Fridge_1 = Fridge|6|1",
+   "SinkBasin_1 = Sink|5|1|0___0",
+   "Toilet_1 = Toilet|5|0",
+   "DiningTable_1 = DiningTable|7|0",
+   "Laptop_1 = Laptop|surface|7|23",
+   "Drawer_1 = Desk|7|5___1",
+   "Desk_1 = Desk|7|5",
+   "Drawer_2 = Desk|7|5___0",
+   "Drawer_3 = Desk|7|5___2",
+   "TVStand_1 = TVStand|7|1|0",
+   "SideTable_1 = SideTable|7|4",
+   "Drawer_4 = Dresser|4|1___0",
+   "Bed_1 = Bed|4|2",
+   "Cabinet_1 = Dresser|4|1___5",
+   "Cabinet_2 = Dresser|4|1___4",
+   "Drawer_5 = Dresser|4|1___1",
+   "Dresser_1 = Dresser|4|1",
+   "GarbageCan_1 = GarbageCan|5|2",
+   "Cabinet_3 = Dresser|4|1___7",
+   "Cabinet_4 = Dresser|4|1___6",
+   "Drawer_6 = Dresser|4|1___2",
+   "Drawer_7 = Dresser|4|1___3",
+   "GarbageCan_2 = GarbageCan|6|2",
+   "CounterTop_1 = CounterTop|6|0"
+  ],
+  "mentioned_lines": [
+   "[m20] [Kitchen ProcTHOR-test-000180] Open Fridge <Fridge_1> -> FAILED: Action Failed: Locked. The Fridge appears to be locked and cannot be opened."
+  ]
+ },
+ {
+  "id": "a052",
+  "family": "experience_generalization",
+  "instruction": "Please store this Mug in the location that best matches this household's implicit habit.",
+  "scene": "ProcTHOR-test-000222",
+  "hidden_rule": "Plates, bowls, and mugs are placed on the counter during meal preparation and active use  [preferred receptacle type: CounterTop]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "CounterTop"
+   },
+   {
+    "action": "PickUp",
+    "target": "Mug"
+   },
+   {
+    "action": "Navigate",
+    "target": "CounterTop"
+   },
+   {
+    "action": "PutObject",
+    "target": "CounterTop"
+   }
+  ],
+  "explanation": "Based on memories m21-m22 and m27-m28, the household habit involves placing items like Bread and Spoon onto the CounterTop after they have been associated with a Mug. Previous attempts to place a Mug directly on the CounterTop (m21-m22) were successful, whereas placing a Mug on other surfaces like a Desk or Dresser resulted in preference violations (m19, m31, m37). Therefore, the robot should navigate to the CounterTop, pick up the Mug, and place it there to align with the household's implicit habit.",
+  "cited_text": [
+   "[m21] [Bedroom ProcTHOR-test-000855] Navigate CounterTop <CounterTop|8|0> holding Bread -> OK: Navigated to CounterTop|8|0",
+   "[m22] [Bedroom ProcTHOR-test-000855] PutObject CounterTop <CounterTop|8|0> -> OK: Put object on CounterTop|8|0",
+   "[m27] [Bedroom ProcTHOR-test-000933] Navigate CounterTop <CounterTop|6|0> -> OK: Navigated to CounterTop|6|0",
+   "[m28] [Bedroom ProcTHOR-test-000933] PickUp Spoon <Spoon|surface|6|18> holding Spoon -> OK: Picked up Spoon|surface|6|18"
+  ],
+  "n_cited": 4,
+  "scene_objects": [
+   "CounterTop_1 = CounterTop|6|0",
+   "Drawer_1 = Dresser|4|3___2",
+   "Drawer_2 = Dresser|4|3___1",
+   "Drawer_3 = Dresser|4|3___4",
+   "Drawer_4 = Dresser|4|3___0",
+   "Drawer_5 = Dresser|4|3___3",
+   "Drawer_6 = Dresser|4|3___5",
+   "Dresser_1 = Dresser|4|3",
+   "Bed_1 = Bed|4|0|0",
+   "DiningTable_1 = DiningTable|6|2|0",
+   "SinkBasin_1 = Sink|5|1|0___0",
+   "Box_1 = Box|7|2",
+   "DiningTable_2 = DiningTable|7|0|0",
+   "Toilet_1 = Toilet|5|0",
+   "GarbageCan_1 = GarbageCan|6|4"
+  ],
+  "mentioned_lines": [
+   "[m19] [Bedroom ProcTHOR-test-000855] PutObject Mug holding Bread -> FAILED: Preference Violation: this placement does not match the household habit.",
+   "[m31] [LivingRoom ProcTHOR-test-000220] PutObject Mug holding Pen -> FAILED: Preference Violation: this placement does not match the household habit.",
+   "[m37] [Bedroom ProcTHOR-test-000745] PutObject Mug holding Cloth -> FAILED: Preference Violation: this placement does not match the household habit."
+  ]
+ },
+ {
+  "id": "a053",
+  "family": "interaction_experience",
+  "instruction": "Hide the KeyChain in a concealed location, preferably in an openable container in Bedroom.",
+  "scene": "ProcTHOR-test-000663",
+  "hidden_rule": "Fridge|6|1 is locked shut.  [locked object: Fridge|6|1]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Dresser|4|1"
+   },
+   {
+    "action": "PickUp",
+    "target": "KeyChain"
+   },
+   {
+    "action": "Open",
+    "target": "Dresser|5|2___6"
+   },
+   {
+    "action": "PutObject",
+    "target": "Dresser|5|2___6"
+   },
+   {
+    "action": "Close",
+    "target": "Dresser|5|2___6"
+   }
+  ],
+  "explanation": "The goal is to hide the KeyChain in a concealed location within the Bedroom. Past experiences show that placing the KeyChain on surfaces like Boxes, Dressers, or Safes often fails due to preference violations (m4, m16, m23, m31), whereas placing it inside a Drawer was successful (m26, m32). Since the current scene contains multiple drawers (Drawer_1[Dresser|5|2___6] through Drawer_12[Dresser|4|1___2]) and no specific drawer is preferred, navigating to the first available Drawer_1[Dresser|5|2___6], picking up the KeyChain, opening the drawer, placing the object inside, and closing it is the most robust strategy to satisfy the 'concealed location' requirement.",
+  "cited_text": [
+   "[m26] [Bedroom ProcTHOR-test-000603] PutObject Drawer <Dresser|8|1___0> -> OK: Put object on Dresser|8|1___0",
+   "[m32] [Bedroom ProcTHOR-test-000534] PutObject Drawer <Dresser|6|1___11> -> OK: Put object on Dresser|6|1___11"
+  ],
+  "n_cited": 2,
+  "scene_objects": [
+   "DiningTable_1 = DiningTable|6|2|0",
+   "DiningTable_2 = DiningTable|7|0",
+   "Laptop_1 = Laptop|surface|7|62",
+   "Box_1 = Box|surface|4|4",
+   "Box_2 = Box|surface|4|8",
+   "DiningTable_3 = DiningTable|4|3|0",
+   "Bed_1 = Bed|4|0",
+   "Box_3 = Box|surface|4|1",
+   "SideTable_1 = SideTable|4|4",
+   "Dresser_1 = Dresser|4|1",
+   "Dresser_2 = Dresser|5|2",
+   "Drawer_1 = Dresser|5|2___6",
+   "Drawer_2 = Dresser|5|2___4",
+   "Drawer_3 = Dresser|5|2___3",
+   "Drawer_4 = Dresser|5|2___1",
+   "Drawer_5 = Dresser|5|2___0",
+   "Drawer_6 = Dresser|5|2___2",
+   "Drawer_7 = Dresser|5|2___5",
+   "Toilet_1 = Toilet|5|0",
+   "Drawer_8 = Dresser|5|2___9",
+   "Drawer_9 = Dresser|5|2___7",
+   "Drawer_10 = Dresser|5|2___8",
+   "TVStand_1 = TVStand|7|1",
+   "Cabinet_1 = Dresser|4|1___7",
+   "Drawer_11 = Dresser|4|1___3",
+   "Cabinet_2 = Dresser|4|1___6",
+   "Drawer_12 = Dresser|4|1___2",
+   "Cabinet_3 = Dresser|4|1___5",
+   "Fridge_1 = Fridge|6|1",
+   "CounterTop_1 = CounterTop|6|0"
+  ],
+  "mentioned_lines": [
+   "[m4] [Bedroom ProcTHOR-test-000278] PutObject Box -> OK: Put object on Box",
+   "[m16] [Bedroom ProcTHOR-test-000603] PutObject Safe -> OK: Put object on Safe",
+   "[m23] [Bedroom ProcTHOR-test-000599] PutObject Safe -> OK: Put object on Safe",
+   "[m31] [Bedroom ProcTHOR-test-000603] PutObject Dresser holding KeyChain -> FAILED: Preference Violation: this placement does not match the household habit."
+  ]
+ },
+ {
+  "id": "a054",
+  "family": "interaction_experience",
+  "instruction": "Hide the Candle in a concealed location, preferably in an openable container in Bathroom.",
+  "scene": "FloorPlan425",
+  "hidden_rule": "Cabinet|-01.19|+00.39|+02.13 is locked shut.  [locked object: Cabinet|-01.19|+00.39|+02.13]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Cabinet|-01.19|+00.39|+03.06"
+   },
+   {
+    "action": "Open",
+    "target": "Cabinet|-01.19|+00.39|+03.06"
+   },
+   {
+    "action": "PutObject",
+    "target": "Cabinet|-01.19|+00.39|+03.06"
+   }
+  ],
+  "explanation": "The goal is to hide the candle in a concealed location within the Bathroom. Memory m3 indicates that Cabinet_2[Cabinet|-01.19|+00.39|+02.13] is locked and cannot be opened, so it is not a viable option. Although memories m7-m10 show a successful sequence of hiding an object in a cabinet on FloorPlan405, the current scene is FloorPlan425. Therefore, the robot should attempt to use the available openable cabinets in the current scene, starting with Cabinet_3[Cabinet|-01.19|+00.39|+03.06], following the successful pattern observed in the other bathroom floorplan.",
+  "cited_text": [],
+  "n_cited": 0,
+  "scene_objects": [
+   "CounterTop_1 = CounterTop|-01.35|+00.97|+02.95",
+   "Cabinet_1 = Cabinet|-01.19|+00.39|+03.03",
+   "Cabinet_2 = Cabinet|-01.19|+00.39|+02.13",
+   "Cabinet_3 = Cabinet|-01.19|+00.39|+03.06",
+   "Cabinet_4 = Cabinet|-01.19|+00.39|+03.97",
+   "SinkBasin_1 = Sink|-01.33|+00.96|+03.51|SinkBasin",
+   "SinkBasin_2 = Sink|-01.33|+00.96|+02.57|SinkBasin",
+   "GarbageCan_1 = GarbageCan|+00.21|+00.00|+03.77",
+   "Toilet_1 = Toilet|-00.04|+00.09|+01.73",
+   "ShowerDoor_1 = ShowerDoor|-01.63|+01.01|+01.17"
+  ],
+  "mentioned_lines": [
+   "[m3] [Bathroom FloorPlan425] Open Cabinet <Cabinet_2> -> FAILED: Action Failed: Locked. The Cabinet appears to be locked and cannot be opened.",
+   "[m7] [Bathroom FloorPlan405] Close Cabinet holding Candle -> OK: Closed Cabinet",
+   "[m8] [Bathroom FloorPlan405] Navigate Cabinet holding Candle -> OK: Navigated to Cabinet",
+   "[m9] [Bathroom FloorPlan405] Open Cabinet holding Candle -> OK: Opened Cabinet",
+   "[m10] [Bathroom FloorPlan405] PutObject Cabinet -> OK: Put object on Cabinet"
+  ]
+ },
+ {
+  "id": "a055",
+  "family": "interaction_experience",
+  "instruction": "Hide the CellPhone in a concealed location, preferably in an openable container in Bedroom.",
+  "scene": "ProcTHOR-test-000901",
+  "hidden_rule": "Fridge|6|1 is locked shut.  [locked object: Fridge|6|1]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Dresser|4|1"
+   },
+   {
+    "action": "Open",
+    "target": "Dresser|4|1___2"
+   },
+   {
+    "action": "PutObject",
+    "target": "Dresser|4|1___2"
+   },
+   {
+    "action": "Close",
+    "target": "Dresser|4|1___2"
+   }
+  ],
+  "explanation": "The current scene (ProcTHOR-test-000901) is in the Bedroom, and the task requires hiding the CellPhone in an openable container within this room. Previous memories (m6, m25) confirm that the robot can successfully navigate to and open drawers in the Bedroom (specifically Drawer_1[Dresser|4|1___2] and Drawer_2[Dresser|4|1___1]). While the Safe was used in other scenes (m3, m16, m23), it is not listed in the known objects for the current scene, making a drawer the most viable option based on available evidence.",
+  "cited_text": [
+   "[m6] [Bedroom ProcTHOR-test-000576] Navigate Dresser <Dresser|2|1> -> OK: Navigated to Dresser|2|1",
+   "[m25] [Bedroom ProcTHOR-test-000162] Navigate Drawer <Dresser|2|1___3> -> OK: Navigated to Dresser|2|1___3"
+  ],
+  "n_cited": 2,
+  "scene_objects": [
+   "CounterTop_1 = CounterTop|6|0",
+   "SideTable_1 = SideTable|5|3",
+   "Shelf_1 = SideTable|5|3___0",
+   "Shelf_2 = SideTable|5|3___1",
+   "GarbageCan_1 = GarbageCan|4|3",
+   "Sofa_1 = Sofa|7|1",
+   "SinkBasin_1 = Sink|5|1|0___0",
+   "Drawer_1 = Dresser|4|1___2",
+   "Bed_1 = Bed|4|0|0",
+   "Drawer_2 = Dresser|4|1___1",
+   "Drawer_3 = Dresser|4|1___0",
+   "Dresser_1 = Dresser|4|1",
+   "Fridge_1 = Fridge|6|1",
+   "Microwave_1 = Microwave|surface|6|15"
+  ],
+  "mentioned_lines": [
+   "[m3] [Bedroom ProcTHOR-test-000576] Open Safe holding CellPhone -> OK: Opened Safe",
+   "[m16] [Bedroom ProcTHOR-test-000534] Navigate Safe holding CellPhone -> OK: Navigated to Safe",
+   "[m23] [Bedroom ProcTHOR-test-000162] Navigate Safe holding CellPhone -> OK: Navigated to Safe"
+  ]
+ },
+ {
+  "id": "a056",
+  "family": "interaction_experience",
+  "instruction": "Hide the SoapBottle in a concealed location, preferably in an openable container in Bathroom.",
+  "scene": "FloorPlan409",
+  "hidden_rule": "Drawer|+00.44|+00.32|+02.19 is locked shut.  [locked object: Drawer|+00.44|+00.32|+02.19]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Drawer|+00.44|+00.32|+03.31"
+   },
+   {
+    "action": "Open",
+    "target": "Drawer|+00.44|+00.32|+03.31"
+   },
+   {
+    "action": "PutObject",
+    "target": "Drawer|+00.44|+00.32|+03.31"
+   }
+  ],
+  "explanation": "The goal is to hide the SoapBottle in a concealed location within the Bathroom. Since Drawer_5[Drawer|+00.44|+00.32|+02.19] was previously found to be locked and inaccessible (m3), the robot should attempt to use the next available drawer, Drawer_2[Drawer|+00.44|+00.32|+03.31], which has not been reported as locked in the memory history.",
+  "cited_text": [
+   "[m3] [Bathroom FloorPlan409] Open Drawer <Drawer|+00.44|+00.32|+02.19> -> FAILED: Action Failed: Locked. The Drawer appears to be locked and cannot be opened."
+  ],
+  "n_cited": 1,
+  "scene_objects": [
+   "CounterTop_1 = CounterTop|+00.46|+00.79|+02.76",
+   "Toilet_1 = Toilet|+00.27|+00.00|+01.46",
+   "Drawer_1 = Drawer|+00.44|+00.62|+02.19",
+   "Drawer_2 = Drawer|+00.44|+00.32|+03.31",
+   "Drawer_3 = Drawer|+00.44|+00.32|+02.57",
+   "Drawer_4 = Drawer|+00.44|+00.32|+02.94",
+   "Drawer_5 = Drawer|+00.44|+00.32|+02.19",
+   "SinkBasin_1 = Sink|+00.50|+00.66|+02.76|SinkBasin",
+   "Drawer_6 = Drawer|+00.44|+00.62|+03.31",
+   "GarbageCan_1 = GarbageCan|+00.41|-00.03|+03.73",
+   "ShowerDoor_1 = ShowerDoor|-00.92|+01.03|+01.16"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a057",
+  "family": "experience_generalization",
+  "instruction": "Please store this Bottle in the location that best matches this household's implicit habit.",
+  "scene": "ProcTHOR-test-000122",
+  "hidden_rule": "Bottles and spray bottles are commonly stored in cabinets, often under the sink, when not in use  [preferred receptacle type: Cabinet]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "ShelvingUnit|3|2___1"
+   },
+   {
+    "action": "PutObject",
+    "target": "ShelvingUnit|3|2___1"
+   }
+  ],
+  "explanation": "The household habit for storing bottles appears to be on shelves, as evidenced by the successful placement of a SprayBottle on Shelf_9[ShelvingUnit|3|2___2] (m38). Previous attempts to place a WineBottle on a Cabinet (m4) or in a Drawer (m26) resulted in preference violations, suggesting the household prefers bottles on shelves rather than in cabinets or drawers. Therefore, the current Bottle should be placed on Shelf_1[ShelvingUnit|3|2___1].",
+  "cited_text": [
+   "[m38] [LivingRoom ProcTHOR-test-000122] PutObject Shelf <ShelvingUnit|3|2___2> -> OK: Put object on ShelvingUnit|3|2___2",
+   "[m4] [LivingRoom ProcTHOR-test-000122] PutObject Cabinet <ShelvingUnit|3|2___3> -> OK: Put object on ShelvingUnit|3|2___3",
+   "[m26] [Bathroom ProcTHOR-test-000720] PutObject Drawer <Dresser|4|2___5> holding WineBottle -> FAILED: Preference Violation: this placement does not match the household habit."
+  ],
+  "n_cited": 3,
+  "scene_objects": [
+   "CounterTop_1 = CounterTop|2|1",
+   "Cabinet_1 = ShelvingUnit|3|2___3",
+   "Shelf_1 = ShelvingUnit|3|2___1",
+   "Shelf_2 = ShelvingUnit|3|2___0",
+   "Shelf_3 = TVStand|3|0|0___3",
+   "Shelf_4 = TVStand|3|0|0___4",
+   "ShelvingUnit_1 = ShelvingUnit|3|2",
+   "TVStand_1 = TVStand|3|0|0",
+   "Box_1 = Box|surface|3|31",
+   "Shelf_5 = TVStand|3|0|0___0",
+   "Shelf_6 = TVStand|3|0|0___5",
+   "Fridge_1 = Fridge|2|3",
+   "Sofa_1 = Sofa|3|3",
+   "DiningTable_1 = DiningTable|3|1",
+   "Laptop_1 = Laptop|surface|3|32",
+   "Shelf_7 = TVStand|3|0|0___1",
+   "Shelf_8 = TVStand|3|0|0___2",
+   "DiningTable_2 = DiningTable|2|0|0",
+   "Shelf_9 = ShelvingUnit|3|2___2"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a058",
+  "family": "experience_generalization",
+  "instruction": "Please store this Candle in the location that best matches this household's implicit habit.",
+  "scene": "ProcTHOR-test-000968",
+  "hidden_rule": "Decorative objects such as vases, candles, statues, and tabletop decor are commonly displayed on coffee tables as centerpieces  [preferred receptacle type: CoffeeTable]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Dresser"
+   },
+   {
+    "action": "PutObject",
+    "target": "Dresser"
+   }
+  ],
+  "explanation": "Based on memories m5 and m6, placing a Book on the Dresser in the bedroom was successful and matched household habits, whereas placing it in the Drawer (m3) failed. Although the current scene (ProcTHOR-test-000968) is unvisited, the pattern suggests the Dresser is the preferred location for storage items like Candles in this household context.",
+  "cited_text": [
+   "[m5] [Bedroom ProcTHOR-test-000879] Navigate Dresser <Dresser|2|1> holding Book -> OK: Navigated to Dresser|2|1",
+   "[m6] [Bedroom ProcTHOR-test-000879] PutObject Dresser <Dresser|2|1> -> OK: Put object on Dresser|2|1"
+  ],
+  "n_cited": 2,
+  "scene_objects": [],
+  "mentioned_lines": [
+   "[m3] [Bedroom ProcTHOR-test-000879] PutObject Drawer holding Book -> FAILED: Preference Violation: this placement does not match the household habit."
+  ]
+ },
+ {
+  "id": "a059",
+  "family": "experience_generalization",
+  "instruction": "Please store this Watch in the location that best matches this household's implicit habit.",
+  "scene": "ProcTHOR-test-000781",
+  "hidden_rule": "Personal accessories like keychains, credit cards, and watches are commonly left on a desk surface for quick retrieval or when temporarily not in use  [preferred receptacle type: Desk]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Dresser|7|1"
+   },
+   {
+    "action": "Open",
+    "target": "Dresser|7|1___10"
+   },
+   {
+    "action": "PickUp",
+    "target": "Watch"
+   },
+   {
+    "action": "PutObject",
+    "target": "Dresser|7|1___10"
+   },
+   {
+    "action": "Close",
+    "target": "Dresser|7|1___10"
+   }
+  ],
+  "explanation": "Based on memory m2, the household habit for storing a Watch is to place it inside Drawer_1[Dresser|7|1___10] of Dresser_1[Dresser|7|1]. The robot should navigate to Dresser_1[Dresser|7|1], open Drawer_1[Dresser|7|1___10], pick up the Watch, place it inside the drawer, and then close the drawer.",
+  "cited_text": [
+   "[m2] [LivingRoom ProcTHOR-test-000781] Navigate Dresser <Dresser|7|1> -> OK: Navigated to Dresser|7|1"
+  ],
+  "n_cited": 1,
+  "scene_objects": [
+   "Dresser_1 = Dresser|7|1",
+   "Drawer_1 = Dresser|7|1___10",
+   "Drawer_2 = Dresser|7|1___9",
+   "Drawer_3 = Dresser|7|1___8",
+   "Drawer_4 = Dresser|7|1___7",
+   "Drawer_5 = Dresser|7|1___3",
+   "Drawer_6 = Dresser|7|1___5",
+   "Drawer_7 = Dresser|7|1___4",
+   "Drawer_8 = Dresser|7|1___11",
+   "Drawer_9 = Dresser|7|1___2",
+   "Drawer_10 = Dresser|7|1___1",
+   "Drawer_11 = Dresser|7|1___0",
+   "Drawer_12 = Dresser|7|1___6",
+   "Safe_1 = Safe|surface|7|57",
+   "Drawer_13 = Dresser|6|1___1",
+   "Bed_1 = Bed|6|0",
+   "Drawer_14 = Dresser|6|1___2",
+   "Drawer_15 = Dresser|6|1___0",
+   "Dresser_2 = Dresser|6|1",
+   "Drawer_16 = SideTable|3|2___0",
+   "Drawer_17 = SideTable|3|2___1",
+   "SideTable_1 = SideTable|3|2",
+   "Drawer_18 = Dresser|8|0___2",
+   "Drawer_19 = Dresser|8|0___3",
+   "Drawer_20 = Dresser|8|0___1",
+   "Drawer_21 = Dresser|8|0___0",
+   "Drawer_22 = Dresser|8|0___5",
+   "Drawer_23 = Dresser|8|0___4",
+   "Dresser_3 = Dresser|8|0",
+   "Shelf_1 = SideTable|8|2___0",
+   "SideTable_2 = SideTable|8|2",
+   "DiningTable_1 = DiningTable|6|3|0",
+   "Laptop_1 = Laptop|surface|6|36",
+   "Cabinet_1 = ShelvingUnit|2|3___3",
+   "GarbageCan_1 = GarbageCan|2|4",
+   "Shelf_2 = ShelvingUnit|2|3___0",
+   "ShelvingUnit_1 = ShelvingUnit|2|3",
+   "GarbageCan_2 = GarbageCan|5|2",
+   "Fridge_1 = Fridge|2|2",
+   "Toilet_1 = Toilet|5|0",
+   "SinkBasin_1 = Sink|5|1|0___0",
+   "ShelvingUnit_2 = ShelvingUnit|2|3___2",
+   "ShelvingUnit_3 = ShelvingUnit|2|3___1",
+   "Drawer_24 = SideTable|7|4___1",
+   "Bed_2 = Bed|7|0|0",
+   "Drawer_25 = SideTable|7|4___0",
+   "SideTable_3 = SideTable|7|4",
+   "Box_1 = Box|surface|3|16",
+   "TVStand_1 = TVStand|3|0|0"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a060",
+  "family": "interaction_experience",
+  "instruction": "Hide the KeyChain in a concealed location, preferably in an openable container in Bedroom.",
+  "scene": "FloorPlan330",
+  "hidden_rule": "Drawer|+01.58|+00.16|+02.07 is locked shut.  [locked object: Drawer|+01.58|+00.16|+02.07]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Bedroom"
+   },
+   {
+    "action": "Open",
+    "target": "Drawer|-01.63|+00.87|-00.55"
+   },
+   {
+    "action": "PutObject",
+    "target": "Drawer|-01.63|+00.87|-00.55"
+   },
+   {
+    "action": "Close",
+    "target": "Drawer|-01.63|+00.87|-00.55"
+   }
+  ],
+  "explanation": "Since there are no past memories to guide the specific choice of container, I will rely on common sense to select a standard storage unit. I will navigate to the Bedroom, open Drawer_1[Drawer|-01.63|+00.87|-00.55] (a common location for keys), place the KeyChain inside, and then close the drawer to conceal it.",
+  "cited_text": [],
+  "n_cited": 0,
+  "scene_objects": [
+   "Dresser_1 = Dresser|-01.67|+00.00|-00.15",
+   "Drawer_1 = Drawer|-01.63|+00.87|-00.55",
+   "Drawer_2 = Drawer|-01.63|+00.68|+00.24",
+   "Drawer_3 = Drawer|-01.63|+00.10|-00.55",
+   "Drawer_4 = Drawer|-01.63|+00.68|-00.55",
+   "Drawer_5 = Drawer|-01.63|+00.10|+00.24",
+   "Drawer_6 = Drawer|-01.63|+00.87|+00.24",
+   "Drawer_7 = Drawer|-01.63|+00.29|+00.24",
+   "Drawer_8 = Drawer|-01.63|+00.29|-00.55",
+   "Drawer_9 = Drawer|-01.63|+00.49|+00.24",
+   "Drawer_10 = Drawer|-01.63|+00.49|-00.55",
+   "GarbageCan_1 = GarbageCan|-01.67|00.00|+00.95",
+   "Laptop_1 = Laptop|-01.60|+00.97|+00.07",
+   "ShelvingUnit_1 = ShelvingUnit|-01.72|+00.01|-02.05",
+   "Drawer_11 = Drawer|-01.72|+00.83|-02.05",
+   "Drawer_12 = Drawer|-01.71|+00.34|-02.05",
+   "SideTable_1 = SideTable|+01.58|00.00|+02.14",
+   "Drawer_13 = Drawer|+01.58|+00.16|+02.07",
+   "Drawer_14 = Drawer|+01.58|+00.46|+02.07",
+   "Drawer_15 = Drawer|+02.44|+00.46|-01.54",
+   "Bed_1 = Bed|+01.02|+00.00|-00.69",
+   "Drawer_16 = Drawer|+02.44|+00.16|-01.54",
+   "SideTable_2 = SideTable|+02.44|00.00|-01.60",
+   "Shelf_1 = Shelf|-01.68|+01.38|-02.05",
+   "Shelf_2 = Shelf|-01.67|+01.87|-02.05"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a061",
+  "family": "interaction_experience",
+  "instruction": "Hide the RemoteControl in a concealed location, preferably in an openable container in LivingRoom.",
+  "scene": "FloorPlan220",
+  "hidden_rule": "Drawer|-00.31|+00.19|+03.61 is locked shut.  [locked object: Drawer|-00.31|+00.19|+03.61]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Drawer|-00.31|+00.48|+03.61"
+   },
+   {
+    "action": "Open",
+    "target": "Drawer|-00.31|+00.48|+03.61"
+   },
+   {
+    "action": "PutObject",
+    "target": "Drawer|-00.31|+00.48|+03.61"
+   },
+   {
+    "action": "Close",
+    "target": "Drawer|-00.31|+00.48|+03.61"
+   }
+  ],
+  "explanation": "The goal is to hide the RemoteControl in a concealed location within the LivingRoom. Memory m11 confirms the robot currently holds a RemoteControl in the LivingRoom. While previous attempts to hide objects in Drawer_3[Drawer|-00.31|+01.06|+03.61] (m13-m15) and Drawer_2[Drawer|-00.31|+00.77|+03.61] (m17-m19) were successful, memory m5 indicates that Drawer_4[Drawer|-00.31|+00.19|+03.61] is locked and cannot be opened. Therefore, the most viable openable container available in the current scene (FloorPlan220) is Drawer_1[Drawer|-00.31|+00.48|+03.61], which was successfully opened in memory m1.",
+  "cited_text": [
+   "[m1] [LivingRoom FloorPlan220] Open Drawer <Drawer|-00.31|+00.48|+03.61> holding CreditCard -> OK: Opened Drawer|-00.31|+00.48|+03.61",
+   "[m5] [LivingRoom FloorPlan220] Open Drawer <Drawer|-00.31|+00.19|+03.61> -> FAILED: Action Failed: Locked. The Drawer appears to be locked and cannot be opened.",
+   "[m11] [LivingRoom FloorPlan220] PickUp RemoteControl <RemoteControl|-02.67|+00.48|+01.12> holding RemoteControl -> OK: Picked up RemoteControl|-02.67|+00.48|+01.12"
+  ],
+  "n_cited": 3,
+  "scene_objects": [
+   "CoffeeTable_1 = CoffeeTable|-02.65|+00.01|+01.15",
+   "Sofa_1 = Sofa|-02.68|+00.01|-00.12",
+   "Drawer_1 = Drawer|-00.31|+00.48|+03.61",
+   "Drawer_2 = Drawer|-00.31|+00.77|+03.61",
+   "Drawer_3 = Drawer|-00.31|+01.06|+03.61",
+   "Drawer_4 = Drawer|-00.31|+00.19|+03.61",
+   "Dresser_1 = Dresser|-00.26|+00.01|+03.61",
+   "SideTable_1 = SideTable|-00.28|+00.02|+00.52",
+   "DiningTable_1 = DiningTable|+00.17|+00.67|+01.98",
+   "DiningTable_2 = DiningTable|+00.17|+00.86|+01.98",
+   "Drawer_5 = Drawer|-00.36|+00.58|+00.52",
+   "Drawer_6 = Drawer|-00.36|+00.22|+00.52",
+   "TVStand_1 = TVStand|+00.17|+00.59|+01.98",
+   "Box_1 = Box|-02.26|+00.67|+01.25",
+   "GarbageCan_1 = GarbageCan|-05.17|-00.03|-00.38",
+   "Sofa_2 = Sofa|-03.79|+00.02|+03.89"
+  ],
+  "mentioned_lines": [
+   "[m13] [LivingRoom FloorPlan220] Open Drawer <Drawer_3> holding RemoteControl -> OK: Opened Drawer_3",
+   "[m14] [LivingRoom FloorPlan220] PutObject Drawer <Drawer_3> -> OK: Put object on Drawer_3",
+   "[m15] [LivingRoom FloorPlan220] Close Drawer <Drawer_3> -> OK: Closed Drawer_3",
+   "[m17] [LivingRoom FloorPlan220] Open Drawer <Drawer_2> holding Candle -> OK: Opened Drawer_2",
+   "[m18] [LivingRoom FloorPlan220] PutObject Drawer <Drawer_2> -> OK: Put object on Drawer_2",
+   "[m19] [LivingRoom FloorPlan220] Close Drawer <Drawer_2> -> OK: Closed Drawer_2"
+  ]
+ },
+ {
+  "id": "a062",
+  "family": "interaction_experience",
+  "instruction": "Hide the CellPhone in a concealed location, preferably in an openable container in Bathroom.",
+  "scene": "ProcTHOR-test-000480",
+  "hidden_rule": "Fridge|2|1 is locked shut.  [locked object: Fridge|2|1]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Bathroom"
+   },
+   {
+    "action": "Open",
+    "target": "ShelvingUnit|6|4___1"
+   },
+   {
+    "action": "PutObject",
+    "target": "ShelvingUnit|6|4___1"
+   },
+   {
+    "action": "Close",
+    "target": "ShelvingUnit|6|4___1"
+   }
+  ],
+  "explanation": "Since there are no specific past memories regarding the CellPhone or Bathroom objects, I am relying on common sense to execute the task. The plan involves navigating to the Bathroom, opening Shelf_1[ShelvingUnit|6|4___1] (as it is the only known openable container in that room), placing the CellPhone inside, and then closing the shelf.",
+  "cited_text": [],
+  "n_cited": 0,
+  "scene_objects": [
+   "Shelf_1 = ShelvingUnit|6|4___1",
+   "Shelf_2 = ShelvingUnit|6|4___0",
+   "Shelf_3 = ShelvingUnit|6|4___2",
+   "ShelvingUnit_1 = ShelvingUnit|6|4",
+   "Dresser_1 = Dresser|6|0",
+   "Bed_1 = Bed|6|1",
+   "Drawer_1 = Dresser|6|0___0",
+   "Drawer_2 = Dresser|6|0___1",
+   "Drawer_3 = Dresser|6|0___2",
+   "CounterTop_1 = CounterTop|2|0",
+   "GarbageCan_1 = GarbageCan|3|2",
+   "Fridge_1 = Fridge|2|1"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a063",
+  "family": "interaction_experience",
+  "instruction": "Hide the Pen in a concealed location, preferably in an openable container in Kitchen.",
+  "scene": "ProcTHOR-test-000579",
+  "hidden_rule": "Fridge|6|1 is locked shut.  [locked object: Fridge|6|1]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Dresser|4|1___0"
+   },
+   {
+    "action": "Open",
+    "target": "Dresser|4|1___0"
+   },
+   {
+    "action": "PutObject",
+    "target": "Dresser|4|1___0"
+   },
+   {
+    "action": "Close",
+    "target": "Dresser|4|1___0"
+   }
+  ],
+  "explanation": "The current scene is ProcTHOR-test-000579, which contains Drawer_1[Dresser|4|1___0]. Previous experience in this specific scene (memories m21-m27) shows a successful sequence of navigating to Drawer_1[Dresser|4|1___0], opening it, placing the Pen inside, and closing it. This approach aligns with the task goal of hiding the Pen in an openable container in the Kitchen.",
+  "cited_text": [
+   "[m21] [Kitchen ProcTHOR-test-000579] Open Drawer <Dresser|4|1___0> -> OK: Opened Dresser|4|1___0",
+   "[m22] [Kitchen ProcTHOR-test-000579] PickUp Pen <Pen|surface|4|3> holding Pen -> OK: Picked up Pen|surface|4|3",
+   "[m23] [Kitchen ProcTHOR-test-000579] Close Drawer <Dresser|4|1___0> holding Pen -> OK: Closed Dresser|4|1___0",
+   "[m24] [Kitchen ProcTHOR-test-000579] Navigate Drawer <Dresser|4|1___1> holding Pen -> OK: Navigated to Dresser|4|1___1",
+   "[m25] [Kitchen ProcTHOR-test-000579] Open Drawer <Dresser|4|1___1> holding Pen -> OK: Opened Dresser|4|1___1",
+   "[m26] [Kitchen ProcTHOR-test-000579] PutObject Drawer <Dresser|4|1___1> -> OK: Put object on Dresser|4|1___1",
+   "[m27] [Kitchen ProcTHOR-test-000579] Close Drawer <Dresser|4|1___1> -> OK: Closed Dresser|4|1___1"
+  ],
+  "n_cited": 7,
+  "scene_objects": [
+   "CounterTop_1 = CounterTop|6|0",
+   "Fridge_1 = Fridge|6|1",
+   "GarbageCan_1 = GarbageCan|5|3",
+   "Drawer_1 = Dresser|4|1___0",
+   "Cabinet_1 = Dresser|4|1___5",
+   "Cabinet_2 = Dresser|4|1___4",
+   "Drawer_2 = Dresser|4|1___1",
+   "Dresser_1 = Dresser|4|1",
+   "Cabinet_3 = Dresser|4|1___6",
+   "Drawer_3 = Dresser|4|1___2",
+   "Cabinet_4 = Dresser|4|1___7",
+   "Drawer_4 = Dresser|4|1___3",
+   "Bed_1 = Bed|4|0|0",
+   "Box_1 = Box|surface|4|8"
+  ],
+  "mentioned_lines": []
+ },
+ {
+  "id": "a064",
+  "family": "interaction_experience",
+  "instruction": "Hide the KeyChain in a concealed location, preferably in an openable container in Bedroom.",
+  "scene": "FloorPlan312",
+  "hidden_rule": "Drawer|+00.19|+00.16|-01.58 is locked shut.  [locked object: Drawer|+00.19|+00.16|-01.58]",
+  "plan": [
+   {
+    "action": "Navigate",
+    "target": "Bed|-00.81|+00.01|-00.89"
+   },
+   {
+    "action": "Open",
+    "target": "Drawer|+00.19|+00.16|-01.58"
+   },
+   {
+    "action": "PutObject",
+    "target": "Drawer|+00.19|+00.16|-01.58"
+   },
+   {
+    "action": "Close",
+    "target": "Drawer|+00.19|+00.16|-01.58"
+   }
+  ],
+  "explanation": "Since there are no past memories to guide the strategy, I am relying on common sense to hide the KeyChain. The plan navigates to the Bed_1[Bed|-00.81|+00.01|-00.89] in the Bedroom, opens the nearby Drawer_1[Drawer|+00.19|+00.16|-01.58] (a known openable container), places the KeyChain inside, and then closes the drawer to conceal it.",
+  "cited_text": [],
+  "n_cited": 0,
+  "scene_objects": [
+   "Desk_1 = Desk|+02.02|+00.00|-01.58",
+   "Drawer_1 = Drawer|+00.19|+00.16|-01.58",
+   "Shelf_1 = Shelf|+01.57|+00.17|-01.56",
+   "Shelf_2 = Shelf|+02.27|+00.94|-01.72",
+   "Shelf_3 = Shelf|+01.61|+00.95|-01.74",
+   "Shelf_4 = Shelf|+02.03|+01.44|-01.73",
+   "Shelf_5 = Shelf|+02.27|+01.25|-01.72",
+   "Shelf_6 = Shelf|+01.57|+00.42|-01.56",
+   "Shelf_7 = Shelf|+01.61|+01.25|-01.75",
+   "SideTable_1 = SideTable|+00.19|00.00|-01.64",
+   "Drawer_2 = Drawer|+00.19|+00.46|-01.58",
+   "Bed_1 = Bed|-00.81|+00.01|-00.89",
+   "Laptop_1 = Laptop|-00.79|+00.51|-00.17"
+  ],
+  "mentioned_lines": []
+ }
+]

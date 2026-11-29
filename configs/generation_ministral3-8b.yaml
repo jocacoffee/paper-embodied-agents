@@ -1,0 +1,28 @@
+# Post-hoc third-family planner (added 2026-11-28, after the test results; NOT pre-registered).
+# mistralai/ministral-3-8b (Ministral 3 8B Instruct 2512, Q4_K_M GGUF, local LM Studio), no thinking mode.
+# Same frozen pipeline and prompt; L3 test, 5 systems. Local, sequential.
+# Temperature 0 and seed 0 as for the Qwen runs (configs/models.yaml).
+split: test
+n_per_family: {interaction_experience: 0, experience_generalization: 0}
+sample_seed: 20261125
+memory_size: -1
+seed: 0
+rrf_k: 60
+top_lessons: 3
+aliases: true
+parallel: 1
+families: [experience_generalization]
+run_tag: ministral3-8b
+model_overrides:
+  chat_model: mistralai/ministral-3-8b
+  reasoning_effort: null
+systems:
+  no_memory: []
+  oracle: [oracle]
+  oracle_diluted: {rank: [rrf, [cascade, structured, bm25], dense], oracle_first: true}
+  hybrid: [rrf, [cascade, structured, bm25], dense]
+  random: [random]
+comparisons:
+  - [oracle, oracle_diluted]
+  - [oracle_diluted, hybrid]
+  - [hybrid, no_memory]

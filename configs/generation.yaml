@@ -1,0 +1,30 @@
+# Downstream experiment: retrieval -> LLM plan + explanation -> offline task proxies.
+# Cost ~ n_targets x len(systems) chat calls (cached; reruns are free). Measure s/call on dev first.
+split: dev
+n_per_family:            # per family; 0 = all. Fixed before the test run (2026-11-26): L3 carries the signal
+  interaction_experience: 60
+  experience_generalization: 0
+sample_seed: 20261125
+memory_size: -1          # K: -1 = all compatible episodes (the hard, realistic setting)
+seed: 0                  # distractor sampling seed
+rrf_k: 60
+top_lessons: 3
+aliases: true            # current-scene objects as typed handles (Drawer_3), other-house ids by type (dev 2026-11-26)
+parallel: 1              # 4 concurrent calls measured WORSE on real prompts (median 67 s/call, 25 s effective vs 14.5 sequential)
+systems:
+  no_memory: []                                  # lower bound: common sense only
+  oracle: [oracle]                               # upper bound: gold evidence steps (+ neighbours) only
+  oracle_diluted: {rank: [rrf, [cascade, structured, bm25], dense], oracle_first: true}  # gold evidence + hybrid filler to 40 lines: isolates dilution from retrieval
+  structured: [cascade, structured, bm25]        # scene + failure salience (best on L2)
+  dense: [dense]                                 # best single retriever on L3
+  hybrid: [rrf, [cascade, structured, bm25], dense]   # chosen on dev retrieval (best Hit@5 balance)
+  hybrid@10: {rank: [rrf, [cascade, structured, bm25], dense], max_lines: 10}   # context-budget factor
+  hybrid+lessons: {rank: [rrf, [cascade, structured, bm25], dense], lessons: true}  # + top-3 grounded lessons in prompt
+# bm25 is dropped from generation (retrieval MRR ~0 at K=all on both families; kept in retrieval tables)
+comparisons:             # paired tests (same targets); a - b
+  - [oracle, oracle_diluted]     # use gap (dilution) with evidence guaranteed in context
+  - [oracle_diluted, hybrid]     # retrieval gap at fixed budget
+  - [hybrid, no_memory]          # does memory help at all
+  - [hybrid@10, hybrid]          # budget: recall vs dilution
+  - [hybrid+lessons, hybrid]     # lessons in the prompt
+  - [structured, dense]          # salience vs semantic similarity

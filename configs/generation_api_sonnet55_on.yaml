@@ -1,0 +1,31 @@
+# Post-hoc API planner (added 2026-11-28, after the test results; NOT pre-registered).
+# claude-sonnet-5-5, thinking on (adaptive, effort high = default).
+# Same frozen pipeline and prompt; L3 test, 5 systems. Run via scripts/api_batch.py (Batch API, 50% price).
+# temperature/seed are not sent (removed for current Claude models); replies are cached, so pairing is exact.
+split: test
+n_per_family: {interaction_experience: 0, experience_generalization: 0}
+sample_seed: 20261125
+memory_size: -1
+seed: 0
+rrf_k: 60
+top_lessons: 3
+aliases: true
+parallel: 4
+families: [experience_generalization]
+run_tag: sonnet55_on
+model_overrides:
+  provider: anthropic
+  chat_model: claude-sonnet-5-5
+  thinking: adaptive
+  effort: high
+  max_tokens_min: 16000
+systems:
+  no_memory: []
+  oracle: [oracle]
+  oracle_diluted: {rank: [rrf, [cascade, structured, bm25], dense], oracle_first: true}
+  hybrid: [rrf, [cascade, structured, bm25], dense]
+  random: [random]
+comparisons:
+  - [oracle, oracle_diluted]
+  - [oracle_diluted, hybrid]
+  - [hybrid, no_memory]

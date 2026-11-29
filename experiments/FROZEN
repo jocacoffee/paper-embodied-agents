@@ -1,0 +1,33 @@
+Design frozen 2026-11-26 18:35 -0400 before any test-split LLM call.
+Hypotheses H1-H4 and the prior-aligned/conflicting split: docs/results_dev_retrieval.md (Dev generation v3).
+sha256 of the frozen code and configs:
+c3a1598dbbb58ec331fc2128c432968e37fcec249a0f08351ef59c19bf895a01  configs/generation.yaml
+0b212f117355652249b0f1de05ee6f551516a4aae3f15a120991062a1b9eb86e  configs/models.yaml
+dba881fc8736f9226697b30f122bed3566b008882b261a14aa4e6f87b775b509  configs/retrieval.yaml
+9cc041ce02cd0e085299f1a8a09611db45e37a5d086c4cc9e7339ea077448164  configs/retrieval_full.yaml
+34ffdaaad8980e99f23f8f37d29a906cd0e74593c83551ccb312524de5dcc684  scripts/build_lessons.py
+57da96807c98be548b5e7972cc348eae609469977310feaf751f1f6df7eb18d1  scripts/embed_corpus.py
+6dd3586b4a2b29ba0b308139feb8a2b00a67ae3998e4251aba6d54c2b53430c3  scripts/make_annotation.py
+60f7505a3f53d4e728404e21c689dabf9578132cc4446ec360a25f57153cca10  scripts/progress_server.py
+ab4f06a7de7cb9ff14618dd952add5e9d97b75e4ff8f51edd843ac74eeb4651c  scripts/run_generation.py
+52a1d9b79d4d0a0cd8a97c3f108aa63c8b048ab8bc8f2a463714d47484ddd157  scripts/run_retrieval.py
+173e6d3af6329c8724f61c703d026dc47fdf261318acc2ba181be51435a446d1  scripts/score_annotation.py
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  src/hem/__init__.py
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  src/hem/evaluation/__init__.py
+ac42be733c2602ca56a08520d916c390f4b218d340257dc0fd0b6acd4e01a33c  src/hem/evaluation/metrics.py
+acb6e4cecdc32910fc05d981a425bf5f00788d996991929c1234b3a4db2f33b2  src/hem/evaluation/task_metrics.py
+7c1b77a9487eb7580aa65474f545d83e9db36302b6cf737c8d04dd7c1eeb495e  src/hem/generation/planner.py
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  src/hem/ingestion/__init__.py
+7e1a2ac2e4ac48d2b9ab4a243089d893d5f18286684c076544149748943bbcff  src/hem/ingestion/ingest.py
+e3bf3a094541f30acbd5fb348e118725af5970834b4d62d37d2a91c3cf5963b7  src/hem/llm/client.py
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  src/hem/memory/__init__.py
+26b64c46754a37d2da17ab0c9449bb5a3da80910a7a933e202e33d234430bdd6  src/hem/memory/semantic.py
+88d1b4e6f3a5ae4ef387a6d34fd1962ca6691915fddb9bd23ffa868f71dae2fd  src/hem/memory/store.py
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  src/hem/retrieval/__init__.py
+d99895c5978a37e5e86ca4daf1aba1c7887f9621e092ccd783c5a9543a2cd9a9  src/hem/retrieval/fusion.py
+1179d7b73cd8f9a315b19c9ed79c9f96e8f92b8be83eb19c890a4aaa6021603c  src/hem/retrieval/registry.py
+2c9a30400cd1824add4bf7bccdb49f33cf0f8912da05906d4c30e404a4bf835c  src/hem/retrieval/retrievers.py
+
+Post-freeze additive change (2026-11-26 18:5x, main test run already started with the hashed version):
+scripts/run_generation.py gained run_tag / model_overrides / user_suffix / families options for the
+second-model robustness run (configs/generation_qwen3-14b.yaml). Defaults leave the main run unchanged.

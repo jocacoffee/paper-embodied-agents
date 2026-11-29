@@ -1,0 +1,20 @@
+# Retrieval-only experiment (no LLM). Derived offline protocol, see docs/dataset_analysis.md §5.
+split: dev            # dev while designing; switch to test only once everything is frozen
+memory_sizes: [0, 10, 50, 200, -1]   # K distractor episodes; -1 = all compatible (~700-765)
+seeds: [0, 1, 2]                     # distractor sampling + tie-break seeds
+rrf_k: 60
+systems:                             # name: components fused with RRF (single component = no fusion)
+  bm25: [bm25]
+  recency: [recency]
+  structured: [structured]
+  structured_nofail: [structured_nofail]
+  graph: [graph]
+  bm25+recency: [bm25, recency]
+  bm25+graph: [bm25, graph]
+  bm25+structured: [bm25, structured]
+  bm25+recency+graph: [bm25, recency, graph]
+  hybrid(bm25+structured+graph): [bm25, structured, graph]
+  hybrid+recency: [bm25, structured, graph, recency]
+  # filter-then-rank hybrids (alternative to RRF): structured levels, ranked within by the rest
+  cascade(structured>bm25): [cascade, structured, bm25]
+  cascade(structured>bm25+graph): [cascade, structured, bm25, graph]

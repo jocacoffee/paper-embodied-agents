@@ -1,0 +1,29 @@
+# Post-hoc API planner (added 2026-11-28, after the test results; NOT pre-registered).
+# gemini-3.1-pro-preview, thinking on (cannot be disabled on Pro; default level).
+# Same frozen pipeline and prompt; L3 test, 5 systems. Run via scripts/api_batch.py (Gemini Batch API, 50% price).
+# temperature is not sent (Gemini 3 default); replies are cached, so pairing is exact.
+split: test
+n_per_family: {interaction_experience: 0, experience_generalization: 0}
+sample_seed: 20261125
+memory_size: -1
+seed: 0
+rrf_k: 60
+top_lessons: 3
+aliases: true
+parallel: 4
+families: [experience_generalization]
+run_tag: gemini31pro
+model_overrides:
+  provider: gemini
+  chat_model: gemini-3.1-pro-preview
+  max_tokens_min: 16000
+systems:
+  no_memory: []
+  oracle: [oracle]
+  oracle_diluted: {rank: [rrf, [cascade, structured, bm25], dense], oracle_first: true}
+  hybrid: [rrf, [cascade, structured, bm25], dense]
+  random: [random]
+comparisons:
+  - [oracle, oracle_diluted]
+  - [oracle_diluted, hybrid]
+  - [hybrid, no_memory]

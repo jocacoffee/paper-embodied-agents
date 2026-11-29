@@ -1,0 +1,130 @@
+[
+ {
+  "family": "experience_generalization",
+  "a": "oracle",
+  "b": "oracle_diluted",
+  "metric": "success",
+  "n": 188,
+  "diff": 0.526595744680851,
+  "ci": [
+   0.4521276595744681,
+   0.601063829787234
+  ],
+  "a_only": 101,
+  "b_only": 2,
+  "p_mcnemar": 1.05648196731724e-27,
+  "p_holm": 8.45185573853792e-27
+ },
+ {
+  "family": "experience_generalization",
+  "a": "oracle",
+  "b": "oracle_diluted",
+  "metric": "err",
+  "n": 188,
+  "diff": -0.05851063829787234,
+  "ci": [
+   -0.10638297872340426,
+   -0.015957446808510637
+  ],
+  "a_only": 4,
+  "b_only": 15,
+  "p_mcnemar": 0.0192108154296875,
+  "p_holm": 0.0960540771484375
+ },
+ {
+  "family": "experience_generalization",
+  "a": "oracle_diluted",
+  "b": "hybrid",
+  "metric": "success",
+  "n": 188,
+  "diff": 0.22872340425531915,
+  "ci": [
+   0.16489361702127658,
+   0.2925531914893617
+  ],
+  "a_only": 46,
+  "b_only": 3,
+  "p_mcnemar": 6.981082378842984e-11,
+  "p_holm": 4.886757665190089e-10
+ },
+ {
+  "family": "experience_generalization",
+  "a": "oracle_diluted",
+  "b": "hybrid",
+  "metric": "err",
+  "n": 188,
+  "diff": -0.0425531914893617,
+  "ci": [
+   -0.0851063829787234,
+   0.0
+  ],
+  "a_only": 5,
+  "b_only": 13,
+  "p_mcnemar": 0.09625244140625,
+  "p_holm": 0.3486342132091522
+ },
+ {
+  "family": "experience_generalization",
+  "a": "hybrid",
+  "b": "no_memory",
+  "metric": "success",
+  "n": 188,
+  "diff": -0.031914893617021274,
+  "ci": [
+   -0.09574468085106383,
+   0.031914893617021274
+  ],
+  "a_only": 16,
+  "b_only": 22,
+  "p_mcnemar": 0.417692190836533,
+  "p_holm": 0.835384381673066
+ },
+ {
+  "family": "experience_generalization",
+  "a": "hybrid",
+  "b": "no_memory",
+  "metric": "err",
+  "n": 188,
+  "diff": 0.05319148936170213,
+  "ci": [
+   0.0,
+   0.11170212765957446
+  ],
+  "a_only": 19,
+  "b_only": 9,
+  "p_mcnemar": 0.08715855330228806,
+  "p_holm": 0.3486342132091522
+ },
+ {
+  "family": "experience_generalization",
+  "a": "random",
+  "b": "no_memory",
+  "metric": "success",
+  "n": 188,
+  "diff": 0.015957446808510637,
+  "ci": [
+   -0.0425531914893617,
+   0.07446808510638298
+  ],
+  "a_only": 18,
+  "b_only": 15,
+  "p_mcnemar": 0.7283324808813632,
+  "p_holm": 0.835384381673066
+ },
+ {
+  "family": "experience_generalization",
+  "a": "random",
+  "b": "no_memory",
+  "metric": "err",
+  "n": 188,
+  "diff": 0.06914893617021277,
+  "ci": [
+   0.026595744680851064,
+   0.11702127659574468
+  ],
+  "a_only": 17,
+  "b_only": 4,
+  "p_mcnemar": 0.007197380065917969,
+  "p_holm": 0.04318428039550781
+ }
+]

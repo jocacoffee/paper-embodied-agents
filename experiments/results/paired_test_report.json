@@ -1,0 +1,386 @@
+[
+ {
+  "family": "interaction_experience",
+  "a": "oracle",
+  "b": "oracle_diluted",
+  "metric": "success",
+  "n": 60,
+  "diff": -0.016666666666666666,
+  "ci": [
+   -0.1,
+   0.06666666666666667
+  ],
+  "a_only": 3,
+  "b_only": 4,
+  "p_mcnemar": 1.0,
+  "p_holm": 1.0
+ },
+ {
+  "family": "interaction_experience",
+  "a": "oracle",
+  "b": "oracle_diluted",
+  "metric": "err",
+  "n": 60,
+  "diff": -0.05,
+  "ci": [
+   -0.11666666666666667,
+   0.0
+  ],
+  "a_only": 0,
+  "b_only": 3,
+  "p_mcnemar": 0.25,
+  "p_holm": 1.0
+ },
+ {
+  "family": "interaction_experience",
+  "a": "oracle_diluted",
+  "b": "hybrid",
+  "metric": "success",
+  "n": 60,
+  "diff": 0.016666666666666666,
+  "ci": [
+   0.0,
+   0.05
+  ],
+  "a_only": 1,
+  "b_only": 0,
+  "p_mcnemar": 1.0,
+  "p_holm": 1.0
+ },
+ {
+  "family": "interaction_experience",
+  "a": "oracle_diluted",
+  "b": "hybrid",
+  "metric": "err",
+  "n": 60,
+  "diff": -0.03333333333333333,
+  "ci": [
+   -0.08333333333333333,
+   0.0
+  ],
+  "a_only": 0,
+  "b_only": 2,
+  "p_mcnemar": 0.5,
+  "p_holm": 1.0
+ },
+ {
+  "family": "interaction_experience",
+  "a": "hybrid",
+  "b": "no_memory",
+  "metric": "success",
+  "n": 60,
+  "diff": 0.03333333333333333,
+  "ci": [
+   -0.06666666666666667,
+   0.13333333333333333
+  ],
+  "a_only": 6,
+  "b_only": 4,
+  "p_mcnemar": 0.75390625,
+  "p_holm": 1.0
+ },
+ {
+  "family": "interaction_experience",
+  "a": "hybrid",
+  "b": "no_memory",
+  "metric": "err",
+  "n": 60,
+  "diff": -0.03333333333333333,
+  "ci": [
+   -0.11666666666666667,
+   0.05
+  ],
+  "a_only": 2,
+  "b_only": 4,
+  "p_mcnemar": 0.6875,
+  "p_holm": 1.0
+ },
+ {
+  "family": "interaction_experience",
+  "a": "hybrid@10",
+  "b": "hybrid",
+  "metric": "success",
+  "n": 60,
+  "diff": 0.016666666666666666,
+  "ci": [
+   -0.08333333333333333,
+   0.11666666666666667
+  ],
+  "a_only": 5,
+  "b_only": 4,
+  "p_mcnemar": 1.0,
+  "p_holm": 1.0
+ },
+ {
+  "family": "interaction_experience",
+  "a": "hybrid@10",
+  "b": "hybrid",
+  "metric": "err",
+  "n": 60,
+  "diff": -0.016666666666666666,
+  "ci": [
+   -0.1,
+   0.06666666666666667
+  ],
+  "a_only": 3,
+  "b_only": 4,
+  "p_mcnemar": 1.0,
+  "p_holm": 1.0
+ },
+ {
+  "family": "interaction_experience",
+  "a": "hybrid+lessons",
+  "b": "hybrid",
+  "metric": "success",
+  "n": 60,
+  "diff": 0.0,
+  "ci": [
+   -0.1,
+   0.1
+  ],
+  "a_only": 5,
+  "b_only": 5,
+  "p_mcnemar": 1.0,
+  "p_holm": 1.0
+ },
+ {
+  "family": "interaction_experience",
+  "a": "hybrid+lessons",
+  "b": "hybrid",
+  "metric": "err",
+  "n": 60,
+  "diff": -0.06666666666666667,
+  "ci": [
+   -0.13333333333333333,
+   -0.016666666666666666
+  ],
+  "a_only": 0,
+  "b_only": 4,
+  "p_mcnemar": 0.125,
+  "p_holm": 1.0
+ },
+ {
+  "family": "interaction_experience",
+  "a": "structured",
+  "b": "dense",
+  "metric": "success",
+  "n": 60,
+  "diff": 0.05,
+  "ci": [
+   -0.03333333333333333,
+   0.13333333333333333
+  ],
+  "a_only": 5,
+  "b_only": 2,
+  "p_mcnemar": 0.453125,
+  "p_holm": 1.0
+ },
+ {
+  "family": "interaction_experience",
+  "a": "structured",
+  "b": "dense",
+  "metric": "err",
+  "n": 60,
+  "diff": -0.06666666666666667,
+  "ci": [
+   -0.13333333333333333,
+   -0.016666666666666666
+  ],
+  "a_only": 0,
+  "b_only": 4,
+  "p_mcnemar": 0.125,
+  "p_holm": 1.0
+ },
+ {
+  "family": "experience_generalization",
+  "a": "oracle",
+  "b": "oracle_diluted",
+  "metric": "success",
+  "n": 188,
+  "diff": 0.46808510638297873,
+  "ci": [
+   0.39361702127659576,
+   0.5425531914893617
+  ],
+  "a_only": 89,
+  "b_only": 1,
+  "p_mcnemar": 1.4701842918422953e-25,
+  "p_holm": 3.528442300421509e-24
+ },
+ {
+  "family": "experience_generalization",
+  "a": "oracle",
+  "b": "oracle_diluted",
+  "metric": "err",
+  "n": 188,
+  "diff": -0.0797872340425532,
+  "ci": [
+   -0.12234042553191489,
+   -0.0425531914893617
+  ],
+  "a_only": 0,
+  "b_only": 15,
+  "p_mcnemar": 6.103515625e-05,
+  "p_holm": 0.0013427734375
+ },
+ {
+  "family": "experience_generalization",
+  "a": "oracle_diluted",
+  "b": "hybrid",
+  "metric": "success",
+  "n": 188,
+  "diff": 0.22872340425531915,
+  "ci": [
+   0.1595744680851064,
+   0.30319148936170215
+  ],
+  "a_only": 49,
+  "b_only": 6,
+  "p_mcnemar": 1.822834494458192e-09,
+  "p_holm": 4.1925193372538416e-08
+ },
+ {
+  "family": "experience_generalization",
+  "a": "oracle_diluted",
+  "b": "hybrid",
+  "metric": "err",
+  "n": 188,
+  "diff": -0.015957446808510637,
+  "ci": [
+   -0.05851063829787234,
+   0.026595744680851064
+  ],
+  "a_only": 6,
+  "b_only": 9,
+  "p_mcnemar": 0.60723876953125,
+  "p_holm": 1.0
+ },
+ {
+  "family": "experience_generalization",
+  "a": "hybrid",
+  "b": "no_memory",
+  "metric": "success",
+  "n": 188,
+  "diff": 0.010638297872340425,
+  "ci": [
+   -0.047872340425531915,
+   0.06914893617021277
+  ],
+  "a_only": 18,
+  "b_only": 16,
+  "p_mcnemar": 0.8641662404406816,
+  "p_holm": 1.0
+ },
+ {
+  "family": "experience_generalization",
+  "a": "hybrid",
+  "b": "no_memory",
+  "metric": "err",
+  "n": 188,
+  "diff": -0.005319148936170213,
+  "ci": [
+   -0.05851063829787234,
+   0.047872340425531915
+  ],
+  "a_only": 13,
+  "b_only": 14,
+  "p_mcnemar": 1.0,
+  "p_holm": 1.0
+ },
+ {
+  "family": "experience_generalization",
+  "a": "hybrid@10",
+  "b": "hybrid",
+  "metric": "success",
+  "n": 188,
+  "diff": -0.015957446808510637,
+  "ci": [
+   -0.06914893617021277,
+   0.03723404255319149
+  ],
+  "a_only": 11,
+  "b_only": 14,
+  "p_mcnemar": 0.6900379657745361,
+  "p_holm": 1.0
+ },
+ {
+  "family": "experience_generalization",
+  "a": "hybrid@10",
+  "b": "hybrid",
+  "metric": "err",
+  "n": 188,
+  "diff": 0.06914893617021277,
+  "ci": [
+   0.015957446808510637,
+   0.12234042553191489
+  ],
+  "a_only": 20,
+  "b_only": 7,
+  "p_mcnemar": 0.0191572904586792,
+  "p_holm": 0.4023030996322632
+ },
+ {
+  "family": "experience_generalization",
+  "a": "hybrid+lessons",
+  "b": "hybrid",
+  "metric": "success",
+  "n": 188,
+  "diff": 0.015957446808510637,
+  "ci": [
+   -0.026595744680851064,
+   0.05851063829787234
+  ],
+  "a_only": 10,
+  "b_only": 7,
+  "p_mcnemar": 0.629058837890625,
+  "p_holm": 1.0
+ },
+ {
+  "family": "experience_generalization",
+  "a": "hybrid+lessons",
+  "b": "hybrid",
+  "metric": "err",
+  "n": 188,
+  "diff": 0.0425531914893617,
+  "ci": [
+   0.0,
+   0.0851063829787234
+  ],
+  "a_only": 13,
+  "b_only": 5,
+  "p_mcnemar": 0.09625244140625,
+  "p_holm": 1.0
+ },
+ {
+  "family": "experience_generalization",
+  "a": "structured",
+  "b": "dense",
+  "metric": "success",
+  "n": 188,
+  "diff": -0.02127659574468085,
+  "ci": [
+   -0.0797872340425532,
+   0.03723404255319149
+  ],
+  "a_only": 14,
+  "b_only": 18,
+  "p_mcnemar": 0.5966148958541453,
+  "p_holm": 1.0
+ },
+ {
+  "family": "experience_generalization",
+  "a": "structured",
+  "b": "dense",
+  "metric": "err",
+  "n": 188,
+  "diff": -0.026595744680851064,
+  "ci": [
+   -0.0851063829787234,
+   0.031914893617021274
+  ],
+  "a_only": 13,
+  "b_only": 18,
+  "p_mcnemar": 0.47312965989112854,
+  "p_holm": 1.0
+ }
+]

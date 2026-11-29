@@ -1,0 +1,5 @@
+source: https://huggingface.co/datasets/lzLiang/EmbodiedMemoryBench (revision: 30fa72950fcb0143316dc55e8f9339ce0a95413d)
+downloaded: 2026-11-25
+families: interaction_experience experience_generalization
+content: episode JSON only, no images
+distractors: 150 passive_observation + 150 dynamic_tracking, seed 20261125, stratified FloorPlan/ProcTHOR, JSON only (data/manifests/distractors.paths)

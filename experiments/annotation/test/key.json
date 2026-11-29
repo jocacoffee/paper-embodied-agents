@@ -1,0 +1,578 @@
+{
+ "a001": {
+  "episode_id": "ep_l2_failure_retrieval_FloorPlan330_FloorPlan430",
+  "system": "hybrid@10",
+  "family": "interaction_experience",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 1.0,
+  "parsed": true
+ },
+ "a002": {
+  "episode_id": "ep_l3_food_items_shelf_storage_v001",
+  "system": "hybrid@10",
+  "family": "experience_generalization",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a003": {
+  "episode_id": "ep_l2_failure_retrieval_FloorPlan14_FloorPlan214",
+  "system": "hybrid@10",
+  "family": "interaction_experience",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a004": {
+  "episode_id": "ep_l2_failure_retrieval_ProcTHOR-test-000077_ProcTHOR-test-000577",
+  "system": "oracle",
+  "family": "interaction_experience",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 1.0,
+  "parsed": true
+ },
+ "a005": {
+  "episode_id": "ep_l2_failure_retrieval_FloorPlan16_FloorPlan216",
+  "system": "hybrid+lessons",
+  "family": "interaction_experience",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a006": {
+  "episode_id": "ep_l3_kitchen_dishware_shelf_storage",
+  "system": "dense",
+  "family": "experience_generalization",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a007": {
+  "episode_id": "ep_l3_general_household_items_shelf_storage_v001_release_v2",
+  "system": "oracle",
+  "family": "experience_generalization",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a008": {
+  "episode_id": "ep_l2_failure_retrieval_ProcTHOR-test-000077_ProcTHOR-test-000577",
+  "system": "structured",
+  "family": "interaction_experience",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a009": {
+  "episode_id": "ep_l3_stationery_personal_items_cabinet_storage_v002",
+  "system": "hybrid",
+  "family": "experience_generalization",
+  "success": 0.0,
+  "err": 1.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a010": {
+  "episode_id": "ep_l3_personal_electronics_bed_placement_v001",
+  "system": "no_memory",
+  "family": "experience_generalization",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a011": {
+  "episode_id": "ep_l3_general_household_items_shelf_storage_v002",
+  "system": "hybrid@10",
+  "family": "experience_generalization",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a012": {
+  "episode_id": "ep_l3_cleaning_supplies_sinkbasin_placement_v001",
+  "system": "hybrid@10",
+  "family": "experience_generalization",
+  "success": 0.0,
+  "err": 1.0,
+  "evidence_hit": 1.0,
+  "parsed": true
+ },
+ "a013": {
+  "episode_id": "ep_l2_failure_retrieval_ProcTHOR-test-000480_ProcTHOR-test-000980",
+  "system": "structured",
+  "family": "interaction_experience",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a014": {
+  "episode_id": "ep_l2_failure_retrieval_FloorPlan417_FloorPlan17",
+  "system": "dense",
+  "family": "interaction_experience",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a015": {
+  "episode_id": "ep_l2_failure_retrieval_FloorPlan312_FloorPlan412",
+  "system": "oracle",
+  "family": "interaction_experience",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 1.0,
+  "parsed": true
+ },
+ "a016": {
+  "episode_id": "ep_l3_personal_items_drawer_storage_v001",
+  "system": "hybrid+lessons",
+  "family": "experience_generalization",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a017": {
+  "episode_id": "ep_l3_flatware_drawer_storage_v001",
+  "system": "hybrid",
+  "family": "experience_generalization",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a018": {
+  "episode_id": "ep_l3_bottles_cabinet_storage",
+  "system": "structured",
+  "family": "experience_generalization",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a019": {
+  "episode_id": "ep_l2_failure_retrieval_ProcTHOR-test-000165_ProcTHOR-test-000665",
+  "system": "hybrid+lessons",
+  "family": "interaction_experience",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a020": {
+  "episode_id": "ep_l3_decorative_items_tvstand_placement_v002",
+  "system": "no_memory",
+  "family": "experience_generalization",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a021": {
+  "episode_id": "ep_l2_failure_retrieval_ProcTHOR-test-000833_ProcTHOR-test-000333",
+  "system": "oracle_diluted",
+  "family": "interaction_experience",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 1.0,
+  "parsed": true
+ },
+ "a022": {
+  "episode_id": "ep_l3_personal_electronics_desk_placement_v001",
+  "system": "oracle",
+  "family": "experience_generalization",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a023": {
+  "episode_id": "ep_l3_personal_items_drawer_storage_v002",
+  "system": "hybrid+lessons",
+  "family": "experience_generalization",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a024": {
+  "episode_id": "ep_l2_failure_retrieval_FloorPlan421_FloorPlan21",
+  "system": "hybrid+lessons",
+  "family": "interaction_experience",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a025": {
+  "episode_id": "ep_l2_failure_retrieval_ProcTHOR-test-000322_ProcTHOR-test-000822",
+  "system": "hybrid",
+  "family": "interaction_experience",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a026": {
+  "episode_id": "ep_l3_decorative_items_dresser_display_v002",
+  "system": "hybrid+lessons",
+  "family": "experience_generalization",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a027": {
+  "episode_id": "ep_l2_failure_retrieval_ProcTHOR-test-000077_ProcTHOR-test-000577",
+  "system": "no_memory",
+  "family": "interaction_experience",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": false
+ },
+ "a028": {
+  "episode_id": "ep_l3_personal_items_diningtable_placement_v002",
+  "system": "dense",
+  "family": "experience_generalization",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a029": {
+  "episode_id": "ep_l3_stationery_reading_dresser_placement_v002_release_v2",
+  "system": "oracle_diluted",
+  "family": "experience_generalization",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a030": {
+  "episode_id": "ep_l3_fresh_food_items_fridge_storage_v001",
+  "system": "oracle",
+  "family": "experience_generalization",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a031": {
+  "episode_id": "ep_l3_cooking_utensil_pot_storage",
+  "system": "no_memory",
+  "family": "experience_generalization",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a032": {
+  "episode_id": "ep_l3_fresh_food_countertop_placement",
+  "system": "oracle_diluted",
+  "family": "experience_generalization",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 1.0,
+  "parsed": true
+ },
+ "a033": {
+  "episode_id": "ep_l3_reading_writing_materials_diningtable_placement_v001",
+  "system": "oracle",
+  "family": "experience_generalization",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a034": {
+  "episode_id": "ep_l2_failure_retrieval_ProcTHOR-test-000612_ProcTHOR-test-000112",
+  "system": "oracle",
+  "family": "interaction_experience",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a035": {
+  "episode_id": "ep_l3_personal_electronics_desk_placement_v002",
+  "system": "structured",
+  "family": "experience_generalization",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a036": {
+  "episode_id": "ep_l3_food_items_countertop_placement_v001",
+  "system": "hybrid",
+  "family": "experience_generalization",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a037": {
+  "episode_id": "ep_l2_failure_retrieval_ProcTHOR-test-000723_ProcTHOR-test-000223",
+  "system": "oracle_diluted",
+  "family": "interaction_experience",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 1.0,
+  "parsed": true
+ },
+ "a038": {
+  "episode_id": "ep_l2_failure_retrieval_ProcTHOR-test-000145_ProcTHOR-test-000645",
+  "system": "hybrid",
+  "family": "interaction_experience",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a039": {
+  "episode_id": "ep_l3_personal_electronics_coffeetable_placement",
+  "system": "no_memory",
+  "family": "experience_generalization",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a040": {
+  "episode_id": "ep_l3_fresh_food_countertop_placement_v001_release_v2",
+  "system": "oracle_diluted",
+  "family": "experience_generalization",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a041": {
+  "episode_id": "ep_l2_failure_retrieval_ProcTHOR-test-000813_ProcTHOR-test-000313",
+  "system": "oracle_diluted",
+  "family": "interaction_experience",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a042": {
+  "episode_id": "ep_l2_failure_retrieval_ProcTHOR-test-000813_ProcTHOR-test-000313",
+  "system": "dense",
+  "family": "interaction_experience",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a043": {
+  "episode_id": "ep_l2_failure_retrieval_ProcTHOR-test-000390_ProcTHOR-test-000890",
+  "system": "hybrid@10",
+  "family": "interaction_experience",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a044": {
+  "episode_id": "ep_l3_flatware_drawer_storage_v002",
+  "system": "hybrid@10",
+  "family": "experience_generalization",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a045": {
+  "episode_id": "ep_l2_failure_retrieval_ProcTHOR-test-000723_ProcTHOR-test-000223",
+  "system": "dense",
+  "family": "interaction_experience",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a046": {
+  "episode_id": "ep_l3_bathroom_supplies_shelf_storage",
+  "system": "dense",
+  "family": "experience_generalization",
+  "success": 0.0,
+  "err": 1.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a047": {
+  "episode_id": "ep_l2_failure_retrieval_ProcTHOR-test-000612_ProcTHOR-test-000112",
+  "system": "structured",
+  "family": "interaction_experience",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a048": {
+  "episode_id": "ep_l2_failure_retrieval_ProcTHOR-test-000501_ProcTHOR-test-000001",
+  "system": "hybrid+lessons",
+  "family": "interaction_experience",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a049": {
+  "episode_id": "ep_l2_failure_retrieval_ProcTHOR-test-000723_ProcTHOR-test-000223",
+  "system": "structured",
+  "family": "interaction_experience",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 1.0,
+  "parsed": true
+ },
+ "a050": {
+  "episode_id": "ep_l3_personal_valuables_drawer_storage_v002",
+  "system": "hybrid+lessons",
+  "family": "experience_generalization",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a051": {
+  "episode_id": "ep_l3_valuables_electronics_safe_storage_v002",
+  "system": "structured",
+  "family": "experience_generalization",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a052": {
+  "episode_id": "ep_l3_meal_prep_dishware_countertop_placement_v001",
+  "system": "dense",
+  "family": "experience_generalization",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a053": {
+  "episode_id": "ep_l2_failure_retrieval_ProcTHOR-test-000663_ProcTHOR-test-000163",
+  "system": "dense",
+  "family": "interaction_experience",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a054": {
+  "episode_id": "ep_l2_failure_retrieval_FloorPlan425_FloorPlan25",
+  "system": "hybrid@10",
+  "family": "interaction_experience",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a055": {
+  "episode_id": "ep_l2_failure_retrieval_ProcTHOR-test-000901_ProcTHOR-test-000401",
+  "system": "oracle_diluted",
+  "family": "interaction_experience",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a056": {
+  "episode_id": "ep_l2_failure_retrieval_FloorPlan409_FloorPlan9",
+  "system": "oracle",
+  "family": "interaction_experience",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 1.0,
+  "parsed": true
+ },
+ "a057": {
+  "episode_id": "ep_l3_bottles_cabinet_storage_v001",
+  "system": "hybrid",
+  "family": "experience_generalization",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a058": {
+  "episode_id": "ep_l3_decorative_items_coffeetable_display_v002_release_v2",
+  "system": "oracle_diluted",
+  "family": "experience_generalization",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a059": {
+  "episode_id": "ep_l3_personal_accessories_desk_placement_v2_v001",
+  "system": "structured",
+  "family": "experience_generalization",
+  "success": 0.0,
+  "err": 1.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a060": {
+  "episode_id": "ep_l2_failure_retrieval_FloorPlan330_FloorPlan430",
+  "system": "no_memory",
+  "family": "interaction_experience",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a061": {
+  "episode_id": "ep_l2_failure_retrieval_FloorPlan220_FloorPlan320",
+  "system": "hybrid",
+  "family": "interaction_experience",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 1.0,
+  "parsed": true
+ },
+ "a062": {
+  "episode_id": "ep_l2_failure_retrieval_ProcTHOR-test-000480_ProcTHOR-test-000980",
+  "system": "no_memory",
+  "family": "interaction_experience",
+  "success": 0.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a063": {
+  "episode_id": "ep_l2_failure_retrieval_ProcTHOR-test-000579_ProcTHOR-test-000079",
+  "system": "hybrid",
+  "family": "interaction_experience",
+  "success": 1.0,
+  "err": 0.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ },
+ "a064": {
+  "episode_id": "ep_l2_failure_retrieval_FloorPlan312_FloorPlan412",
+  "system": "no_memory",
+  "family": "interaction_experience",
+  "success": 0.0,
+  "err": 1.0,
+  "evidence_hit": 0.0,
+  "parsed": true
+ }
+}

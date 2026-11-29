@@ -1,0 +1,208 @@
+{
+ "n": 64,
+ "n_uncertain": 0,
+ "proxy_agreement": {
+  "accuracy": 0.90625,
+  "kappa": 0.8125,
+  "confusion": {
+   "proxy0_human0": 30,
+   "proxy0_human1": 2,
+   "proxy1_human0": 4,
+   "proxy1_human1": 28
+  }
+ },
+ "per_system": {
+  "dense": {
+   "n": 8,
+   "faithful_yes": {
+    "mean": 0.125,
+    "ci": [
+     0.0,
+     0.375
+    ]
+   },
+   "faithful_score": {
+    "mean": 0.5,
+    "ci": [
+     0.3125,
+     0.6875
+    ]
+   },
+   "hallucination": {
+    "mean": 0.75,
+    "ci": [
+     0.5,
+     1.0
+    ]
+   }
+  },
+  "hybrid": {
+   "n": 8,
+   "faithful_yes": {
+    "mean": 0.5,
+    "ci": [
+     0.125,
+     0.875
+    ]
+   },
+   "faithful_score": {
+    "mean": 0.6875,
+    "ci": [
+     0.4375,
+     0.875
+    ]
+   },
+   "hallucination": {
+    "mean": 0.625,
+    "ci": [
+     0.25,
+     0.875
+    ]
+   }
+  },
+  "hybrid+lessons": {
+   "n": 8,
+   "faithful_yes": {
+    "mean": 0.25,
+    "ci": [
+     0.0,
+     0.5
+    ]
+   },
+   "faithful_score": {
+    "mean": 0.625,
+    "ci": [
+     0.5,
+     0.75
+    ]
+   },
+   "hallucination": {
+    "mean": 0.5,
+    "ci": [
+     0.125,
+     0.875
+    ]
+   }
+  },
+  "hybrid@10": {
+   "n": 8,
+   "faithful_yes": {
+    "mean": 0.375,
+    "ci": [
+     0.125,
+     0.75
+    ]
+   },
+   "faithful_score": {
+    "mean": 0.625,
+    "ci": [
+     0.375,
+     0.8125
+    ]
+   },
+   "hallucination": {
+    "mean": 0.125,
+    "ci": [
+     0.0,
+     0.375
+    ]
+   }
+  },
+  "no_memory": {
+   "n": 8,
+   "faithful_yes": {
+    "mean": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "faithful_score": {
+    "mean": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "hallucination": {
+    "mean": 0.75,
+    "ci": [
+     0.5,
+     1.0
+    ]
+   }
+  },
+  "oracle": {
+   "n": 8,
+   "faithful_yes": {
+    "mean": 0.375,
+    "ci": [
+     0.0,
+     0.75
+    ]
+   },
+   "faithful_score": {
+    "mean": 0.5625,
+    "ci": [
+     0.3125,
+     0.8125
+    ]
+   },
+   "hallucination": {
+    "mean": 0.5,
+    "ci": [
+     0.125,
+     0.875
+    ]
+   }
+  },
+  "oracle_diluted": {
+   "n": 8,
+   "faithful_yes": {
+    "mean": 0.25,
+    "ci": [
+     0.0,
+     0.5
+    ]
+   },
+   "faithful_score": {
+    "mean": 0.5,
+    "ci": [
+     0.25,
+     0.75
+    ]
+   },
+   "hallucination": {
+    "mean": 0.625,
+    "ci": [
+     0.25,
+     1.0
+    ]
+   }
+  },
+  "structured": {
+   "n": 8,
+   "faithful_yes": {
+    "mean": 0.375,
+    "ci": [
+     0.125,
+     0.75
+    ]
+   },
+   "faithful_score": {
+    "mean": 0.625,
+    "ci": [
+     0.375,
+     0.8125
+    ]
+   },
+   "hallucination": {
+    "mean": 0.5,
+    "ci": [
+     0.125,
+     0.875
+    ]
+   }
+  }
+ }
+}

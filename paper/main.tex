@@ -644,7 +644,7 @@ After the test results, we executed every saved test plan step by step and open-
 action's preconditions: the target exists in the probe scene (an object id, or a type with a single
 instance); \texttt{Open} fails on the locked object and on objects that cannot open; \texttt{PutObject} needs
 the task object in hand and an opened container. The robot starts holding the object, as the prompt assumes,
-and navigating to a room name is a no-op. Physical execution in AI2-THOR was tried first, but the benchmark's
+and navigating to a room name is a no-op. Physical execution in AI2-THOR~\cite{kolve2017ai2thor} (v5.0) was tried first, but the benchmark's
 own expected placement can be physically impossible there (in FloorPlan409 the soap bottle fits in no drawer,
 the gold one included), so the benchmark's notion of success is symbolic.
 

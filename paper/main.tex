@@ -511,24 +511,15 @@ scale nor thinking closes this gap. Context construction
 Even random filler costs 0.28, so shorter contexts help regardless of ranking quality.
 \emph{Third}, adding memory can override a correct prior, largely whatever its content, so an agent
 should decide whether to consult memory, not only what to retrieve. In our setting, LLM-distilled lessons gave at most a marginal retrieval gain (L3
-MRR 0.07 vs 0.06 for \sys{dense} at $K{=}$all) and no gain in the prompt, even with grounding. This contrasts with the gains the benchmark authors report for an event memory that summarizes
-patterns across corrections~\cite{liang2026embodiedmemorybench}, which works within one episode and is
-trained with supervised fine-tuning. Our lessons are distilled without training and must be retrieved
-from the pooled store. The lesson design may be the cause, and so may the lessons not reaching the
-probes where they matter.
+MRR 0.07 vs 0.06 for \sys{dense} at $K{=}$all) and no gain in the prompt, even with grounding. The benchmark authors report gains for an event memory that summarizes corrections~\cite{liang2026embodiedmemorybench}, but it works within one episode and is fine-tuned; ours are untrained and must be retrieved from the pooled store, so the lesson design or their low recall may explain the difference.
 
 \textbf{Limitations.} The study is text-only with oracle perception (perceived object lists), and it uses
 an offline plan-level proxy instead of closed-loop execution (a post-hoc symbolic execution keeps the main effects, Appendix~\ref{app:exec}). Results come from one benchmark, two of its
 families, three local open-weight models (two families) and two frontier models. The Ministral and frontier runs and all \sys{random} controls were added after the
-test results, Gemini 3.1 Pro is a preview model, and neither frontier API allows fixing the temperature,
-so their replies are single samples. L2 saturates under the proxy. L3 success depends on the planner's
-prior, and that prior changed between our prompt versions on the development split (0.07 to 0.47,
-$n{=}15$), so the absolute no-memory rate should not be over-interpreted. Our comparisons are paired and
-corrected. The decomposition depends on order and budget: the retrieval gap is measured on top of an
+test results, Gemini 3.1 Pro is a preview, and frontier replies are single samples at uncontrolled temperature. L2 saturates under the proxy. The no-memory rate changed between prompt versions on the development split (0.07 to 0.47, $n{=}15$), so its absolute value should not be over-interpreted. The decomposition depends on order and budget: the retrieval gap is measured on top of an
 already diluted context, and both gaps would change with a different budget. We did not test rerankers
 or LLM query rewriting. They may raise the low L3 recall, which arises because the useful episode
-concerns another object; our claims concern the decomposition, not the best possible retriever. The lifelong store is synthetic: episodes from different households are concatenated as one
-agent's history, with only contradictory episodes removed.
+concerns another object. The retrieval gap is thus no upper bound on retrieval quality, but better recall would not remove the use gap, which the diluted oracle measures with the evidence already in context. The lifelong store is synthetic: episodes from different households are pooled, with only contradictory episodes removed. It resembles a memory shared by a fleet more than one robot's own history, whose temporal order and drifting habits it does not reproduce.
 
 %% ------------------------------------------------------------------
 \section{Conclusion}

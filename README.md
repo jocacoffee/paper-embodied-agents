@@ -65,6 +65,7 @@ uv run python -m hem.ingestion.ingest
 | Frontier planners (§8, post hoc) | `configs/generation_api_*.yaml` via `scripts/api_batch.py` (see its docstring) |
 | Targets outside the scene (§8, post hoc) | `uv run python scripts/posthoc_perceived_targets.py` |
 | Human check (§8, Appendix C) | `uv run python scripts/score_annotation.py --split test` |
+| Symbolic execution of all saved plans (post hoc, not in the paper) | `uv run python scripts/run_symbolic_exec.py` |
 
 All LLM replies are cached by request hash, so re-running a finished configuration makes no calls.
 The saved files in `experiments/results/` hold every plan, explanation and score, so the tables can

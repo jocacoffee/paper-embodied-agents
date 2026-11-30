@@ -256,3 +256,41 @@ Script: scripts/posthoc_perceived_targets.py (paired bootstrap 10k, seed 0).
 - Annotator confirmed (2026-11-29) that the 15 items labeled before the criteria were fixed were rechecked.
   Their timestamps did not change (no label edits saved); all 7 early "sim" success labels have the target
   in the shown object list, so they already satisfy the final criterion. Paper says "earlier items rechecked".
+
+## Symbolic execution of the saved plans (post hoc, 2026-11-30, after submission)
+
+`src/hem/evaluation/symbolic_exec.py`, `scripts/run_symbolic_exec.py`, tests in `tests/test_symbolic_exec.py`;
+output `experiments/results/symbolic_exec_test.json`. No LLM calls.
+
+Why symbolic: physical execution in AI2-THOR 5.0 (macOS, Rosetta) was tried first. Object ids match the
+benchmark exactly, but the benchmark's own gold placement can be physically impossible (FloorPlan409: the
+SoapBottle, 0.27 m tall, does not fit any drawer, including the gold one), so the benchmark's semantics are
+symbolic. The executor checks preconditions step by step, open-loop (stops at the first failure): target in
+the scene (id, or a type with one instance), Open only on openable and not-locked objects, PutObject only while
+holding the task object and into an opened container. Navigate to a room name is a no-op (lenient) or a failure
+(strict); strict also requires a Navigate to the object before acting on it. The robot starts holding the task
+object, as the prompt assumes.
+
+L3 test, executed success (lenient), paired bootstrap 10k, seed 0:
+
+| planner | oracle | diluted | hybrid | use gap | retrieval gap |
+|---|---|---|---|---|---|
+| Qwen3.5-9B | 0.53 | 0.22 | 0.11 | 0.31 [0.24, 0.37] | 0.11 [0.06, 0.17] |
+| Qwen3-14B | 0.54 | 0.23 | 0.07 | 0.31 [0.24, 0.38] | 0.16 [0.11, 0.21] |
+| Ministral 3 8B | 0.53 | 0.32 | 0.14 | 0.21 [0.15, 0.28] | 0.18 [0.12, 0.24] |
+| Sonnet 5.5 off | 0.54 | 0.29 | 0.12 | 0.26 [0.19, 0.32] | 0.17 [0.11, 0.23] |
+| Sonnet 5.5 on | 0.56 | 0.32 | 0.12 | 0.24 [0.18, 0.30] | 0.21 [0.15, 0.27] |
+| Gemini 3.1 Pro | 0.57 | 0.27 | 0.11 | 0.30 [0.23, 0.37] | 0.16 [0.11, 0.23] |
+
+- Main claims hold: use gap positive for every planner and at least as large as the retrieval gap.
+- 9B decomposition: length 0.17 [0.12, 0.23], content 0.14 [0.08, 0.20] (about equal, as with perceived targets).
+- Prior effect: on prior-aligned probes random context still beats retrieved context for every planner
+  (+0.06 to +0.41), but with the smaller aligned sets (n = 17–28) only Sonnet off has a CI above 0. Weaker
+  evidence than under the proxy.
+- Why the proxy over-counts: mostly a target type absent from the scene (e.g. oracle 9B: 47 of 160 proxy
+  successes), then putting into a container never opened (13).
+- L2 (9B, n=60): executed 0.73–0.85 lenient (proxy 0.82–0.92); strict drops no_memory to 0.12 because its plans
+  start with "Navigate Bathroom/Bedroom".
+- Agreement with the human labels (64 items): proxy 58/64 (kappa 0.81), executed 59/64 (0.84), strict 56/64
+  (0.75). The lenient executor matches the human judgement best.
+- Not in the submitted paper. Candidate for the camera-ready or the extended version.

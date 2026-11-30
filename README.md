@@ -84,3 +84,6 @@ be recomputed without any model (`run_generation.py --rescore`).
 Code: MIT (see `LICENSE`). Files derived from EmbodiedMemory-Bench (`data/manifests/`,
 `experiments/results/`, `experiments/annotation/`) keep the dataset's license, CC BY-NC 4.0, with
 attribution to its authors.
+
+`scripts/thor/` holds the AI2-THOR scripts used for the paper's Figure 5 and the replay videos (separate
+environment: `pip install ai2thor pillow imageio imageio-ffmpeg`; the simulator build is downloaded on first use).

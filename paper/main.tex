@@ -3,6 +3,7 @@
 \documentclass[sigconf,anonymous,review]{acmart}
 
 \usepackage{booktabs}
+\usepackage{graphicx}
 \usepackage{amsmath}
 \usepackage{pifont}
 \usepackage{pgfplots}
@@ -517,7 +518,7 @@ from the pooled store. The lesson design may be the cause, and so may the lesson
 probes where they matter.
 
 \textbf{Limitations.} The study is text-only with oracle perception (perceived object lists), and it uses
-an offline plan-level proxy instead of closed-loop execution. Results come from one benchmark, two of its
+an offline plan-level proxy instead of closed-loop execution (a post-hoc symbolic execution keeps the main effects, Appendix~\ref{app:exec}). Results come from one benchmark, two of its
 families, three local open-weight models (two families) and two frontier models. The Ministral and frontier runs and all \sys{random} controls were added after the
 test results, Gemini 3.1 Pro is a preview model, and neither frontier API allows fixing the temperature,
 so their replies are single samples. L2 saturates under the proxy. L3 success depends on the planner's
@@ -637,6 +638,57 @@ system & supported & score & unsupp.\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\section{Executed Plans (post hoc)}\label{app:exec}
+After the test results, we executed every saved test plan step by step and open-loop, checking each
+action's preconditions: the target exists in the probe scene (an object id, or a type with a single
+instance); \texttt{Open} fails on the locked object and on objects that cannot open; \texttt{PutObject} needs
+the task object in hand and an opened container. The robot starts holding the object, as the prompt assumes,
+and navigating to a room name is a no-op. Physical execution in AI2-THOR was tried first, but the benchmark's
+own expected placement can be physically impossible there (in FloorPlan409 the soap bottle fits in no drawer,
+the gold one included), so the benchmark's notion of success is symbolic.
+
+\begin{table*}[h]
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\caption{L3 test success when the saved plans are executed (post hoc), with paired differences
+(95\% bootstrap CI).}\label{tab:exec}
+\begin{tabular}{lccccc}
+\toprule
+planner & $O$ & $D$ & $H$ & use gap ($O-D$) & retrieval gap ($D-H$)\\
+\midrule
+Qwen3.5 9B & 0.53 & 0.22 & 0.11 & 0.31 [0.24, 0.37] & 0.11 [0.06, 0.17]\\
+Qwen3 14B & 0.54 & 0.23 & 0.07 & 0.31 [0.24, 0.38] & 0.16 [0.11, 0.21]\\
+Ministral 3 8B & 0.53 & 0.32 & 0.14 & 0.21 [0.15, 0.28] & 0.18 [0.12, 0.24]\\
+Sonnet 5.5 no thinking & 0.54 & 0.29 & 0.12 & 0.26 [0.19, 0.32] & 0.17 [0.11, 0.23]\\
+Sonnet 5.5 thinking & 0.56 & 0.32 & 0.12 & 0.24 [0.18, 0.30] & 0.21 [0.15, 0.27]\\
+Gemini 3.1 Pro & 0.57 & 0.27 & 0.11 & 0.30 [0.23, 0.37] & 0.16 [0.11, 0.23]\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:exec} shows that every planner keeps a positive use gap at least as large as the retrieval gap.
+Execution mostly removes plans whose receptacle type is absent from the scene, then plans that put the object
+into a container they never opened. For the 9B model, length and content contribute 0.17 and 0.15 to the use
+gap. On prior-aligned probes, random context still beats retrieved context for every planner (by 0.06 to
+0.41), but with only 17 to 28 such probes a single interval excludes zero, so this effect is weaker under
+execution. The executor agrees with the human labels of Appendix~\ref{app:human} on 59 of 64 plans
+($\kappa{=}0.84$, against 58 and 0.81 for the proxy). Figure~\ref{fig:exec} replays three saved plans in
+AI2-THOR.
+
+\begin{figure*}[h]
+\centering
+\newcommand{\execcol}[2]{\begin{minipage}[t]{0.32\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/exec_#1_fp.jpg}\\[2pt]
+\includegraphics[height=3.2cm]{figures/exec_#1_map.jpg}\\[1pt]{\small #2}\end{minipage}}
+\execcol{a_success}{(a) \sys{oracle}, bathroom}\hfill
+\execcol{b_locked}{(b) \sys{oracle\_diluted}, bedroom}\hfill
+\execcol{c_shelf}{(c) \sys{oracle}, bedroom}
+\caption{Saved 9B plans replayed in AI2-THOR (illustration; the lock is emulated). Top: the robot's view;
+bottom: top-down map with the robot (red), the locked container (orange) and the plan's receptacle (blue).
+(a) The candle goes into the cabinet next to the locked one. (b) The planner cites the lock in its
+explanation and still opens the locked nightstand drawer. (c) Without distractors it avoids the lock but
+leaves the key chain on an open shelf.}\label{fig:exec}
+\end{figure*}
 
 \section{Use of Generative AI}\label{app:ai}
 An AI assistant (Claude, Anthropic) was used to write and debug the experiment code, run the analyses,

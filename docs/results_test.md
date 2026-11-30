@@ -293,4 +293,4 @@ L3 test, executed success (lenient), paired bootstrap 10k, seed 0:
   start with "Navigate Bathroom/Bedroom".
 - Agreement with the human labels (64 items): proxy 58/64 (kappa 0.81), executed 59/64 (0.84), strict 56/64
   (0.75). The lenient executor matches the human judgement best.
-- Not in the submitted paper. Candidate for the camera-ready or the extended version.
+- Added to the paper on 2026-11-29 as Appendix D (table + Figure 5), one pointer sentence in Limitations.

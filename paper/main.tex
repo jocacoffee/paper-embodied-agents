@@ -517,7 +517,7 @@ MRR 0.07 vs 0.06 for \sys{dense} at $K{=}$all) and no gain in the prompt, even w
 an offline plan-level proxy instead of closed-loop execution (a post-hoc symbolic execution keeps the main effects, Appendix~\ref{app:exec}). Results come from one benchmark, two of its
 families, three local open-weight models (two families) and two frontier models. The Ministral and frontier runs and all \sys{random} controls were added after the
 test results, Gemini 3.1 Pro is a preview, and frontier replies are single samples at uncontrolled temperature. L2 saturates under the proxy. The no-memory rate changed between prompt versions on the development split (0.07 to 0.47, $n{=}15$), so its absolute value should not be over-interpreted. The decomposition depends on order and budget: the retrieval gap is measured on top of an
-already diluted context, and both gaps would change with a different budget. We did not test rerankers
+already diluted context, and both gaps depend on the budget (Appendix~\ref{app:checks}). We did not test rerankers
 or LLM query rewriting. They may raise the low L3 recall, which arises because the useful episode
 concerns another object. The retrieval gap is thus no upper bound on retrieval quality, but better recall would not remove the use gap, which the diluted oracle measures with the evidence already in context. The lifelong store is synthetic: episodes from different households are pooled, with only contradictory episodes removed. It resembles a memory shared by a fleet more than one robot's own history, whose temporal order and drifting habits it does not reproduce.
 
@@ -691,6 +691,36 @@ Every use gap and retrieval gap stays significant ($p_\text{Holm}{<}10^{-7}$), b
 context (+0.09, \S\ref{sec:prior}) stays significant ($p_\text{Holm}{=}0.017$), as do the oracle-versus-diluted
 differences of the 9B, Sonnet and Gemini planners; the other err comparisons do not survive this stricter
 correction.
+
+\textbf{Evidence position and context budget.} After submission we asked whether the use gap comes from
+where the evidence sits or from how much filler surrounds it (9B, L3 test, $n{=}188$, same frozen prompt).
+In \sys{oracle\_diluted} the gold episode is selected first but rendered in timeline order, so it sits at a
+seeded random position (median 0.38 of the block). We moved it, as one block, to the start or the end of the
+same 40 lines, and varied the budget to 10, 20 and 80 lines (Table~\ref{tab:posdil}). Moving the evidence to
+an edge recovers part of the loss, but no edge is consistently better: under the proxy only the start
+differs from \sys{oracle\_diluted} ($+0.14$, $p_\text{Holm}{=}10^{-4}$), under execution only the end
+($+0.11$, $p_\text{Holm}{=}0.0003$), and start versus end is non-significant under both. The budget matters
+more: at 20 lines \sys{oracle} leads by only $+0.17$ (proxy) and $+0.11$ (executed), against $+0.47$ and
+$+0.31$ at 40 lines ($p_\text{Holm}{<}10^{-8}$ for 20 versus 40 lines), and 80 lines does not differ
+significantly from 40. Holm is applied within each scoring over its six comparisons. At 10 lines the budget
+truncates the gold evidence itself (median 12 lines), so that column is not a pure dilution measure.
+
+\begin{table}[h]
+\caption{Evidence position and context budget (post hoc; 9B, L3 test, $n{=}188$; success rate). Position
+columns use the 40-line budget. $^\dagger$Truncates the gold evidence.}
+\label{tab:posdil}
+\small\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lcccccccc}
+\toprule
+& & & \multicolumn{4}{c}{Budget (lines)} & \multicolumn{2}{c}{Gold at} \\
+\cmidrule(lr){4-7}\cmidrule(lr){8-9}
+Scoring & none & oracle & 10$^\dagger$ & 20 & 40 & 80 & start & end \\
+\midrule
+Proxy & 0.14 & 0.85 & 0.62 & 0.69 & 0.38 & 0.32 & 0.53 & 0.46 \\
+Executed & 0.09 & 0.53 & 0.40 & 0.42 & 0.22 & 0.20 & 0.29 & 0.33 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Use of Generative AI}\label{app:ai}
 An AI assistant (Claude, Anthropic) was used to write and debug the experiment code, run the analyses,

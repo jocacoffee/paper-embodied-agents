@@ -99,8 +99,8 @@ every past episode. For a new placement request, the relevant experience is thre
 (orange: a placement rejected as a preference violation, then the object moved into a cabinet), among
 about 750 episodes from other houses. Numbers are L3 test results with a 9B
 planner (188 probes). The conditions differ only in what fills the context: \sys{oracle} shows the gold
-evidence alone (median 12 lines); \sys{oracle\_diluted} puts it first and fills up to 40 lines with
-\sys{hybrid}'s ranking (2 steps before and 3 after each hit); \sys{hybrid} shows retrieved lines only; random lines (a post-hoc control) are drawn from other episodes.
+evidence alone (median 12 lines); \sys{oracle\_diluted} always keeps it and fills up to 40 lines with
+\sys{hybrid}'s ranking (2 steps before and 3 after each hit), all in time order; \sys{hybrid} shows retrieved lines only; random lines (a post-hoc control) are drawn from other episodes.
 Use gap $=$ \sys{oracle} $-$ \sys{oracle\_diluted}; retrieval gap $=$ \sys{oracle\_diluted} $-$ \sys{hybrid}.}
 \label{fig:pipeline}
 \end{figure*}
@@ -222,7 +222,7 @@ added post hoc in \S\ref{sec:robust}.
 
 
 \textbf{Conditions.} \sys{no\_memory}; \sys{oracle} (only the gold evidence and its neighbors);
-\sys{oracle\_diluted} (gold evidence first, then \sys{hybrid}'s ranking up to the same 40-line budget);
+\sys{oracle\_diluted} (gold evidence always kept, then \sys{hybrid}'s ranking up to the same 40-line budget);
 \sys{structured}; \sys{dense}; \sys{hybrid}; \sys{hybrid@10} (10-line budget); and
 \sys{hybrid+lessons} (\sys{hybrid} plus the top-3 lessons). After the test run we added two post-hoc
 controls (not pre-registered): \sys{random} (40 lines of steps drawn at random from other episodes of the

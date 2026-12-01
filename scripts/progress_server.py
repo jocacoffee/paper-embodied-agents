@@ -129,6 +129,15 @@ def status() -> dict:
                            "188 chamadas novas (as outras 4 condições vêm do cache)", eta=lp[2], running=True, unit="alvos"))
     else:
         items.append(_item("Controle aleatório no Qwen3-14B (teste L3, post hoc)", int(r14.exists()), 1, "188 chamadas"))
+    lp = _log_progress(L / "generation_test_position_dilution.log")
+    rpd = R / "generation_test_position_dilution.jsonl"
+    if lp and lp[3] < 600 and lp[0] < lp[1]:
+        items.append(_item("Posição da evidência e curva de diluição (9B, teste L3, post hoc)", lp[0], lp[1],
+                           "940 chamadas novas (5 condições; as outras 3 vêm do cache)", eta=lp[2], running=True,
+                           unit="alvos"))
+    else:
+        items.append(_item("Posição da evidência e curva de diluição (9B, teste L3, post hoc)", int(rpd.exists()), 1,
+                           "940 chamadas"))
     for tag, name in (("sonnet55_off", "Claude Sonnet 5.5 sem raciocínio"), ("sonnet55_on", "Claude Sonnet 5.5 com raciocínio"),
                       ("gemini31pro", "Gemini 3.1 Pro (prévia)")):
         items.append(_item(f"{name} (teste L3, batch, post hoc)", int((R / f"generation_test_{tag}.jsonl").exists()), 1,
@@ -137,7 +146,7 @@ def status() -> dict:
                                                  if l.get("success") and l.get("faithful") and l.get("halluc")])
     items.append(_item("Anotação humana cega (teste)", n_lab, max(n_ann, 1) if n_ann else 1,
                        "abrir /annotate?split=test" if n_ann else "após a geração no teste", unit="itens"))
-    items.append(_item("Escrita do artigo", 0, 1, "rascunho em paper/main.tex · prazo 30/11 23:00 AoE"))
+    items.append(_item("Escrita do artigo", 1, 1, "submetido ao OpenReview · prazo estendido para 3/12"))
 
     try:
         mem = subprocess.run(["memory_pressure"], capture_output=True, text=True, timeout=5).stdout

@@ -86,6 +86,21 @@ def build_context(corpus: Corpus, idx: np.ndarray, scores: np.ndarray | None, le
     return ctx
 
 
+def place_block(ctx: Context, in_block: list[bool], where: str) -> Context:
+    """Post hoc (2026-11-30): move the lines flagged `in_block` (the target episode's lines) to the start
+    or the end of the context as one block, keeping the order inside the block and among the other lines.
+    The set of lines is unchanged; only their position in the prompt moves."""
+    if where not in ("first", "last"):
+        raise ValueError(f"gold_position must be 'first' or 'last', got {where!r}")
+    idx = list(range(len(ctx.lines)))
+    block = [i for i in idx if in_block[i]]
+    rest = [i for i in idx if not in_block[i]]
+    order = block + rest if where == "first" else rest + block
+    return Context(lines=[ctx.lines[i] for i in order], line_uids=[ctx.line_uids[i] for i in order],
+                   lessons=ctx.lessons, lesson_sources=ctx.lesson_sources,
+                   line_scenes=[ctx.line_scenes[i] for i in order], lesson_scenes=ctx.lesson_scenes)
+
+
 def scene_object_ids(corpus: Corpus, idx: np.ndarray, scene: str, limit: int = 60) -> list[str]:
     """Receptacle-like object ids perceived in `scene` during earlier visits (permitted input).
     Identical for every system (it is the robot's map, not retrieved memory)."""

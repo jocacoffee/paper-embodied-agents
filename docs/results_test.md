@@ -305,3 +305,22 @@ success and err), pre-registered and post hoc together, one Holm correction:
 - err: 9B random−no_memory +0.09, p_holm 0.017 (was 0.002 within its own family); oracle−diluted err
   survives for 9B (0.0023), Sonnet off (0.0012), Sonnet on (0.0044), Gemini (0.014); the 14B random−no_memory
   err increase (0.043 within its family) gives 0.23 here; all other err comparisons n.s.
+
+## Evidence position and dilution curve (post hoc, 9B, L3 test, n=188)
+
+Run after submission; not pre-registered. Gold evidence in the original diluted oracle sits at a random
+position (median 0.38). diluted_10 truncates the ~12-line oracle block, so its number is an upper-bound caveat.
+
+| Scoring | no_memory | oracle | diluted_10 | diluted_20 | oracle_diluted | diluted_80 | gold_first | gold_last |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| proxy | 0.14 | 0.85 | 0.62 | 0.69 | 0.38 | 0.32 | 0.53 | 0.46 |
+| executed | 0.09 | 0.53 | 0.40 | 0.42 | 0.22 | 0.20 | 0.29 | 0.33 |
+
+Holm within each scoring (paired bootstrap, exact McNemar):
+- proxy: gold_first - oracle_diluted +0.144 [+0.08,+0.21], p_holm=1.1e-4; gold_last - oracle_diluted +0.074, p_holm=0.12; first vs last +0.069, p_holm=0.26.
+- executed: gold_first - oracle_diluted +0.069, p_holm=0.064; gold_last - oracle_diluted +0.106 [+0.06,+0.15], p_holm=2.5e-4; first vs last -0.037, p_holm=0.46.
+- Dilution: oracle - diluted_20 +0.165 proxy / +0.112 executed (p_holm<1e-4); diluted_20 - oracle_diluted +0.303 / +0.197 (p_holm<1e-8); oracle_diluted - diluted_80 n.s.
+
+Reading: moving gold to an edge recovers part of the dilution loss, but no consistent first-vs-last effect;
+most of the loss comes from the amount of distractor context (sharp drop between 20 and the default size,
+flat after). Position explains only a part of the use gap.

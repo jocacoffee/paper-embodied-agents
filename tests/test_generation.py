@@ -154,3 +154,15 @@ def test_mcnemar_and_paired():
 def test_invented_handle_scored_by_type_prefix():
     gold = {**L3_GOLD, "preferred_target": "Cabinet"}
     assert evaluate([{"action": "PutObject", "target": "Cabinet_2"}], [], gold)["success"] == 1
+
+
+def test_place_block_moves_only_the_block():
+    ctx = planner.Context(lines=["a", "G1", "b", "G2", "c"], line_uids=["a", "g1", "b", "g2", "c"],
+                          line_scenes=["s"] * 5)
+    flag = [False, True, False, True, False]
+    first = planner.place_block(ctx, flag, "first")
+    last = planner.place_block(ctx, flag, "last")
+    assert first.lines == ["G1", "G2", "a", "b", "c"] and last.lines == ["a", "b", "c", "G1", "G2"]
+    assert sorted(first.line_uids) == sorted(ctx.line_uids) and len(last.line_scenes) == 5
+    with pytest.raises(ValueError):
+        planner.place_block(ctx, flag, "middle")

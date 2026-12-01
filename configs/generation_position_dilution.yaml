@@ -1,0 +1,35 @@
+# Position and dilution-budget controls (added 2026-11-30, after the test results and the workshop
+# submission; NOT pre-registered, reported as post hoc).
+# Question 1 (position): does the use gap depend on where the gold evidence sits in the prompt? The diluted
+#   oracle keeps the same 40 lines; only the target episode's lines move, as one block, to the start or the end.
+#   In the original condition the target episode sits at a seeded random position in the timeline.
+# Question 2 (budget): how does success fall as the diluted-oracle context grows (10, 20, 40, 80 lines)?
+# Same frozen pipeline, model (qwen3.5-9b, thinking off) and prompt as the main test run. no_memory, oracle and
+# oracle_diluted repeat the main run's prompts and are served from the LLM cache (no new calls).
+# New calls: 5 x 188 = 940.
+split: test
+n_per_family:
+  interaction_experience: 0
+  experience_generalization: 0
+sample_seed: 20261125
+memory_size: -1
+seed: 0
+rrf_k: 60
+top_lessons: 3
+aliases: true
+parallel: 1
+families: [experience_generalization]
+run_tag: position_dilution
+systems:
+  no_memory: []
+  oracle: [oracle]
+  oracle_diluted: {rank: [rrf, [cascade, structured, bm25], dense], oracle_first: true}
+  diluted_gold_first: {rank: [rrf, [cascade, structured, bm25], dense], oracle_first: true, gold_position: first}
+  diluted_gold_last: {rank: [rrf, [cascade, structured, bm25], dense], oracle_first: true, gold_position: last}
+  diluted_10: {rank: [rrf, [cascade, structured, bm25], dense], oracle_first: true, max_lines: 10}
+  diluted_20: {rank: [rrf, [cascade, structured, bm25], dense], oracle_first: true, max_lines: 20}
+  diluted_80: {rank: [rrf, [cascade, structured, bm25], dense], oracle_first: true, max_lines: 80}
+comparisons:
+  - [diluted_gold_first, oracle_diluted]
+  - [diluted_gold_last, oracle_diluted]
+  - [diluted_gold_first, diluted_gold_last]

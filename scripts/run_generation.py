@@ -19,7 +19,7 @@ import yaml
 
 from hem.evaluation.metrics import bootstrap_ci
 from hem.evaluation.task_metrics import evaluate
-from hem.generation.planner import (MAX_LINES, SYSTEM, Aliases, alias_context, build_context, cited_uids,
+from hem.generation.planner import (MAX_LINES, SYSTEM, Aliases, alias_context, build_context, cited_uids, place_block,
                                     render_prompt, resolve_plan, scene_object_ids, scene_objects)
 from hem.memory.store import ROOT, Corpus, lifelong_memory
 from hem.retrieval.registry import build, components_needed, fuse
@@ -108,7 +108,7 @@ def main():
             print(f"model overrides: {cfg['model_overrides']}", flush=True)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    rows, t0, coverage, cov_rows, emitted = [], time.time(), {}, [], []
+    rows, t0, coverage, cov_rows, emitted, gold_pos = [], time.time(), {}, [], [], {}
     from concurrent.futures import ThreadPoolExecutor
     pool = ThreadPoolExecutor(max_workers=int(cfg.get("parallel", 1)))  # 1 = sequential (dev v1/v2 runs); 4 = LM Studio slots (1.55x)
     for n, e in enumerate(targets, 1):
@@ -140,6 +140,9 @@ def main():
                     s = is_gold * (np.abs(s).max() + 1.0) * 2 + s
                 lessons = comps["semantic"].top_lessons(q, idx, cfg["top_lessons"]) if sysdef["lessons"] else None
                 ctx = build_context(corpus, idx, s, lessons, max_lines=ml)
+            if sysdef.get("gold_position"):  # post hoc: target-episode lines as one block at the start / end
+                ctx = place_block(ctx, [corpus.steps[uid_pos[u]]["episode_id"] == e for u in ctx.line_uids],
+                                  sysdef["gold_position"])
             if use_alias:
                 al = Aliases(corpus, p["scene"], obj_ids)
                 shown_ctx = alias_context(ctx, al)
@@ -150,6 +153,9 @@ def main():
             in_ctx = float(bool(set(g["evidence_uids"]) & set(ctx.line_uids + ctx.lesson_sources)))
             if args.dry_run:
                 coverage.setdefault((g["family"], sys_name), []).append(in_ctx); cov_rows.append((e, sys_name, in_ctx))
+                gp = [k for k, u in enumerate(ctx.line_uids) if u in set(g["evidence_uids"])]
+                if gp:  # relative position of the first gold line in the prompt (0 = first line, 1 = last)
+                    gold_pos.setdefault(sys_name, []).append(gp[0] / max(1, len(ctx.lines) - 1))
                 if n == 1 and args.limit:
                     print(f"\n######## {sys_name} ({len(ctx.lines)} lines, ~{len(prompt) // 4} tokens)\n{prompt}")
                 continue
@@ -198,6 +204,12 @@ def main():
         for k in sorted(coverage):
             print(f"  {k[0]:28s} {k[1]:16s} {np.mean(coverage[k]):.3f}  n={len(coverage[k])}")
         json.dump(cov_rows, open(out_path.with_name(f"context_coverage_{split_name}{tag}.json"), "w"))
+        if gold_pos:
+            print("\nrelative position of the first gold line in the prompt (0 = first, 1 = last)")
+            for k, v in gold_pos.items():
+                q = np.percentile(v, [25, 50, 75])
+                print(f"  {k:24s} n={len(v):3d}  quartiles {q[0]:.2f} {q[1]:.2f} {q[2]:.2f}  "
+                      f"first third {np.mean(np.array(v) < 1 / 3):.2f}  last third {np.mean(np.array(v) > 2 / 3):.2f}")
         return
     with open(out_path, "w") as f:
         for r in rows:

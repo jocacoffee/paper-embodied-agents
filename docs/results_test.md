@@ -294,3 +294,14 @@ L3 test, executed success (lenient), paired bootstrap 10k, seed 0:
 - Agreement with the human labels (64 items): proxy 58/64 (kappa 0.81), executed 59/64 (0.84), strict 56/64
   (0.75). The lenient executor matches the human judgement best.
 - Added to the paper on 2026-11-29 as Appendix D (table + Figure 5), one pointer sentence in Limitations.
+
+## One Holm correction over all L3 tests (post hoc, 2026-11-30; paper Appendix E)
+
+52 exact McNemar tests (6 planners; oracle, oracle_diluted, hybrid, no_memory, random, oracle_random;
+success and err), pre-registered and post hoc together, one Holm correction:
+- every use gap (O−D) and retrieval gap (D−H) on success: p_holm < 1e-7;
+- 9B length (O−OR) 1e-12 and content (OR−D) 0.0002;
+- hybrid−no_memory and random−no_memory on success: n.s. for every planner;
+- err: 9B random−no_memory +0.09, p_holm 0.017 (was 0.002 within its own family); oracle−diluted err
+  survives for 9B (0.0023), Sonnet off (0.0012), Sonnet on (0.0044), Gemini (0.014); the 14B random−no_memory
+  err increase (0.043 within its family) gives 0.23 here; all other err comparisons n.s.

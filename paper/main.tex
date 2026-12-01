@@ -70,7 +70,7 @@ We argue that at least three different things must go right (Figure~\ref{fig:pip
 when it adds information the model does not already have. We build a text-only testbed from
 \emb{}~\cite{liang2026embodiedmemorybench} in which these factors can be measured separately.
 The key device is a \emph{diluted oracle}: the gold evidence is guaranteed to be in the context, but
-surrounded by the same amount of retrieved filler a real system would add.
+surrounded by the same amount of retrieved filler a real system would add. It fixes where the evidence is, not how it was retrieved, so the decomposition does not depend on a particular retriever and can be reused to evaluate other memory-augmented agents.
 Each failure has a counterpart in retrieval-augmented generation over documents (\S\ref{sec:related}). What is less clear
 is how they behave when the memory is the agent's own experience (steps, failures and human corrections)
 and the useful episode is about another object with the same habit, so that it shares little text with
@@ -88,7 +88,7 @@ statistics, showing that at a 40-line budget the use gap is comparable to or lar
 planner, and about twice as large for the Qwen models (\S\ref{sec:generation}); and
 (iv) evidence that added context hurts when the model's prior is already right, even when it is
 random, which motivates deciding when to consult memory (\S\ref{sec:prior}); (iii) and (iv) replicate
-with two more open planners, one from another family, and two frontier models (\S\ref{sec:robust}), and a random-context control separates length from content.
+with two more open planners, one from another family, and two frontier models (\S\ref{sec:robust}).
 All results, including negative ones, are reported.
 
 \begin{figure*}[t]
@@ -497,9 +497,9 @@ success for any planner. The gate bounds are similar across planners (0.24--0.32
 0.43--0.60 over the diluted oracle). The citation analysis of \S\ref{sec:generation} is limited to the open models, where Ministral repeats the pattern (gold cited in 15\% of diluted failures, 51\% of successes);
 Gemini cites the gold lines in only 32\% of oracle probes while succeeding on 92\%.
 
-\textbf{Targets outside the scene (post hoc).} During human annotation we noticed plans whose receptacle exists only in a remembered scene. Counting only targets perceived in the probe scene (an object id, or a type with a single instance there) lowers L3 \sys{oracle} success to 0.58--0.64 and \sys{oracle\_diluted} to 0.26--0.38 across the six planners, while \sys{hybrid} stays at 0.09--0.14. The use gap stays positive for every planner (0.23--0.34, lower 95\% bounds $\geq 0.17$) and at least as large as the retrieval gap (0.14--0.24); for the Qwen models it remains about twice as large. One finding shifts: for the 9B model, length and content now contribute about equally to the use gap (0.17 and 0.15) instead of 60/40. The gate bounds fall to 0.17--0.24 over \sys{hybrid} and 0.30--0.43 over the diluted oracle, in the same order, and on prior-aligned probes random context still beats retrieved context (by 0.10 to 0.29).
+\textbf{Targets outside the scene (post hoc).} Annotation revealed plans whose receptacle exists only in a remembered scene. Counting only targets perceived in the probe scene (an object id, or a type with a single instance there) lowers L3 \sys{oracle} success to 0.58--0.64 and \sys{oracle\_diluted} to 0.26--0.38 across the six planners, while \sys{hybrid} stays at 0.09--0.14. The use gap stays positive for every planner (0.23--0.34, lower 95\% bounds $\geq 0.17$) and at least as large as the retrieval gap (0.14--0.24); for the Qwen models it remains about twice as large. One finding shifts: for the 9B model, length and content now contribute about equally to the use gap (0.17 and 0.15) instead of 60/40. The gate bounds fall to 0.17--0.24 over \sys{hybrid} and 0.30--0.43 over the diluted oracle, in the same order, and on prior-aligned probes random context still beats retrieved context (by 0.10 to 0.29).
 
-\textbf{Human check.} One author labeled 64 plans of the 9B model (8 per system, 32 per family), blind to the system: does the plan achieve the task under the hidden rule, is the explanation supported by the memories it cites, and does it assert a fact absent from memory, task and scene (Appendix~\ref{app:human}). The success proxy agrees on 58/64 plans ($\kappa{=}0.81$), and on 59/64 ($\kappa{=}0.84$) with the perceived-target scoring above. Three of the remaining five name a container that the benchmark records in the scene but that was missing from the object list shown to the planner and the annotator. Explanations citing a gold evidence step are fully supported in 8/10 and assert an unsupported fact in 3/10; the other 46 memory-based explanations, in 10/46 and 26/46. With one annotator, criteria refined while labeling (earlier items rechecked) and 8 items per system, this is a sanity check of the proxy, not a comparison of systems.
+\textbf{Human check.} One author labeled 64 plans of the 9B model (8 per system, 32 per family), blind to the system, for task success, support of the explanation by the cited memories, and unsupported facts (Appendix~\ref{app:human}). The success proxy agrees on 58/64 plans ($\kappa{=}0.81$), and on 59/64 ($\kappa{=}0.84$) with the perceived-target scoring above. Three of the remaining five name a container that the benchmark records in the scene but that was missing from the object list shown to the planner and the annotator. Explanations citing a gold evidence step are fully supported in 8/10 and assert an unsupported fact in 3/10; the other 46 memory-based explanations, in 10/46 and 26/46. With one annotator, criteria refined while labeling (earlier items rechecked) and 8 items per system, this is a sanity check of the proxy, not a comparison of systems.
 
 %% ------------------------------------------------------------------
 \section{Discussion and Limitations}
@@ -680,6 +680,17 @@ bottom: top-down map with the robot (red), the locked container (orange) and the
 explanation and still opens the locked nightstand drawer. (c) Without distractors it avoids the lock but
 leaves the key chain on an open shelf.}\label{fig:exec}
 \end{figure*}
+
+\section{Further Checks (post hoc)}\label{app:checks}
+\textbf{One correction over all tests.} We applied a single Holm correction to the 52 exact McNemar tests
+behind the L3 comparisons, pre-registered and post hoc together (six planners; \sys{oracle},
+\sys{oracle\_diluted}, \sys{hybrid}, \sys{no\_memory}, \sys{random} and \sys{oracle\_random}; success and err).
+Every use gap and retrieval gap stays significant ($p_\text{Holm}{<}10^{-7}$), both parts of the 9B use gap
+(length and content) stay at $p_\text{Holm}{\le}0.0002$, and on success \sys{hybrid}$-$\sys{no\_memory} and
+\sys{random}$-$\sys{no\_memory} remain non-significant for every planner. On err, the 9B increase with random
+context (+0.09, \S\ref{sec:prior}) stays significant ($p_\text{Holm}{=}0.017$), as do the oracle-versus-diluted
+differences of the 9B, Sonnet and Gemini planners; the other err comparisons do not survive this stricter
+correction.
 
 \section{Use of Generative AI}\label{app:ai}
 An AI assistant (Claude, Anthropic) was used to write and debug the experiment code, run the analyses,

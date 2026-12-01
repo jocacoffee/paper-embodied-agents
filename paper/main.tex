@@ -158,7 +158,7 @@ household's implicit habit. Figure~\ref{fig:data} shows one L3 episode and what 
 \centering
 \resizebox{\columnwidth}{!}{\input{fig_data.tex}}
 \caption{From one L3 test episode to the lifelong store. Fields of the episode JSON that the agent could
-not observe are dropped; every step becomes one memory line (ids from other houses shown by type). The
+not observe, and the images, are dropped; every step becomes one memory line (ids from other scenes shown by type). The
 corrected placement in session 1 (orange) and a similar one in session 2 are the gold evidence for the probe.}
 \label{fig:data}
 \end{figure}
@@ -212,7 +212,7 @@ there; this deterministic grounding removed 50 of 505 stated locations.
 temperature 0, receives the probe, the objects perceived in the probe scene, and up to 40 memory lines:
 each retrieved step together with 2 steps before and 3 after it. It returns a JSON plan, the cited memory
 lines and an explanation. Objects in the current scene are shown as typed handles (\texttt{Drawer\_3});
-ids from other houses are reduced to their type. On the development split, raw simulator ids led the 9B
+ids from other scenes are reduced to their type. On the development split, raw simulator ids led the 9B
 model to confuse containers whose ids differ in one coordinate. We use small open-weight models served locally for three reasons. A household robot would plausibly
 run its planner on board or on a home server, where model size is bounded and household data stays
 local. Fixed weights with temperature 0 make every reply reproducible and cacheable, so the paired

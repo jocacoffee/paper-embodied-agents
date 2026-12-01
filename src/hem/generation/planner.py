@@ -6,7 +6,7 @@ so the LLM can cite them; citations are mapped back to step uids for evaluation.
 
 Object aliases (`aliases=True`): long simulator ids that differ in one coordinate confused the 9B planner
 on dev (2026-11-26). Objects of the current scene are shown as short typed handles (Drawer_1, Cabinet_2, ...) in the object
-list, memories and lessons; ids from other houses are shown by type only (they are not reachable here).
+list, memories and lessons; ids from other scenes are shown by type only (they are not reachable here).
 Plan targets are mapped back to simulator ids before scoring. Same rendering for every system.
 """
 from __future__ import annotations

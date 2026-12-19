@@ -145,6 +145,13 @@ def status() -> dict:
                            "752 chamadas novas (4 condições)", eta=lp[2], running=True, unit="alvos"))
     else:
         items.append(_item("Controles pedidos na revisão (9B, teste L3, post hoc)", int(rrc.exists()), 1, "752 chamadas"))
+    lp = _log_progress(L / "generation_test_position_dilution_mlx111.log")
+    r111 = R / "generation_test_position_dilution_mlx111.jsonl"
+    if lp and lp[3] < 600 and lp[0] < lp[1]:
+        items.append(_item("Posição e tamanho do contexto, refeito no motor 1.11.0", lp[0], lp[1],
+                           "940 chamadas (5 condições)", eta=lp[2], running=True, unit="alvos"))
+    else:
+        items.append(_item("Posição e tamanho do contexto, refeito no motor 1.11.0", int(r111.exists()), 1, "940 chamadas"))
     for tag, name in (("sonnet55_off", "Claude Sonnet 5.5 sem raciocínio"), ("sonnet55_on", "Claude Sonnet 5.5 com raciocínio"),
                       ("gemini31pro", "Gemini 3.1 Pro (prévia)")):
         items.append(_item(f"{name} (teste L3, batch, post hoc)", int((R / f"generation_test_{tag}.jsonl").exists()), 1,

@@ -1,0 +1,27 @@
+# Rerun (2026-12-19, post hoc) of the five new conditions of generation_position_dilution.yaml on LM Studio MLX
+# engine 1.11.0, the version of the main test run. The first run (2026-11-30) used 1.15.2 after an automatic
+# update, and the two versions do not always give identical replies at temperature 0. Prompts are unchanged.
+# Separate reply cache, because the shared one holds the 1.15.2 replies to the same prompts. 5 x 188 = 940 calls.
+split: test
+n_per_family:
+  interaction_experience: 0
+  experience_generalization: 0
+sample_seed: 20261125
+memory_size: -1
+seed: 0
+rrf_k: 60
+top_lessons: 3
+aliases: true
+parallel: 1
+families: [experience_generalization]
+run_tag: position_dilution_mlx111
+model_overrides:
+  cache_path: experiments/cache/llm_cache_mlx111.sqlite
+systems:
+  diluted_gold_first: {rank: [rrf, [cascade, structured, bm25], dense], oracle_first: true, gold_position: first}
+  diluted_gold_last: {rank: [rrf, [cascade, structured, bm25], dense], oracle_first: true, gold_position: last}
+  diluted_10: {rank: [rrf, [cascade, structured, bm25], dense], oracle_first: true, max_lines: 10}
+  diluted_20: {rank: [rrf, [cascade, structured, bm25], dense], oracle_first: true, max_lines: 20}
+  diluted_80: {rank: [rrf, [cascade, structured, bm25], dense], oracle_first: true, max_lines: 80}
+comparisons:
+  - [diluted_gold_first, diluted_gold_last]

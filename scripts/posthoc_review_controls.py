@@ -4,8 +4,8 @@ Usage: uv run python scripts/posthoc_review_controls.py
 W1 use and retrieval gap at 10/20/40/80 lines; W2 success under a reworded prompt without memory;
 W3 filler from the target household only, against the pooled store at matched gold position.
 Proxy and executed scoring; paired bootstrap 95% CI, exact McNemar, Holm within each scoring.
-Engine note: no_memory, oracle, oracle_diluted, hybrid, random and the review controls ran on LM Studio MLX engine
-1.11.0; diluted_10/20/80 and diluted_gold_first ran on 1.15.2, whose replies are not always identical.
+All conditions ran on LM Studio MLX engine 1.11.0. The first run of diluted_10/20/80 and diluted_gold_first/last
+(2026-11-30, generation_test_position_dilution.jsonl) used 1.15.2; engine_check() compares the two runs.
 """
 from __future__ import annotations
 
@@ -17,12 +17,13 @@ from posthoc_position_dilution import TASK_RE, mcnemar
 from hem.evaluation.symbolic_exec import Scene, execute
 from hem.memory.store import ROOT
 
-FILES = ["placebo", "position_dilution", "review_controls"]
+FILES = ["placebo", "position_dilution_mlx111", "review_controls"]
 BUDGET = {10: ("diluted_10", "hybrid_10"), 20: ("diluted_20", "hybrid_20"), 40: ("oracle_diluted", "hybrid"),
           80: ("diluted_80", "hybrid_80")}
 COMPARISONS = [p for d, h in BUDGET.values() for p in (("oracle", d), (d, h))] + [
     ("no_memory_paraphrase", "no_memory"), ("diluted_own", "oracle_diluted"), ("diluted_own", "diluted_gold_first"),
-    ("oracle", "diluted_own")]
+    ("oracle", "diluted_own"), ("diluted_gold_first", "oracle_diluted"), ("diluted_gold_last", "oracle_diluted"),
+    ("diluted_gold_first", "diluted_gold_last"), ("diluted_20", "oracle_diluted"), ("oracle_diluted", "diluted_80")]
 
 
 def load():
@@ -42,11 +43,26 @@ def load():
     return S
 
 
+def engine_check():
+    """Same prompts, same model, two engine versions: how often replies and success differ."""
+    old, new = ({(r["system"], r["episode_id"]): r for r in map(json.loads, open(
+        ROOT / f"experiments/results/generation_test_{t}.jsonl"))} for t in ("position_dilution", "position_dilution_mlx111"))
+    res = {}
+    for c in sorted({k[0] for k in new}):
+        pairs = [(old[k], v) for k, v in new.items() if k[0] == c]
+        res[c] = {"same_reply": float(np.mean([a["reply"] == b["reply"] for a, b in pairs])),
+                  "same_success": float(np.mean([(a["success"] > 0) == (b["success"] > 0) for a, b in pairs])),
+                  "success_1.15.2": float(np.mean([a["success"] > 0 for a, _ in pairs])),
+                  "success_1.11.0": float(np.mean([b["success"] > 0 for _, b in pairs]))}
+        print(f"  engine {c}: {res[c]}")
+    return res
+
+
 def main():
     S = load()
     eps = sorted(S["proxy"]["oracle"])
     rng = np.random.default_rng(0)
-    out = {"n": len(eps), "means": {}, "comparisons": [], "flips": {}}
+    out = {"n": len(eps), "means": {}, "comparisons": [], "flips": {}, "engine": engine_check()}
     for sc, conds in S.items():
         assert all(sorted(v) == eps for v in conds.values())
         X = {c: np.array([v[e] for e in eps]) for c, v in conds.items()}

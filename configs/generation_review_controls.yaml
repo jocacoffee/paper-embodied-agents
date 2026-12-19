@@ -1,0 +1,32 @@
+# Controls asked for in the workshop review (added 2026-12-19, after acceptance; NOT pre-registered, post hoc).
+# 1-2 (W1) hybrid_20 / hybrid_80: retrieval gap at 20 and 80 lines (10 = hybrid@10 and 40 = hybrid, cached).
+# 3   (W2) no_memory_paraphrase: same prompt without memory, field labels reworded. Baseline instability.
+# 4   (W3) diluted_own: gold kept, filler up to 40 lines taken only from the target household (same ranking).
+# Same frozen pipeline, model and settings as the main test run. New calls: 4 x 188 = 752.
+split: test
+n_per_family:
+  interaction_experience: 0
+  experience_generalization: 0
+sample_seed: 20261125
+memory_size: -1
+seed: 0
+rrf_k: 60
+top_lessons: 3
+aliases: true
+parallel: 1
+families: [experience_generalization]
+run_tag: review_controls
+systems:
+  no_memory: []
+  oracle: [oracle]
+  oracle_diluted: {rank: [rrf, [cascade, structured, bm25], dense], oracle_first: true}
+  hybrid: [rrf, [cascade, structured, bm25], dense]
+  hybrid_10: {rank: [rrf, [cascade, structured, bm25], dense], max_lines: 10}
+  hybrid_20: {rank: [rrf, [cascade, structured, bm25], dense], max_lines: 20}
+  hybrid_80: {rank: [rrf, [cascade, structured, bm25], dense], max_lines: 80}
+  no_memory_paraphrase: {rank: [], paraphrase: true}
+  diluted_own: {rank: [rrf, [cascade, structured, bm25], dense], oracle_first: true, own_household: true}
+comparisons:
+  - [no_memory_paraphrase, no_memory]
+  - [diluted_own, oracle_diluted]
+  - [oracle, diluted_own]

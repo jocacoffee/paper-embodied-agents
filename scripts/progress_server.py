@@ -138,6 +138,13 @@ def status() -> dict:
     else:
         items.append(_item("Posição da evidência e curva de diluição (9B, teste L3, post hoc)", int(rpd.exists()), 1,
                            "940 chamadas"))
+    lp = _log_progress(L / "generation_test_review_controls.log")
+    rrc = R / "generation_test_review_controls.jsonl"
+    if lp and lp[3] < 600 and lp[0] < lp[1]:
+        items.append(_item("Controles pedidos na revisão (9B, teste L3, post hoc)", lp[0], lp[1],
+                           "752 chamadas novas (4 condições)", eta=lp[2], running=True, unit="alvos"))
+    else:
+        items.append(_item("Controles pedidos na revisão (9B, teste L3, post hoc)", int(rrc.exists()), 1, "752 chamadas"))
     for tag, name in (("sonnet55_off", "Claude Sonnet 5.5 sem raciocínio"), ("sonnet55_on", "Claude Sonnet 5.5 com raciocínio"),
                       ("gemini31pro", "Gemini 3.1 Pro (prévia)")):
         items.append(_item(f"{name} (teste L3, batch, post hoc)", int((R / f"generation_test_{tag}.jsonl").exists()), 1,

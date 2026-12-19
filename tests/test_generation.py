@@ -166,3 +166,19 @@ def test_place_block_moves_only_the_block():
     assert sorted(first.line_uids) == sorted(ctx.line_uids) and len(last.line_scenes) == 5
     with pytest.raises(ValueError):
         planner.place_block(ctx, flag, "middle")
+
+
+def test_paraphrase_changes_labels_only():
+    ctx = planner.Context(lines=[], line_uids=[])
+    base = planner.render_prompt("Store this Cup.", "Kitchen", ["Cabinet_1"], ctx, aliases=True)
+    new = planner.paraphrase_prompt(base)
+    assert new != base and "Store this Cup." in new and "Cabinet_1" in new and "(no memories)" in new
+    assert new[new.index('"plan"'):] == base[base.index('"plan"'):]
+
+
+def test_own_household_scores_exclude_other_households():
+    import numpy as np
+    s = planner.own_household_scores(np.array([-1.0, 5.0, 2.0, 0.5]), np.array([0.0, 0.0, 0.0, 1.0]),
+                                     np.array([True, False, True, True]))
+    assert s[1] == 0 and (s[[0, 2, 3]] > 0).all()
+    assert list(np.argsort(-s)) == [3, 2, 0, 1]

@@ -19,7 +19,8 @@ import yaml
 
 from hem.evaluation.metrics import bootstrap_ci
 from hem.evaluation.task_metrics import evaluate
-from hem.generation.planner import (MAX_LINES, SYSTEM, Aliases, alias_context, build_context, cited_uids, place_block,
+from hem.generation.planner import (MAX_LINES, SYSTEM, Aliases, alias_context, build_context, cited_uids, own_household_scores,
+                                    paraphrase_prompt, place_block,
                                     render_prompt, resolve_plan, scene_object_ids, scene_objects)
 from hem.memory.store import ROOT, Corpus, lifelong_memory
 from hem.retrieval.registry import build, components_needed, fuse
@@ -136,10 +137,13 @@ def main():
                 ctx = build_context(corpus, idx, rr, max_lines=ml, only_positive=True)
             else:
                 s = fuse(spec, cache, cfg["rrf_k"], tb)
-                if sysdef["oracle_first"]:
+                if sysdef.get("own_household"):  # post hoc: gold kept, filler only from the target household
+                    s = own_household_scores(s, is_gold, ep_of_idx == e)
+                elif sysdef["oracle_first"]:
                     s = is_gold * (np.abs(s).max() + 1.0) * 2 + s
                 lessons = comps["semantic"].top_lessons(q, idx, cfg["top_lessons"]) if sysdef["lessons"] else None
-                ctx = build_context(corpus, idx, s, lessons, max_lines=ml)
+                ctx = build_context(corpus, idx, s, lessons, max_lines=ml,
+                                    only_positive=bool(sysdef.get("own_household")))
             if sysdef.get("gold_position"):  # post hoc: target-episode lines as one block at the start / end
                 ctx = place_block(ctx, [corpus.steps[uid_pos[u]]["episode_id"] == e for u in ctx.line_uids],
                                   sysdef["gold_position"])
@@ -150,6 +154,8 @@ def main():
             else:
                 al, shown_ctx, objs = None, ctx, scene_objects(corpus, idx, p["scene"])
             prompt = render_prompt(p["instruction"], p["scene"], objs, shown_ctx, aliases=use_alias)
+            if sysdef.get("paraphrase"):
+                prompt = paraphrase_prompt(prompt)
             in_ctx = float(bool(set(g["evidence_uids"]) & set(ctx.line_uids + ctx.lesson_sources)))
             if args.dry_run:
                 coverage.setdefault((g["family"], sys_name), []).append(in_ctx); cov_rows.append((e, sys_name, in_ctx))

@@ -101,6 +101,29 @@ def place_block(ctx: Context, in_block: list[bool], where: str) -> Context:
                    line_scenes=[ctx.line_scenes[i] for i in order], lesson_scenes=ctx.lesson_scenes)
 
 
+PARAPHRASE = [("Task: ", "Your task: "), ("Current scene: ", "You are now in: "),
+              ("Objects known in this scene from previous visits: ", "Objects you know here from earlier visits: "),
+              ("Relevant memories (chronological):", "Memories relevant to the task (in time order):"),
+              ("Return JSON with keys:", "Answer in JSON with these keys:")]
+
+
+def paraphrase_prompt(prompt: str) -> str:
+    """Post hoc (2026-12-19, review): same information and no added memory, only the field labels of the user
+    prompt reworded. Measures how much success changes under any prompt change."""
+    for old, new in PARAPHRASE:
+        if prompt.count(old) != 1:
+            raise ValueError(f"expected exactly one {old!r} in the prompt")
+        prompt = prompt.replace(old, new)
+    return prompt
+
+
+def own_household_scores(scores: np.ndarray, is_gold: np.ndarray, own: np.ndarray) -> np.ndarray:
+    """Post hoc (2026-12-19, review): keep the ranking but allow only steps of the target household, gold first.
+    Steps of other households get 0, so build_context(only_positive=True) never selects them."""
+    s = scores - scores.min() + 1e-3
+    return np.where(own, s + is_gold * 2 * (s.max() + 1.0), 0.0)
+
+
 def scene_object_ids(corpus: Corpus, idx: np.ndarray, scene: str, limit: int = 60) -> list[str]:
     """Receptacle-like object ids perceived in `scene` during earlier visits (permitted input).
     Identical for every system (it is the robot's map, not retrieved memory)."""

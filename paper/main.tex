@@ -1,6 +1,6 @@
 %% Draft started 2026-11-27. Numbers for qwen3.5-9b come from experiments/results/generation_test.jsonl
 %% and experiments/logs/retrieval_test.log. Second-model numbers: experiments/results/generation_test_qwen3-14b.jsonl.
-\documentclass[sigconf,anonymous,review]{acmart}
+\documentclass[sigconf]{acmart}
 
 \usepackage{booktabs}
 \usepackage{graphicx}
@@ -28,8 +28,12 @@
 \title{Retrieved, Diluted, or Overridden? Diagnosing Lifelong Episodic Memory for Embodied LLM Agents}
 % Working title used so far: "Hybrid Episodic Memory for Embodied AI Agents".
 
-\author{Anonymous Author(s)}
-\affiliation{\institution{Anonymous Institution}\country{}}
+\author{João Carlos Coelho Filho}
+\affiliation{%
+  \institution{Universidade Federal de Roraima}
+  \city{Boa Vista}
+  \country{Brazil}}
+\email{jccoelho@me.com}
 
 \begin{abstract}
 Embodied agents that operate for long periods must recall specific past experiences, such as the cabinet that
@@ -466,7 +470,7 @@ the same prompts, including \sys{random}, through the providers' batch interface
 \caption{All planners on L3 test ($n{=}188$). Success, with paired differences on success (95\% bootstrap
 CI; $^{***}$: Holm-adjusted McNemar $p{<}0.001$; others n.s.). The Ministral and frontier runs and the \sys{random} row were added post hoc.}
 \label{tab:robust}
-\small\setlength{\tabcolsep}{5pt}
+\small\setlength{\tabcolsep}{3.4pt}
 \begin{tabular}{lcccccc}
 \toprule
  & Qwen3.5 & Qwen3 & Ministral 3 & Sonnet 5.5 & Sonnet 5.5 & Gemini 3.1\\
@@ -505,7 +509,7 @@ Gemini cites the gold lines in only 32\% of oracle probes while succeeding on 92
 
 \textbf{Targets outside the scene (post hoc).} Annotation revealed plans whose receptacle exists only in a remembered scene. Counting only targets perceived in the probe scene (an object id, or a type with a single instance there) lowers L3 \sys{oracle} success to 0.58--0.64 and \sys{oracle\_diluted} to 0.26--0.38 across the six planners, while \sys{hybrid} stays at 0.09--0.14. The use gap stays positive for every planner (0.23--0.34, lower 95\% bounds $\geq 0.17$) and at least as large as the retrieval gap (0.14--0.24); for the Qwen models it remains about twice as large. One finding shifts: for the 9B model, length and content now contribute about equally to the use gap (0.17 and 0.15) instead of 60/40. The gate bounds fall to 0.17--0.24 over \sys{hybrid} and 0.30--0.43 over the diluted oracle, in the same order, and on prior-aligned probes random context still beats retrieved context (by 0.10 to 0.29).
 
-\textbf{Human check.} One author labeled 64 plans of the 9B model (8 per system, 32 per family), blind to the system, for task success, support of the explanation by the cited memories, and unsupported facts (Appendix~\ref{app:human}). The success proxy agrees on 58/64 plans ($\kappa{=}0.81$), and on 59/64 ($\kappa{=}0.84$) with the perceived-target scoring above. Three of the remaining five name a container that the benchmark records in the scene but that was missing from the object list shown to the planner and the annotator. Explanations citing a gold evidence step are fully supported in 8/10 and assert an unsupported fact in 3/10; the other 46 memory-based explanations, in 10/46 and 26/46. With one annotator, criteria refined while labeling (earlier items rechecked) and 8 items per system, this is a sanity check of the proxy, not a comparison of systems.
+\textbf{Human check.} The author labeled 64 plans of the 9B model (8 per system, 32 per family), blind to the system, for task success, support of the explanation by the cited memories, and unsupported facts (Appendix~\ref{app:human}). The success proxy agrees on 58/64 plans ($\kappa{=}0.81$), and on 59/64 ($\kappa{=}0.84$) with the perceived-target scoring above. Three of the remaining five name a container that the benchmark records in the scene but that was missing from the object list shown to the planner and the annotator. Explanations citing a gold evidence step are fully supported in 8/10 and assert an unsupported fact in 3/10; the other 46 memory-based explanations, in 10/46 and 26/46. With one annotator, criteria refined while labeling (earlier items rechecked) and 8 items per system, this is a sanity check of the proxy, not a comparison of systems.
 
 %% ------------------------------------------------------------------
 \section{Discussion and Limitations}
@@ -773,8 +777,8 @@ Return JSON with keys:
 
 \section{Use of Generative AI}\label{app:ai}
 An AI assistant (Claude, Anthropic) was used to write and debug the experiment code, run the analyses,
-check references and draft and adjust the text. The authors made the research decisions, set the
-annotation labels, checked the results and claims, and take full responsibility for the content. The Qwen, Ministral, Claude Sonnet and Gemini models used as planners are
+check references and draft and adjust the text. The author made the research decisions, set the
+annotation labels, checked the results and claims, and takes full responsibility for the content. The Qwen, Ministral, Claude Sonnet and Gemini models used as planners are
 objects of study, not writing aids.
 
 \end{document}

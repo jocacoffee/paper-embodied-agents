@@ -324,3 +324,25 @@ Holm within each scoring (paired bootstrap, exact McNemar):
 Reading: moving gold to an edge recovers part of the dilution loss, but no consistent first-vs-last effect;
 most of the loss comes from the amount of distractor context (sharp drop between 20 and the default size,
 flat after). Position explains only a part of the use gap.
+
+## Post hoc: controls asked for in the workshop review (2026-12-19)
+
+Qwen3.5 9B, L3 test, n=188, engine MLX 1.11.0, frozen prompt. Config `generation_review_controls.yaml`, raw replies in
+`experiments/results/generation_test_review_controls.jsonl`. Proxy success (executed success in brackets).
+
+| condition | success |
+|---|---|
+| hybrid, 10 / 20 / 40 / 80 lines | 0.138 / 0.144 / 0.154 / 0.149 (0.101 / 0.112 / 0.112 / 0.090) |
+| no_memory, reworded field labels | 0.133 (0.090), against 0.144 (0.090) |
+| diluted_own (filler only from the target household) | 0.606 (0.383), against oracle_diluted 0.383 (0.223) |
+
+- **More lines do not help the retriever**: hybrid stays at the no-memory level at every budget.
+- **Prior-correct subset (n=27) is unstable**: rewording the field labels, with no memory at all, already loses 8 of the
+  27 (kept 0.70) and gains 6 elsewhere. Random lines keep 0.52, hybrid 0.41.
+- **Own-household filler**: +0.223 [+0.16, +0.29] over oracle_diluted (45/3), still 0.245 below oracle (48/2). Both
+  contexts have 40 lines in all 188 probes. Two confounds: the own-household block sits near the start, and its filler
+  more often holds another placement on the preferred type (55 probes against 33). On the 113 probes where neither
+  filler does, success is 0.496 against 0.319 (oracle 0.814). Other households also bring competing corrections
+  (4.6 corrections per context against 2.5), so the household effect and that of competing corrections are not separated.
+
+Comparisons with diluted_10/20/80 and diluted_gold_first/last wait for the rerun on engine 1.11.0.

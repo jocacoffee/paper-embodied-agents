@@ -544,9 +544,8 @@ already knew the answer, small changes to the prompt can change it. Separating r
 these failure modes measurable.
 
 
-\textbf{Code and data.} The code, configurations, prompts, annotation labels and raw model replies will be publicly
-released. The benchmark data are not redistributed; scripts download them and rebuild the store.
-%% TODO camera-ready: add the repository URL once it is public.
+\textbf{Code and data.} The code, configurations, prompts, annotation labels and raw model replies are available at
+\url{https://github.com/jocacoffee/paper-embodied-agents}. The benchmark data are not redistributed; scripts download them and rebuild the store.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{refs}
@@ -777,7 +776,7 @@ Executed & 0.09 & 0.09 & 0.53 & 0.22 & 0.29 & 0.34 & 0.38\\
 
 \textbf{Inference engine.} Replaying a sample of saved prompts indicates that the main 9B run used version 1.11.0 of the LM Studio MLX engine. We first ran the position and budget conditions after an automatic
 update to 1.15.2, later noticed the change, and reran all 940 calls on 1.11.0. At temperature 0 only 16--29\% of the replies per condition were identical
-across the two versions, but success agreed on 97--99\% of the probes and no condition moved by more than 0.02. We report the rerun; both runs will be released.
+across the two versions, but success agreed on 97--99\% of the probes and no condition moved by more than 0.02. We report the rerun; both runs are in the repository.
 
 \textbf{Invalid replies.} A reply without valid JSON counts as a failure. On L3 at most 2 of 188 replies were invalid in
 any 9B condition. All 15 invalid 9B replies (12 on L3, 3 on L2) were cut off at the 500-token output limit, which can lower a condition's L3 success by at most 0.011;

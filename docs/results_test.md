@@ -345,4 +345,19 @@ Qwen3.5 9B, L3 test, n=188, engine MLX 1.11.0, frozen prompt. Config `generation
   filler does, success is 0.496 against 0.319 (oracle 0.814). Other households also bring competing corrections
   (4.6 corrections per context against 2.5), so the household effect and that of competing corrections are not separated.
 
-Comparisons with diluted_10/20/80 and diluted_gold_first/last wait for the rerun on engine 1.11.0.
+### Rerun of position and budget on engine 1.11.0 (replaces the numbers of the 2026-11-30 run in the paper)
+
+The first run used engine 1.15.2 after an automatic update. Same prompts, 940 calls, separate cache.
+
+| Scoring | diluted_10 | diluted_20 | oracle_diluted | diluted_80 | gold_first | gold_last |
+|---|---|---|---|---|---|---|
+| proxy | 0.638 | 0.676 | 0.383 | 0.314 | 0.527 | 0.473 |
+| executed | 0.410 | 0.410 | 0.223 | 0.202 | 0.293 | 0.335 |
+
+- Between versions, 16-29% of replies per condition are identical, success agrees on 97-99% of probes, and no mean moves by more than 0.02.
+- Use gap / retrieval gap, proxy: 0.21/0.50 (10 lines), 0.18/0.53 (20), 0.47/0.23 (40), 0.54/0.16 (80); executed: 0.12/0.31, 0.12/0.30,
+  0.31/0.11, 0.33/0.11. All p_holm <= 0.0012 (17 comparisons per scoring).
+- Changed by the rerun: gold_last - oracle_diluted is now significant under the proxy (+0.09, p_holm=0.017) and gold_first under
+  execution (+0.07, p_holm=0.029). First versus last stays n.s.
+
+Scripts: `scripts/posthoc_review_controls.py`, `scripts/posthoc_own_household.py`.

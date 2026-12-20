@@ -45,11 +45,11 @@ A diluted oracle condition separates two failure modes, retrieval and use.
 The protocol was pre-registered on a development split, and all tests are paired with Holm correction.
 With a local 9B planner on 188 held-out generalization probes, the gold evidence alone yields 0.85 success
 against 0.14 without memory. Placing the same evidence among 40 retrieved lines lowers success to 0.38; a post-hoc control with
-random lines (0.57) attributes this drop both to context length and to plausible distractors. The balance depends on the
-budget: at 10 lines retrieval is the larger loss, at 40 lines use is.
+random lines (0.57) attributes this drop both to context length and to plausible distractors, and filler from the target household alone costs about half as much (0.61). The balance depends on the
+budget: retrieval is the larger loss at 10 and 20 lines, use at 40 and 80.
 The fused retriever places the evidence in the 40-line context for only 11\% of probes, ending at 0.15.
 When the planner's prior (its answer without memory) is already correct (27 probes), adding memory lowers success from 1.00 to 0.41,
-but random lines already lower it to 0.52. This subset is selected on success, so the drop shows unstable answers more than harm specific to memory.
+but random lines already lower it to 0.52 and merely rewording the prompt to 0.70: this subset, selected on success, shows unstable answers more than harm specific to memory.
 A pre-registered rerun with a 14B planner and post-hoc runs with Ministral 3 8B and two frontier models (Claude Sonnet 5.5,
 with and without thinking, and Gemini 3.1 Pro) reproduce the main effects; thinking barely changes dilution.
 Effects known from document RAG thus appear, with large effect sizes, in an agent's own episodic memory.
@@ -77,13 +77,13 @@ We argue that at least three different things must go right (Figure~\ref{fig:pip
 when it adds information the model does not already have. We build a text-only testbed from
 \emb{}~\cite{liang2026embodiedmemorybench} in which these factors can be measured separately.
 The key device is a \emph{diluted oracle}: the gold evidence is guaranteed to be in the context, but
-surrounded by the same amount of retrieved filler a real system would add. It fixes where the evidence is, not how it was retrieved, so the decomposition does not depend on a particular retriever and can be reused to evaluate other memory-augmented agents.
+surrounded by the same amount of retrieved filler a real system would add. The control can be reused with any retriever.
 Each failure has a counterpart in retrieval-augmented generation over documents (\S\ref{sec:related}). What is less clear
 is how they behave when the memory is the agent's own experience (steps, failures and human corrections)
 and the useful episode is about another object with the same habit, so that it shares little text with
 the request. We find that the first two are large and that their balance depends on the context budget: at 40 lines the planner loses about as much
-as the retriever does or more, even for frontier models with thinking, while at 10 lines retrieval dominates. The third is weaker than it looks:
-post-hoc controls show that correct answers are lost under any added context.
+as the retriever does or more, even for frontier models with thinking, while at 10 and 20 lines retrieval dominates. The third is weaker than it looks:
+post-hoc controls show that correct answers are also lost under irrelevant context, and even when the prompt is only reworded.
 
 Our contributions are:
 (i) a lifelong-memory protocol for \emb{}, with leakage-controlled ingestion, an
@@ -92,8 +92,8 @@ offline plan-level proxy and a documented lexical artifact of the benchmark (\S\
 from one episode to all compatible ones (\S\ref{sec:retrieval});
 (iii) a pre-registered decomposition of end-to-end failure into retrieval and use, with paired
 statistics, showing that at a 40-line budget the use gap is comparable to or larger than the retrieval gap for every
-planner, and about twice as large for the Qwen models (\S\ref{sec:generation}); and
-(iv) controls showing that answers that were right without memory are unstable under any added context, so that a drop on them
+planner, and that the order reverses at shorter budgets (\S\ref{sec:generation}); and
+(iv) controls showing that answers that were right without memory are unstable, so that a drop on them
 is not by itself evidence that memory misleads (\S\ref{sec:prior}); (iii) and (iv) replicate
 with two more open planners, one from another family, and two frontier models (\S\ref{sec:robust}).
 All results, including negative ones, are reported.
@@ -197,7 +197,7 @@ and the set $W_i$ of receptacle types whose placements were corrected in the evi
 \begin{equation*}
 s_i = \mathbf{1}\left[\tau(\hat r_i) = r^*_i\right],\qquad e_i = \mathbf{1}\left[\tau(\hat r_i) \in W_i\right],
 \end{equation*}
-where $\tau$ maps an object to its perceived type; tables report the means of $s_i$ (success) and $e_i$ (err). Success is scored by type: in 61 of the 188 L3 test probes no object of the preferred type is perceived in the probe scene (in 38 of them the scene appears in no stored episode, so no object is listed), and a plan can only name one from memory (\S\ref{sec:robust} reports success restricted to perceived targets). These are derived proxies and are not comparable to the official numbers.
+where $\tau$ maps an object to its perceived type; tables report the means of $s_i$ (success) and $e_i$ (err). Success is scored by type: in 61 of the 188 L3 test probes no object of the preferred type is perceived in the probe scene (in 38 of them the scene appears in no stored episode, so no object is listed), and a plan can only name one from memory (\S\ref{sec:robust} reports executed plans). These are derived proxies and are not comparable to the official numbers.
 
 \textbf{Splits and pre-registration.} The benchmark ships one split. We held out 15 episodes per family
 as a development split for all design decisions. The remaining 436 episodes are the test split, which was
@@ -224,9 +224,8 @@ lines and an explanation, in at most 500 tokens (prompts in Appendix~\ref{app:pr
 ids from other scenes are reduced to their type. On the development split, raw simulator ids led the 9B
 model to confuse containers whose ids differ in one coordinate. We use small open-weight models served locally for three reasons. A household robot would plausibly
 run its planner on board or on a home server, where model size is bounded and household data stays
-local. Fixed weights with temperature 0 make every reply reproducible and cacheable, so the paired
-comparisons and the post-hoc control reuse identical outputs. Finally, the design requires thousands of
-calls (about 4,200 local calls on test), which a local model makes cheap to rerun. A third open model and two frontier API models are
+local. Fixed weights, temperature 0 and cached replies let all paired comparisons reuse the same outputs (replies still vary with the inference-engine version, Appendix~\ref{app:checks}). Finally, the design requires thousands of
+calls, which a local model makes cheap. A third open model and two frontier API models are
 added post hoc in \S\ref{sec:robust}.
 
 
@@ -237,7 +236,7 @@ added post hoc in \S\ref{sec:robust}.
 controls (not pre-registered): \sys{random} (40 lines of steps drawn at random from other episodes of the
 store, with the same neighbor expansion) and \sys{oracle\_random} (gold evidence always kept, then random
 filler to 40 lines). Every condition shows its lines in time order, so the gold evidence sits at similar positions in
-\sys{oracle\_diluted} and \sys{oracle\_random} (median relative position of its first line 0.38 and 0.36). Holm correction for them is over their own three comparisons (\sys{random}$-$\sys{no\_memory}, \sys{oracle}$-$\sys{oracle\_random}, \sys{oracle\_random}$-$\sys{oracle\_diluted}) $\times$ two metrics.
+\sys{oracle\_diluted} and \sys{oracle\_random} (median relative position of its first line 0.38 and 0.36). Further post-hoc controls on the 9B, added after review, vary the budget, draw the filler only from the target household, and reword the prompt (Appendix~\ref{app:checks}). Holm correction for the two random controls is over their own three comparisons (\sys{random}$-$\sys{no\_memory}, \sys{oracle}$-$\sys{oracle\_random}, \sys{oracle\_random}$-$\sys{oracle\_diluted}) $\times$ two metrics.
 
 \textbf{Decomposition.} Let $S(c) = \frac{1}{n}\sum_{i} s_i(c)$ be the success of condition $c$ over the
 same $n$ probes, and write $O$, $D$, $R$, $H$ for \sys{oracle}, \sys{oracle\_diluted},
@@ -355,18 +354,45 @@ by the filler a real retriever would add, success falls by 0.47 (89 probes lost,
 than twice the effect estimated on the development split. For this planner, most of the oracle's advantage is lost in use,
 not in retrieval. Citations suggest how, though they are an imperfect sign of what was used (\S\ref{sec:robust}). When \sys{oracle\_diluted} fails, the cited
 lines include gold evidence in only 6\% of probes, against 43\% when it succeeds. The planner mostly cites
-filler lines instead. Table~\ref{tab:examples} gives an example.
+filler lines instead (example in Table~\ref{tab:examples}).
 
 \textbf{Length and content both dilute (post hoc).} With random filler instead of \sys{hybrid}'s, the
 gold evidence still loses 0.28 (0.85 $\rightarrow$ 0.57, 55/2 discordant, $p_\text{Holm}{<}0.001$).
 Plausible filler costs another 0.19 (0.57 $\rightarrow$ 0.38, 47/12, $p_\text{Holm}{<}0.001$). Thus
-about 60\% of the use gap appears with any 40 lines, and the rest comes from placements in other
-households that look like the target habit.
+about 60\% of the use gap appears with any 40 lines, and the rest comes with lines that resemble the target habit.
+Mixing households matters: when the filler comes only from the target household, success is 0.61, 0.22 above
+\sys{oracle\_diluted} (45/3, $p_\text{Holm}{<}10^{-8}$) and still 0.24 below \sys{oracle}. Position and extra
+evidence differ between the two fillers; the advantage persists without extra evidence (Appendix~\ref{app:checks}).
 
 \textbf{Retrieval explains the rest.} At the same 40-line budget, \sys{oracle\_diluted} still beats
 \sys{hybrid} by 0.23, because \sys{hybrid} puts the gold evidence in context for only 20 of 188 probes.
 Conditioned on the evidence being in context, \sys{hybrid} succeeds on 0.60 (12/20); without it, on 0.10
 (17/168). End to end, \sys{hybrid} is indistinguishable from \sys{no\_memory} ($+0.01$).
+
+\begin{table}[t]
+\caption{Both gaps by context budget (post hoc except 40 lines; 9B, L3 test, $n{=}188$). $D$: \sys{oracle\_diluted};
+$H$: \sys{hybrid}. \sys{oracle} is 0.85 (proxy) and 0.53 (executed). Every gap has $p_\text{Holm}{\le}0.0012$. $^\dagger$Truncates the gold evidence (median 12 lines).}
+\label{tab:budget}
+\small\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+& \multicolumn{4}{c}{Proxy} & \multicolumn{4}{c}{Executed}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Budget (lines) & 10$^\dagger$ & 20 & 40 & 80 & 10$^\dagger$ & 20 & 40 & 80\\
+\midrule
+$D$ & 0.64 & 0.68 & 0.38 & 0.31 & 0.41 & 0.41 & 0.22 & 0.20\\
+$H$ & 0.14 & 0.14 & 0.15 & 0.15 & 0.10 & 0.11 & 0.11 & 0.09\\
+\midrule
+use gap ($O{-}D$) & 0.21 & 0.18 & \textbf{0.47} & \textbf{0.54} & 0.12 & 0.12 & \textbf{0.31} & \textbf{0.33}\\
+retrieval gap ($D{-}H$) & \textbf{0.50} & \textbf{0.53} & 0.23 & 0.16 & \textbf{0.31} & \textbf{0.30} & 0.11 & 0.11\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The balance depends on the budget (post hoc).} Table~\ref{tab:budget} varies the budget. With 10 or 20 lines
+the planner uses most of the evidence, and retrieval is the larger loss; with 40 or 80 lines use is. The order reverses
+in the same way when the saved plans are executed symbolically instead of scored by the proxy (Appendix~\ref{app:exec}).
+More lines do not rescue retrieval: \sys{hybrid} stays at the \sys{no\_memory} level at every budget.
 
 \textbf{H3 and H4 are not supported as gains.} A 10-line budget does not change success, though err
 rises by 0.07 (raw $p{=}0.019$, $p_\text{Holm}{=}0.40$). Adding lessons does not help either ($+0.02$, n.s.).
@@ -381,28 +407,6 @@ $\sys{hybrid+lessons}-\sys{hybrid}$ err comparison is $-0.07$ (raw $p{=}0.125$, 
 
 %% ------------------------------------------------------------------
 \section{When Memory Hurts}\label{sec:prior}
-\begin{table}[t]
-\caption{Two L3 test probes. The planner explanations are paraphrased; \emph{cites} gives the memory line the plan relied on.}
-\label{tab:examples}
-\footnotesize
-\begin{tabular}{@{}p{0.97\columnwidth}@{}}
-\toprule
-\textbf{(a) Dilution.} \emph{``Store this Candle in the location that best matches this household's
-implicit habit.''} Gold: Cabinet.\\
-\sys{oracle} (success): cites three corrected placements of toilet paper, cloth and a paper-towel roll into
-cabinets, and generalizes to the candle $\rightarrow$ Cabinet.\\
-\sys{oracle\_diluted} (failure): the same three lines are in its context, but it cites line 40, a robot
-navigating to a shelf while holding a tissue box in another house, and generalizes from that $\rightarrow$
-Shelf.\\
-\midrule
-\textbf{(b) Memory overrides a correct prior.} \emph{``Store this TeddyBear \ldots''} Gold: Bed.\\
-\sys{no\_memory} (success): no memories, so it relies on common sense: teddy bears go on beds $\rightarrow$ Bed.\\
-\sys{hybrid} (failure): cites placements of an apple, a plate and a mug from other households and infers
-that ``objects are consistently placed on the shelf'' $\rightarrow$ Shelf.\\
-\bottomrule
-\end{tabular}
-\end{table}
-
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}
@@ -436,20 +440,19 @@ Figure~\ref{fig:prior} splits L3 by whether \sys{no\_memory} succeeds. For 27 pr
 habit matches common sense, and the planner is right without memory. Adding retrieved context lowers
 success there to 0.41 [0.22, 0.59], and even the diluted oracle reaches only 0.59 [0.41, 0.78]
 (bootstrap 95\% CIs). These 27 of the 188 probes are exactly those that \sys{no\_memory} solves, so any change to the prompt can
-only lower success there; over all 188 probes \sys{hybrid} and \sys{no\_memory} do not differ. The post-hoc \sys{random} control shows how much of the drop is of this kind:
-40 random lines from other episodes already lower success to 0.52 [0.33, 0.70]. Most of the drop thus
-appears with any added history. The part specific to retrieved content ($0.52$ vs $0.41$, $n{=}27$) is not
-significant (6/3 discordant, $p{=}0.51$). In Table~\ref{tab:examples}b, placements from other households pull the
-plan away from a correct prior. Over all 188 probes, random context changes which probes succeed more than how many (13 lost, 10 gained; $-0.02$, n.s.) but raises err by $0.09$ ($p_\text{Holm}{=}0.002$). For the remaining 161 probes, memory is the only way
+only lower success there; over all 188 probes \sys{hybrid} and \sys{no\_memory} do not differ. Post-hoc controls show how much of the drop is of this kind.
+Rewording the field labels of the prompt, with no memory at all, already loses 8 of the 27 (0.70) and gains 6 other probes;
+40 random lines lower success to 0.52 [0.33, 0.70]. Most of the drop thus
+reflects unstable answers. The part specific to retrieved content ($0.52$ vs $0.41$, $n{=}27$) is not
+significant (6/3 discordant, $p{=}0.51$). Over all 188 probes, random context changes which probes succeed more than how many (13 lost, 10 gained; $-0.02$, n.s.) but raises err by $0.09$ ($p_\text{Holm}{=}0.002$). For the remaining 161 probes, memory is the only way
 to succeed. The oracle reaches 0.83 [0.76, 0.88], but the diluted oracle reaches 0.35 [0.27, 0.42] and
 \sys{hybrid} 0.11 [0.07, 0.17].
 
 These numbers bound what selective use of memory could gain. A perfect per-probe gate between
-\sys{no\_memory} and \sys{hybrid} would reach $G(\sys{hybrid}) = 0.24$, but the same gate over \sys{random}, which adds no information,
-already reaches 0.20, so most of this bound is the gain from picking the better of two unstable answers. Gating on top of the diluted oracle would reach 0.44,
-and on top of the clean oracle 0.85. The ordering suggests that a gate alone is a small lever. The larger
-gains require recall first, then a cleaner context. Because irrelevant context also flips correct
-answers, a gate should consider adding no memory at all, not only which memory to add.
+\sys{no\_memory} and \sys{hybrid} would reach $G(\sys{hybrid}) = 0.24$, but the same gate over \sys{random}, which adds no information, reaches 0.20
+and over the reworded prompt 0.18, so much of this bound comes from picking the better of two unstable answers. Gating on top of the diluted oracle would reach 0.44,
+and on top of the clean oracle 0.85. A gate alone is thus a small lever; the larger
+gains require recall first, then a cleaner context.
 
 %% ------------------------------------------------------------------
 \section{Robustness: Other Planners}\label{sec:robust}
@@ -504,30 +507,30 @@ model's 31 share only 13 with the 9B model's 27). On these probes, retrieved con
 0.40 [0.26, 0.53]; Gemini: 0.47 vs 0.39). Beyond the effect of any context, retrieved content costs a
 further 0.23 for Sonnet and the 14B model, but only 0.08 for Gemini and 0.11 for the 9B model. Ministral is the exception: on its 33 such probes it keeps 0.64 with \sys{hybrid} and 0.70 with random context, so its prior effect is weaker. Over all probes, random context does not change
 success for any planner. The gate bounds are similar across planners (0.24--0.32 over \sys{hybrid},
-0.43--0.60 over the diluted oracle). The citation analysis of \S\ref{sec:generation} is limited to the open models, where Ministral repeats the pattern (gold cited in 15\% of diluted failures, 51\% of successes);
+0.43--0.60 over the diluted oracle). Citations are no reliable sign of use:
 Gemini cites the gold lines in only 32\% of oracle probes while succeeding on 92\%.
 
-\textbf{Targets outside the scene (post hoc).} Annotation revealed plans whose receptacle exists only in a remembered scene. Counting only targets perceived in the probe scene (an object id, or a type with a single instance there) lowers L3 \sys{oracle} success to 0.58--0.64 and \sys{oracle\_diluted} to 0.26--0.38 across the six planners, while \sys{hybrid} stays at 0.09--0.14. The use gap stays positive for every planner (0.23--0.34, lower 95\% bounds $\geq 0.17$) and at least as large as the retrieval gap (0.14--0.24); for the Qwen models it remains about twice as large. One finding shifts: for the 9B model, length and content now contribute about equally to the use gap (0.17 and 0.15) instead of 60/40. The gate bounds fall to 0.17--0.24 over \sys{hybrid} and 0.30--0.43 over the diluted oracle, in the same order, and on prior-aligned probes random context still beats retrieved context (by 0.10 to 0.29).
+\textbf{Executed plans (post hoc).} The proxy accepts receptacles that exist only in a remembered scene. Executing every saved plan symbolically, with each action's preconditions checked (Appendix~\ref{app:exec}), lowers \sys{oracle} to 0.53--0.57 and \sys{oracle\_diluted} to 0.22--0.32 across the six planners, with \sys{hybrid} at 0.07--0.14. For every planner the use gap stays positive (0.21--0.31) and at least as large as the retrieval gap (0.11--0.21). One finding shifts: for the 9B model, length and content now contribute about equally to the use gap (0.17 and 0.15) instead of 60/40.
 
-\textbf{Human check.} The author labeled 64 plans of the 9B model (8 per system, 32 per family), blind to the system, for task success, support of the explanation by the cited memories, and unsupported facts (Appendix~\ref{app:human}). The success proxy agrees on 58/64 plans ($\kappa{=}0.81$), and on 59/64 ($\kappa{=}0.84$) with the perceived-target scoring above. Three of the remaining five name a container that the benchmark records in the scene but that was missing from the object list shown to the planner and the annotator. Explanations citing a gold evidence step are fully supported in 8/10 and assert an unsupported fact in 3/10; the other 46 memory-based explanations, in 10/46 and 26/46. With one annotator, criteria refined while labeling (earlier items rechecked) and 8 items per system, this is a sanity check of the proxy, not a comparison of systems.
+\textbf{Human check.} The author labeled 64 plans of the 9B model, blind to the system. The success proxy agrees with the labels on 58 ($\kappa{=}0.81$); details are in Appendix~\ref{app:human}.
 
 %% ------------------------------------------------------------------
 \section{Discussion and Limitations}
 Three implications follow. \emph{First}, end-to-end comparisons of memory-augmented agents conflate
 retrieval and use. A diluted-oracle control is cheap and makes the two separable. \emph{Second}, which loss dominates depends on the budget. We fixed 40 lines before the test run: it holds the gold block
 (median 12 lines) and about six retrieved steps with their neighbors. There the planner loses about as much as the retriever, or more, and neither
-scale nor thinking closes this gap. Context construction
-(compressing, ordering and filtering retrieved episodes) deserves as much attention as ranking.
-Even random filler costs 0.28, so shorter contexts help regardless of ranking quality.
-\emph{Third}, correct answers are unstable under added context, largely whatever its content, so
-evaluations of when to consult memory need a random-context control. In our setting, LLM-distilled lessons gave at most a marginal retrieval gain (L3
+scale nor thinking closes this gap; at 20 lines the 9B loses far less, but the retriever rarely fills them with the evidence. Context construction
+(compressing, ordering and filtering retrieved episodes) deserves as much attention as ranking,
+and recording which household a memory comes from would let a system leave out the costliest filler.
+\emph{Third}, correct answers are unstable, so
+evaluations of when to consult memory need random-context and rewording controls. In our setting, LLM-distilled lessons gave at most a marginal retrieval gain (L3
 MRR 0.07 vs 0.06 for \sys{dense} at $K{=}$all) and no gain in the prompt, even with grounding. The benchmark authors report gains for an event memory that summarizes corrections~\cite{liang2026embodiedmemorybench}, but it works within one episode and aggregates several related corrections into one rule; our lessons each come from one failure and must be retrieved from the pooled store, so the lesson design or their low recall may explain the difference.
 
 \textbf{Limitations.} The study is text-only with oracle perception (perceived object lists), and it uses
-an offline plan-level proxy instead of closed-loop execution (a post-hoc symbolic execution keeps the main effects, Appendix~\ref{app:exec}). Results come from one benchmark, two of its
+an offline plan-level proxy instead of closed-loop execution. Results come from one benchmark, two of its
 families, three local open-weight models (two families) and two frontier models. The Ministral and frontier runs and all \sys{random} controls were added after the
-test results, Gemini 3.1 Pro is a preview, and frontier replies are single samples at uncontrolled temperature. L2 saturates under the proxy. The no-memory rate changed between prompt versions on the development split (0.07 to 0.47, $n{=}15$), so its absolute value should not be over-interpreted. The decomposition depends on order and budget: the retrieval gap is measured on top of an
-already diluted context, and both gaps depend on the budget (Appendix~\ref{app:checks}). We did not test rerankers
+test results, Gemini 3.1 Pro is a preview, and frontier replies are single samples at uncontrolled temperature. L2 saturates under the proxy. The no-memory rate changed between prompt versions on the development split (0.07 to 0.47, $n{=}15$), so its absolute value should not be over-interpreted. The retrieval gap is measured on top of an
+already diluted context, and the budget was varied only for the 9B. We did not test rerankers
 or LLM query rewriting. They may raise the low L3 recall, which arises because the useful episode
 concerns another object. The retrieval gap is thus no upper bound on retrieval quality, but better recall would not remove the use gap, which the diluted oracle measures with the evidence already in context. The lifelong store is synthetic: episodes from different households are pooled, with only contradictory episodes removed. It resembles a memory shared by a fleet more than one robot's own history, whose temporal order and drifting habits it does not reproduce.
 
@@ -535,7 +538,7 @@ concerns another object. The retrieval gap is thus no upper bound on retrieval q
 \section{Conclusion}
 In a lifelong episodic store, the experience an embodied agent needs is usually there, but it rarely
 reaches the prompt. When it does, it is often lost among other retrieved material, and when the model
-already knew the answer, adding any context, even irrelevant, can change it. Separating recall, dilution and the decision to consult memory makes
+already knew the answer, small changes to the prompt can change it. Separating recall, dilution and the decision to consult memory makes
 these failure modes measurable. Each one points to a different improvement for memory-augmented
 embodied agents.
 
@@ -615,6 +618,31 @@ model still states one in 47/149, which motivated deterministic grounding.
 measured. The comparison between memory and \sys{no\_memory} was unstable across versions ($+0.07$,
 $+0.40$, $0.00$) and was not registered as a hypothesis.
 
+\section{Example Plans}
+Table~\ref{tab:examples} shows two probes. In (b), placements from other households pull the plan away from a correct answer.
+
+\begin{table}[h]
+\caption{Two L3 test probes. The planner explanations are paraphrased; \emph{cites} gives the memory line the plan relied on.}
+\label{tab:examples}
+\footnotesize
+\begin{tabular}{@{}p{0.97\columnwidth}@{}}
+\toprule
+\textbf{(a) Dilution.} \emph{``Store this Candle in the location that best matches this household's
+implicit habit.''} Gold: Cabinet.\\
+\sys{oracle} (success): cites three corrected placements of toilet paper, cloth and a paper-towel roll into
+cabinets, and generalizes to the candle $\rightarrow$ Cabinet.\\
+\sys{oracle\_diluted} (failure): the same three lines are in its context, but it cites line 40, a robot
+navigating to a shelf while holding a tissue box in another house, and generalizes from that $\rightarrow$
+Shelf.\\
+\midrule
+\textbf{(b) A correct prior is lost.} \emph{``Store this TeddyBear \ldots''} Gold: Bed.\\
+\sys{no\_memory} (success): no memories, so it relies on common sense: teddy bears go on beds $\rightarrow$ Bed.\\
+\sys{hybrid} (failure): cites placements of an apple, a plate and a mug from other households and infers
+that ``objects are consistently placed on the shelf'' $\rightarrow$ Shelf.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Human Annotation}\label{app:human}
 Items were drawn per system and family from the 9B test runs and shown without the system name, with the
 task, the scene's object list, the hidden rule, the plan, the explanation and the memories it cites or
@@ -643,6 +671,8 @@ system & supported & score & unsupp.\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+The author labeled 64 plans of the 9B model (8 per system, 32 per family), blind to the system, for task success, support of the explanation by the cited memories, and unsupported facts. The success proxy agrees on 58/64 plans ($\kappa{=}0.81$), and on 59/64 ($\kappa{=}0.84$) when only targets perceived in the probe scene count as successes. Three of the remaining five name a container that the benchmark records in the scene but that was missing from the object list shown to the planner and the annotator. Explanations citing a gold evidence step are fully supported in 8/10 and assert an unsupported fact in 3/10; the other 46 memory-based explanations, in 10/46 and 26/46. With one annotator, criteria refined while labeling (earlier items rechecked) and 8 items per system, this is a sanity check of the proxy, not a comparison of systems.
 
 \section{Executed Plans (post hoc)}\label{app:exec}
 After the test results, we executed every saved test plan step by step and open-loop, checking each
@@ -706,37 +736,45 @@ context (+0.09, \S\ref{sec:prior}) stays significant ($p_\text{Holm}{=}0.017$), 
 differences of the 9B, Sonnet and Gemini planners; the other err comparisons do not survive this stricter
 correction.
 
-\textbf{Evidence position and context budget.} After submission we asked whether the use gap comes from
-where the evidence sits or from how much filler surrounds it (9B, L3 test, $n{=}188$, same frozen prompt).
-In \sys{oracle\_diluted} the gold episode is selected first but rendered in timeline order, so it sits at a
-seeded random position (median 0.38 of the block). We moved it, as one block, to the start or the end of the
-same 40 lines, and varied the budget to 10, 20 and 80 lines (Table~\ref{tab:posdil}). Moving the evidence to
-an edge recovers part of the loss, but no edge is consistently better: under the proxy only the start
-differs from \sys{oracle\_diluted} ($+0.14$, $p_\text{Holm}{=}10^{-4}$), under execution only the end
-($+0.11$, $p_\text{Holm}{=}0.0003$), and start versus end is non-significant under both. The budget matters
-more: at 20 lines \sys{oracle} leads by only $+0.16$ (proxy) and $+0.11$ (executed), against $+0.47$ and
-$+0.31$ at 40 lines ($p_\text{Holm}{<}10^{-8}$ for 20 versus 40 lines), and 80 lines does not differ
-significantly from 40. Holm is applied within each scoring over its six comparisons. At 10 lines the budget
-truncates the gold evidence itself (median 12 lines), so that column is not a pure dilution measure.
+\textbf{Controls added after review.} All of them use the 9B, the 188 L3 test probes and the frozen prompt. Holm correction is over 17 comparisons
+within each scoring (both gaps at the four budgets and the comparisons below).
+
+\emph{Position.} In \sys{oracle\_diluted} the gold evidence sits where its time order puts it (median 0.38 of the block). We moved it, as one
+block, to the start or the end of the same 40 lines (Table~\ref{tab:posdil}). Both edges recover part of the loss under the proxy ($+0.14$ and $+0.09$,
+$p_\text{Holm}{\le}0.017$) and under execution ($+0.07$ and $+0.11$, $p_\text{Holm}{\le}0.029$); start versus end is not significant under either.
+
+\emph{Budget.} \sys{oracle\_diluted} at 20 lines beats 40 lines by 0.29 (proxy) and 0.19 (executed), both $p_\text{Holm}{<}10^{-7}$, while 80 lines does not differ
+significantly from 40. At 10 lines the budget truncates the gold evidence, so that column of Table~\ref{tab:budget} is not a pure dilution measure.
+
+\emph{Own-household filler.} We drew the filler of \sys{oracle\_diluted} only from the target episode. Both contexts have 40 lines in every probe, but they differ in
+more than the household. The gold evidence sits nearer the start (median 0.08); against the pooled filler with the evidence at the start, the advantage shrinks to
+$+0.08$ ($p_\text{Holm}{=}0.054$; executed $+0.09$, $p_\text{Holm}{=}0.005$). The own filler more often shows another placement on the preferred type (55 probes against 33);
+on the 113 probes where neither filler does, success is 0.50 against 0.32. Pooled filler also brings corrections from other
+households (4.6 per context against 2.5), an effect this control does not separate from that of the household itself.
+
+\emph{Rewording.} We renamed the field labels of the prompt and kept its content. \sys{no\_memory} moves from 0.14 to 0.13 (6 won, 8 lost).
 
 \begin{table}[h]
-\caption{Evidence position and context budget (post hoc; 9B, L3 test, $n{=}188$; success rate). Position
-columns use the 40-line budget. $^\dagger$Truncates the gold evidence.}
+\caption{Controls at 40 lines (post hoc; 9B, L3 test, $n{=}188$; success rate).}
 \label{tab:posdil}
-\small\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{lcccccccc}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccccc@{}}
 \toprule
-& & & \multicolumn{4}{c}{Budget (lines)} & \multicolumn{2}{c}{Gold at} \\
-\cmidrule(lr){4-7}\cmidrule(lr){8-9}
-Scoring & none & oracle & 10$^\dagger$ & 20 & 40 & 80 & start & end \\
+& \multicolumn{2}{c}{\sys{no\_memory}} & & & \multicolumn{2}{c}{Gold moved to} & Own\\
+\cmidrule(lr){2-3}\cmidrule(lr){6-7}
+Scoring & frozen & reworded & \sys{oracle} & $D$ & start & end & household\\
 \midrule
-Proxy & 0.14 & 0.85 & 0.62 & 0.69 & 0.38 & 0.32 & 0.53 & 0.46 \\
-Executed & 0.09 & 0.53 & 0.40 & 0.42 & 0.22 & 0.20 & 0.29 & 0.33 \\
+Proxy & 0.14 & 0.13 & 0.85 & 0.38 & 0.53 & 0.47 & 0.61\\
+Executed & 0.09 & 0.09 & 0.53 & 0.22 & 0.29 & 0.34 & 0.38\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Invalid replies.} A reply without valid JSON counts as a failure. On L3 the 500-token limit cut at most 2 of 188 replies in
+\textbf{Inference engine.} Replaying a sample of saved prompts indicates that the main 9B run used version 1.11.0 of the LM Studio MLX engine. We first ran the position and budget conditions after an automatic
+update to 1.15.2, later noticed the change, and reran all 940 calls on 1.11.0. At temperature 0 only 16--29\% of the replies per condition were identical
+across the two versions, but success agreed on 97--99\% of the probes and no condition moved by more than 0.02. We report the rerun; both runs will be released.
+
+\textbf{Invalid replies.} A reply without valid JSON counts as a failure. On L3 at most 2 of 188 replies were invalid in
 any 9B condition. Sonnet with thinking returned malformed JSON in 12 of 940 replies (7 in \sys{no\_memory}, none
 in \sys{oracle\_diluted}); all of them ended normally, and Sonnet without thinking did so once.
 

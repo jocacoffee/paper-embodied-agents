@@ -780,7 +780,8 @@ update to 1.15.2, later noticed the change, and reran all 940 calls on 1.11.0. A
 across the two versions, but success agreed on 97--99\% of the probes and no condition moved by more than 0.02. We report the rerun; both runs will be released.
 
 \textbf{Invalid replies.} A reply without valid JSON counts as a failure. On L3 at most 2 of 188 replies were invalid in
-any 9B condition. Sonnet with thinking returned malformed JSON in 12 of 940 replies (7 in \sys{no\_memory}, none
+any 9B condition. All 15 invalid 9B replies (12 on L3, 3 on L2) were cut off at the 500-token output limit, which can lower a condition's L3 success by at most 0.011;
+no reply of the 14B, Ministral or Gemini planners was cut off. Sonnet with thinking returned malformed JSON in 12 of 940 replies (7 in \sys{no\_memory}, none
 in \sys{oracle\_diluted}); all of them ended normally, and Sonnet without thinking did so once.
 
 \newpage

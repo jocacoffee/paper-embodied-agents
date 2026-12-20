@@ -250,8 +250,7 @@ Script: scripts/posthoc_perceived_targets.py (paired bootstrap 10k, seed 0).
 - Explanations (56 memory-based): supported sim/parcial/não 18/30/8; unsupported fact 29/56.
   Gold cited (evidence_hit=1, n=10): sim 8/10, unsupported 3/10. Not cited (n=46): sim 10/46, unsupported 26/46.
 - Labels by date: 6 on 11-27, 9 on 11-28, 49 on 11-29. Criteria were refined during labeling (target must be
-  in the list; bare type ok if unique; general knowledge not counted as invention). The annotator discussed
-  ~15 borderline items with an AI assistant (Claude), which never saw or revealed the system identity.
+  in the list; bare type ok if unique; general knowledge not counted as invention).
 - Paper: §8 "Human check" paragraph + Appendix C (Table per system). Scores: experiments/annotation/test/scores.json.
 - Annotator confirmed (2026-11-29) that the 15 items labeled before the criteria were fixed were rechecked.
   Their timestamps did not change (no label edits saved); all 7 early "sim" success labels have the target

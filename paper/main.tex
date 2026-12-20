@@ -22,6 +22,12 @@
 \setcopyright{none}
 \acmConference[Context4Agents @ WSDM '27]{WSDM 2027 Workshop on Contextual Intelligence for AI Agents}{February 2027}{Hong Kong}
 \acmYear{2027}
+%% OpenReview camera-ready: no ACM identifiers yet. The ACM proceedings version is a separate submission;
+%% restore these fields (and printacmref) with the rights text ACM sends.
+\acmDOI{}
+\acmISBN{}
+\acmPrice{}
+\settopmatter{printacmref=false}
 
 \begin{document}
 
@@ -236,7 +242,7 @@ added post hoc in \S\ref{sec:robust}.
 controls (not pre-registered): \sys{random} (40 lines of steps drawn at random from other episodes of the
 store, with the same neighbor expansion) and \sys{oracle\_random} (gold evidence always kept, then random
 filler to 40 lines). Every condition shows its lines in time order, so the gold evidence sits at similar positions in
-\sys{oracle\_diluted} and \sys{oracle\_random} (median relative position of its first line 0.38 and 0.36). Further post-hoc controls on the 9B, added after review, vary the budget, draw the filler only from the target household, and reword the prompt (Appendix~\ref{app:checks}). Holm correction for the two random controls is over their own three comparisons (\sys{random}$-$\sys{no\_memory}, \sys{oracle}$-$\sys{oracle\_random}, \sys{oracle\_random}$-$\sys{oracle\_diluted}) $\times$ two metrics.
+\sys{oracle\_diluted} and \sys{oracle\_random} (median relative position of its first line 0.38 and 0.36). Further post-hoc controls on the 9B, added after review, vary the budget, draw the filler only from the target household, and reword the prompt (Appendix~\ref{app:checks}).
 
 \textbf{Decomposition.} Let $S(c) = \frac{1}{n}\sum_{i} s_i(c)$ be the success of condition $c$ over the
 same $n$ probes, and write $O$, $D$, $R$, $H$ for \sys{oracle}, \sys{oracle\_diluted},
@@ -265,7 +271,7 @@ override it.
 \centering
 \begin{tikzpicture}
 \begin{groupplot}[group style={group size=2 by 1, horizontal sep=8mm},
-  width=0.58\columnwidth, height=3.9cm, ymin=0, ymax=1.05, ytick={0,0.5,1},
+  width=0.58\columnwidth, height=3.5cm, ymin=0, ymax=1.05, ytick={0,0.5,1},
   symbolic x coords={0,10,50,200,all}, xtick=data, xlabel={$K$ (extra episodes)},
   title style={font=\small, yshift=-1ex}, tick label style={font=\footnotesize}, label style={font=\footnotesize},
   every axis plot/.append style={mark size=1.6pt, line width=0.8pt},
@@ -344,9 +350,7 @@ $a - b$ & $\Delta$ & CI & disc. & $p_\text{Holm}$\\
 \end{tabular}
 \end{table}
 
-Tables~\ref{tab:l3} and~\ref{tab:paired} give the L3 results on all 188 test probes.
-
-\textbf{H1 holds.} The gold evidence lifts success from 0.14 to 0.85, so the information needed is in
+\textbf{H1 holds} (Tables~\ref{tab:l3} and~\ref{tab:paired}). The gold evidence lifts success from 0.14 to 0.85, so the information needed is in
 memory and the planner can use it.
 
 \textbf{H2 holds and is the largest effect at 40 lines.} With the same evidence guaranteed in the prompt, but followed
@@ -402,8 +406,7 @@ did not replicate.
 \textbf{L2.} Success saturates (0.82--0.92 for every system, $n{=}60$; 0.75--0.87 if the target must be perceived in the scene) because any openable container other
 than the locked one counts, and no comparison survives correction. The lowest err rates among real systems
 are those of \sys{structured}, which places the failure in context for every L2 probe, and
-\sys{hybrid+lessons}: both reach 0.02, against 0.12 for \sys{no\_memory}. The planned
-$\sys{hybrid+lessons}-\sys{hybrid}$ err comparison is $-0.07$ (raw $p{=}0.125$, not significant after correction). We report L2 as non-discriminative under this proxy.
+\sys{hybrid+lessons}: both reach 0.02, against 0.12 for \sys{no\_memory}. We report L2 as non-discriminative under this proxy.
 
 %% ------------------------------------------------------------------
 \section{When Memory Hurts}\label{sec:prior}
@@ -411,7 +414,7 @@ $\sys{hybrid+lessons}-\sys{hybrid}$ err comparison is $-0.07$ (raw $p{=}0.125$, 
 \centering
 \begin{tikzpicture}
 \begin{axis}[
-  ybar, bar width=7.5pt, width=\columnwidth, height=4.2cm,
+  ybar, bar width=7.5pt, width=\columnwidth, height=3.7cm,
   ymin=0, ymax=1.1, ylabel={L3 success}, ytick={0,0.5,1},
   symbolic x coords={aligned,conflicting}, xtick=data,
   xticklabels={{prior-aligned ($n{=}27$)},{prior-conflicting ($n{=}161$)}},
@@ -460,10 +463,10 @@ gains require recall first, then a cleaner context.
 a larger planner, Qwen3-14B~\cite{yang2025qwen3} (4-bit, local, thinking disabled), on the 188 L3 test
 probes and four conditions, with the same frozen pipeline, prompt and retrieval; \sys{random} was added post hoc.
 
-\textbf{Third open model (post hoc).} After the test results, we also ran a model from another family,
+\textbf{Third open model (post hoc).} We also ran a model from another family,
 Ministral 3 8B~\cite{mistral2025ministral3} (Instruct 2512, 4-bit, local, no thinking mode, temperature 0), on the five conditions.
 
-\textbf{Frontier models (post hoc).} After the test results, we added two API models from other vendors:
+\textbf{Frontier models (post hoc).} We added two API models from other vendors:
 Claude Sonnet 5.5~\cite{anthropic2026sonnet55}, with thinking off and with adaptive thinking on (both at effort \emph{high}), and
 Gemini 3.1 Pro (preview)~\cite{google2026gemini31pro}, whose thinking cannot be disabled. They receive
 the same prompts, including \sys{random}, through the providers' batch interfaces. We left sampling at the providers' defaults
@@ -518,13 +521,12 @@ Gemini cites the gold lines in only 32\% of oracle probes while succeeding on 92
 \section{Discussion and Limitations}
 Three implications follow. \emph{First}, end-to-end comparisons of memory-augmented agents conflate
 retrieval and use. A diluted-oracle control is cheap and makes the two separable. \emph{Second}, which loss dominates depends on the budget. We fixed 40 lines before the test run: it holds the gold block
-(median 12 lines) and about six retrieved steps with their neighbors. There the planner loses about as much as the retriever, or more, and neither
-scale nor thinking closes this gap; at 20 lines the 9B loses far less, but the retriever rarely fills them with the evidence. Context construction
+(median 12 lines) and about six retrieved steps with their neighbors. There neither scale nor thinking closes the use gap; at 20 lines the 9B loses far less, but the retriever rarely fills them with the evidence. Context construction
 (compressing, ordering and filtering retrieved episodes) deserves as much attention as ranking,
 and recording which household a memory comes from would let a system leave out the costliest filler.
 \emph{Third}, correct answers are unstable, so
 evaluations of when to consult memory need random-context and rewording controls. In our setting, LLM-distilled lessons gave at most a marginal retrieval gain (L3
-MRR 0.07 vs 0.06 for \sys{dense} at $K{=}$all) and no gain in the prompt, even with grounding. The benchmark authors report gains for an event memory that summarizes corrections~\cite{liang2026embodiedmemorybench}, but it works within one episode and aggregates several related corrections into one rule; our lessons each come from one failure and must be retrieved from the pooled store, so the lesson design or their low recall may explain the difference.
+MRR 0.07 vs 0.06 for \sys{dense} at $K{=}$all) and no gain in the prompt, even with grounding. Appendix~\ref{app:checks} contrasts them with the benchmark's event memory, which reports gains.
 
 \textbf{Limitations.} The study is text-only with oracle perception (perceived object lists), and it uses
 an offline plan-level proxy instead of closed-loop execution. Results come from one benchmark, two of its
@@ -532,15 +534,14 @@ families, three local open-weight models (two families) and two frontier models.
 test results, Gemini 3.1 Pro is a preview, and frontier replies are single samples at uncontrolled temperature. L2 saturates under the proxy. The no-memory rate changed between prompt versions on the development split (0.07 to 0.47, $n{=}15$), so its absolute value should not be over-interpreted. The retrieval gap is measured on top of an
 already diluted context, and the budget was varied only for the 9B. We did not test rerankers
 or LLM query rewriting. They may raise the low L3 recall, which arises because the useful episode
-concerns another object. The retrieval gap is thus no upper bound on retrieval quality, but better recall would not remove the use gap, which the diluted oracle measures with the evidence already in context. The lifelong store is synthetic: episodes from different households are pooled, with only contradictory episodes removed. It resembles a memory shared by a fleet more than one robot's own history, whose temporal order and drifting habits it does not reproduce.
+concerns another object. The retrieval gap is thus no upper bound on retrieval quality, but better recall would not remove the use gap, which the diluted oracle measures with the evidence already in context. The lifelong store is synthetic: episodes from different households are pooled, with only contradictory episodes removed. It does not reproduce the temporal order and drifting habits of one robot's own history.
 
 %% ------------------------------------------------------------------
 \section{Conclusion}
 In a lifelong episodic store, the experience an embodied agent needs is usually there, but it rarely
 reaches the prompt. When it does, it is often lost among other retrieved material, and when the model
 already knew the answer, small changes to the prompt can change it. Separating recall, dilution and the decision to consult memory makes
-these failure modes measurable. Each one points to a different improvement for memory-augmented
-embodied agents.
+these failure modes measurable.
 
 
 \textbf{Code and data.} The code, configurations, prompts, annotation labels and raw model replies will be publicly
@@ -736,6 +737,10 @@ context (+0.09, \S\ref{sec:prior}) stays significant ($p_\text{Holm}{=}0.017$), 
 differences of the 9B, Sonnet and Gemini planners; the other err comparisons do not survive this stricter
 correction.
 
+\textbf{Random controls.} Holm correction for the two random controls is over their own three comparisons (\sys{random}$-$\sys{no\_memory}, \sys{oracle}$-$\sys{oracle\_random}, \sys{oracle\_random}$-$\sys{oracle\_diluted}) $\times$ two metrics.
+
+\textbf{Lessons.} On L2, the planned $\sys{hybrid+lessons}-\sys{hybrid}$ err comparison is $-0.07$ (raw $p{=}0.125$, not significant after correction). The benchmark authors report gains for an event memory that summarizes corrections~\cite{liang2026embodiedmemorybench}, but it works within one episode and aggregates several related corrections into one rule; our lessons each come from one failure and must be retrieved from the pooled store, so the lesson design or their low recall may explain the difference.
+
 \textbf{Controls added after review.} All of them use the 9B, the 188 L3 test probes and the frozen prompt. Holm correction is over 17 comparisons
 within each scoring (both gaps at the four budgets and the comparisons below).
 
@@ -778,6 +783,7 @@ across the two versions, but success agreed on 97--99\% of the probes and no con
 any 9B condition. Sonnet with thinking returned malformed JSON in 12 of 940 replies (7 in \sys{no\_memory}, none
 in \sys{oracle\_diluted}); all of them ended normally, and Sonnet without thinking did so once.
 
+\newpage
 \section{Prompts}\label{app:prompts}
 \textbf{Planner, system and user prompts} (fields in braces are filled per probe).
 \begin{lstlisting}

@@ -1,0 +1,386 @@
+%% ACM proceedings version (WSDM Companion '27, submission cwf512): 5 pages for ALL content.
+%% The full version is main.tex. Numbers here are a subset of main.tex; do not change one without the other.
+\documentclass[sigconf]{acmart}
+
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{pifont}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,breakindent=0pt,columns=fullflexible,keepspaces=true,frame=single,aboveskip=3pt,belowskip=3pt}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\pgfplotsset{compat=1.17}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\sys}[1]{\textsf{#1}}
+\newcommand{\emb}{Embodied\-Memory\hbox{-}\allowbreak Bench}
+\hyphenation{Proc-THOR re-triev-al re-triev-er re-triev-ers house-hold}
+\emergencystretch=1.5em
+
+%% Older graphicx releases lack the "artifact" key that the current acmart uses for the licence badge.
+\makeatletter
+\@ifundefined{KV@Gin@artifact}{\define@key{Gin}{artifact}[true]{}}{}
+\makeatother
+
+\copyrightyear{2027}
+\acmYear{2027}
+%% Licence: must match the choice made on the ACM rightsreview form (by or by-nc-nd).
+\setcopyright{cc}
+\setcctype{by}
+\acmConference[WSDM Companion '27]{Companion of the Twentieth ACM International Conference on Web Search and Data Mining}{February 15--19, 2027}{Hong Kong, China}
+\acmBooktitle{Companion of the Twentieth ACM International Conference on Web Search and Data Mining (WSDM Companion '27), February 15--19, 2027, Hong Kong, China}
+\acmISBN{979-8-4007-3118-1/2027/02}
+\acmDOI{10.1145/3862323.3877370}
+\settopmatter{printacmref=true}
+
+\begin{document}
+
+\title{Retrieved, Diluted, or Overridden? Diagnosing Lifelong Episodic Memory for Embodied LLM Agents}
+
+%% Name, affiliation, city, country and e-mail must match the rightsreview form exactly.
+\author{João Carlos Coelho Filho}
+\orcid{0009-0006-1836-3389}
+\affiliation{%
+  \institution{Federal University of Roraima}
+  \city{Boa Vista}
+  \country{Brazil}}
+\email{joao.coelho@ufrr.br}
+
+\begin{abstract}
+Embodied agents that operate for long periods must recall specific past experiences, such as the cabinet that
+was locked or where a household corrected a misplaced object, from a memory that grows with every task.
+We study this problem, in a text-only setting, as retrieval-augmented planning over a lifelong episodic store built from
+\emb{}: each test episode is mixed with all of the roughly 700 other compatible episodes.
+We compare lexical, structured, dense and fused retrievers, plus LLM-distilled semantic lessons.
+A diluted oracle condition separates two failure modes, retrieval and use.
+The protocol was pre-registered on a development split, and all tests are paired with Holm correction.
+With a local 9B planner on 188 held-out generalization probes, the gold evidence alone yields 0.85 success
+against 0.14 without memory. Placing the same evidence among 40 retrieved lines lowers success to 0.38; a post-hoc control with
+random lines (0.57) attributes this drop both to context length and to plausible distractors, and filler from the target household alone costs about half as much (0.61). The balance depends on the
+budget: retrieval is the larger loss at 10 and 20 lines, use at 40 and 80.
+The fused retriever places the evidence in the 40-line context for only 11\% of probes, ending at 0.15.
+When the planner's prior (its answer without memory) is already correct (27 probes), adding memory lowers success from 1.00 to 0.41,
+but random lines already lower it to 0.52 and merely rewording the prompt to 0.70: this subset, selected on success, shows unstable answers more than harm specific to memory.
+A pre-registered rerun with a 14B planner and post-hoc runs with Ministral 3 8B and two frontier models (Claude Sonnet 5.5,
+with and without thinking, and Gemini 3.1 Pro) reproduce the main effects; thinking barely changes dilution.
+Effects known from document RAG thus appear, with large effect sizes, in an agent's own episodic memory.
+Recall, dilution and deciding when to consult memory are distinct problems, and retrieval quality alone does not
+determine whether memory helps an embodied agent.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+<concept>
+<concept_id>10002951.10003317</concept_id>
+<concept_desc>Information systems~Information retrieval</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+<concept>
+<concept_id>10010147.10010178.10010199</concept_id>
+<concept_desc>Computing methodologies~Planning and scheduling</concept_desc>
+<concept_significance>300</concept_significance>
+</concept>
+<concept>
+<concept_id>10010147.10010178.10010179</concept_id>
+<concept_desc>Computing methodologies~Natural language processing</concept_desc>
+<concept_significance>300</concept_significance>
+</concept>
+</ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Information systems~Information retrieval}
+\ccsdesc[300]{Computing methodologies~Planning and scheduling}
+\ccsdesc[300]{Computing methodologies~Natural language processing}
+
+\keywords{episodic memory, embodied agents, retrieval-augmented generation, LLM planning, evaluation}
+
+\maketitle
+
+\section{Introduction}
+An assistive robot that tidies a home for months accumulates thousands of steps of experience. When it is
+asked to put a scrub brush away in a new room, the useful memory might be one correction, weeks earlier
+and in another room, where a human moved a soap bottle into the bathtub basin. Language-model agents
+increasingly rely on retrieved memories for such decisions~\cite{park2023generative,packer2023memgpt,
+shinn2023reflexion,zhao2024expel,wang2024karma}, but they are usually evaluated end to end. When memory does not help, the evaluation does not
+say why.
+
+At least three things must go right (Figure~\ref{fig:pipeline}). The relevant experience has to be
+\emph{retrieved} from a growing store. Once in the prompt, it has to be
+\emph{used} despite the other material around it. And memory should only be \emph{consulted}
+when it adds information the model lacks. We build a text-only testbed from
+\emb{}~\cite{liang2026embodiedmemorybench} in which these factors can be measured separately.
+The key device is a \emph{diluted oracle}: the gold evidence is guaranteed to be in the context, but
+surrounded by the filler a real system would add. Our contributions are
+(i) a lifelong-memory protocol with leakage-controlled ingestion;
+(ii) a comparison of retrievers as the store grows;
+(iii) a pre-registered decomposition of end-to-end failure into retrieval and use, whose balance depends on the context budget; and
+(iv) controls showing that answers that were right without memory are unstable, so that losing them
+is not by itself evidence that memory misleads. An extended version, with full tables, prompts and further checks, is in the project repository.\footnote{\url{https://github.com/jocacoffee/paper-embodied-agents} (code, configurations, prompts, annotation labels, raw replies and the extended version, \texttt{paper/main.pdf}). The benchmark data are not redistributed.}
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{\input{fig_teaser.tex}}
+\caption{The setting and the failure modes we separate. A household robot stores every step of every past episode. The gold evidence for a
+new request is a few corrected placements from earlier sessions of the same household, among about 750 other episodes. Numbers are L3 test success
+with a 9B planner (188 probes). \sys{oracle}: gold evidence alone; \sys{oracle\_diluted}: the same evidence plus \sys{hybrid}'s ranking up to 40 lines;
+\sys{hybrid}: retrieved lines only.}
+\Description{Diagram of a lifelong episodic store feeding a planner. Contexts with only the gold evidence, with the evidence among 40 retrieved lines, and with retrieved lines alone are compared by success: 0.85, 0.38 and 0.15.}
+\label{fig:pipeline}
+\end{figure*}
+
+\section{Related Work}
+\textbf{Memory for agents.} Robot cognitive architectures store multimodal episodes~\cite{pellerkonrad2023memory}, and LLM agents
+score, page or distill past experience~\cite{park2023generative,packer2023memgpt,shinn2023reflexion,zhao2024expel,wang2024karma}, mostly
+reporting end-to-end gains. LongMemEval splits the memory of chat assistants into indexing, retrieval and
+reading~\cite{wu2025longmemeval}; other benchmarks test long-term memory in conversations, web-agent histories and incremental interactions~\cite{maharana2024locomo,wu2026longmemevalv2,hu2026memoryagentbench}. \emb{}~\cite{liang2026embodiedmemorybench} builds multi-session episodes in AI2-THOR and ProcTHOR
+scenes~\cite{kolve2017ai2thor,deitke2022procthor}. Its authors already report that more raw visual history lowers success, but histories stay within one
+episode, and retrieval and use are not separated. We pool all compatible episodes into one store and measure the use gap with a controlled oracle.
+
+\textbf{Using retrieved context.} LLMs are distracted by irrelevant context~\cite{shi2023distracted},
+use the middle of long inputs poorly~\cite{liu2024lost} and degrade with context length even when
+retrieval is perfect~\cite{du2025context}. High-scoring passages without the answer hurt RAG readers~\cite{cuconasu2024noise}, models may over-rely on what they memorized~\cite{longpre2021entity} or adopt coherent
+external evidence readily~\cite{xie2024chameleon}, and retrieving only when needed helps~\cite{mallen2023when,asai2024selfrag,jiang2023flare,jeong2024adaptiverag}. These effects are known for documents;
+we measure them for an agent's own experience, where the useful memory often concerns a different object that follows the same habit.
+
+\section{Setting}\label{sec:setting}
+\textbf{Data.} We use the \emph{interaction\_experience} (L2, 263 episodes) and
+\emph{experience\_generalization} (L3, 203 episodes) families of \emb{} (episode JSON only, no images). Each episode ends in a \emph{probe}, a new task whose
+answer depends on earlier steps, the \emph{gold evidence}. In L2, the agent once failed to open a locked container, and the probe asks
+it to hide an object in an openable container of that room. In L3, a human corrected the agent's placements, and the probe, in a new scene, asks to store a different object according to the
+household's implicit habit.
+
+\textbf{Lifelong memory.} The store holds the target episode plus $K$ others in a seeded random order, including 300 from two memory-only families. With
+$K{=}$all, it has about 700--765 episodes and 64.8k steps (${\approx}$1.4M tokens). Only episodes
+that contradict the target are removed: for L2, those that open the locked object in the probe scene; for L3, those that place the rule's object types. Episodes in the same scene and other failures remain as hard negatives. The store records scenes and time, not households, so a retriever cannot simply
+filter by household. Ingestion keeps only fields the agent could observe; hidden rules, memory cues and event tags are dropped, and a unit test checks that none reaches memory or a prompt. The benchmark's action text starts with ``Try\ldots'' in all 761 evidence steps and in no other step, so
+we render memory text from structured fields.
+
+\textbf{Proxy metrics.} The official evaluation code has not been released, so we score the final plan offline. On L2, \emph{success} means that the final target is an openable
+container other than the locked one. On L3, it means that the planned receptacle has the preferred type, and \emph{err} that it has a type the human corrected.
+Success is scored by type: in 61 of the 188 L3 test probes no object of the preferred type is perceived in the probe scene. These proxies are not comparable to the official numbers.
+
+\textbf{Splits.} We held out 15 episodes per family for all design decisions. The other 436 are the test split, run
+once after the design and hypotheses were frozen. L2 generation uses a fixed sample of 60 test probes.
+
+\textbf{Retrievers.} Each step is stored as text plus structured fields. \sys{bm25}~\cite{robertson2009bm25} is lexical; \sys{dense} uses
+nomic-embed-text-v1.5~\cite{nussbaum2024nomic}; \sys{structured} scores scene, room and entity
+matches plus a bonus for steps that failed; \sys{hybrid} fuses \sys{dense} with \sys{structured} (ties broken by \sys{bm25}) by reciprocal rank fusion~\cite{cormack2009rrf}.
+\emph{Lessons} are distilled by the planner LLM from windows around failures and kept only when grounded in a successful placement.
+
+\textbf{Planner and conditions.} Qwen3.5-9B~\cite{qwen2026qwen35card} (4-bit, local, no thinking, temperature 0) receives the probe, the objects perceived in the probe scene and up to 40 memory lines in time order:
+each retrieved step with 2 steps before and 3 after it. It returns a JSON plan, the cited memory lines and an explanation. A local open-weight model matches a household robot whose data should stay at home, and fixed weights with cached replies let all paired comparisons reuse the same outputs. The conditions are \sys{no\_memory}; \sys{oracle} (gold evidence and its neighbors only, median 12 lines);
+\sys{oracle\_diluted} (gold evidence always kept, then \sys{hybrid}'s ranking up to 40 lines);
+\sys{structured}; \sys{dense}; \sys{hybrid}; \sys{hybrid@10} (10 lines); and
+\sys{hybrid+lessons} (top-3 lessons added). Controls added after the test run, and labeled post hoc, are \sys{random} (40 random lines from other episodes), \sys{oracle\_random} (gold evidence plus random
+filler; the evidence sits at similar positions as in \sys{oracle\_diluted}), other budgets, filler from the target household only, and a reworded prompt.
+
+\textbf{Decomposition.} Let $O$, $D$, $R$ and $H$ be the success of \sys{oracle}, \sys{oracle\_diluted},
+\sys{oracle\_random} and \sys{hybrid} on the same probes. The oracle gap splits exactly into a use gap and a retrieval gap,
+$O-H = (O-D) + (D-H)$, and the use gap into length and content, $O-D = (O-R) + (R-D)$. The split is specific to the budget and to this order of degradation. We fixed 40 lines before the test run: it holds the gold block and about six retrieved steps with their neighbors.
+
+\textbf{Statistics.} Comparisons are paired over probes, with bootstrap 95\% CIs and exact McNemar tests, Holm-corrected~\cite{holm1979} over the 24 planned tests.
+We pre-registered H1, a large oracle gap on L3; H2, dilution ($O>D$); H3, \sys{hybrid@10} below \sys{hybrid}; H4, no help from lessons; and a split of L3 by whether \sys{no\_memory} succeeds.
+
+\section{Results}\label{sec:generation}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=8mm},
+  width=0.58\columnwidth, height=3.5cm, ymin=0, ymax=1.05, ytick={0,0.5,1},
+  symbolic x coords={0,10,50,200,all}, xtick=data, xlabel={$K$ (extra episodes)},
+  title style={font=\small, yshift=-1ex}, tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  every axis plot/.append style={mark size=1.6pt, line width=0.8pt},
+  cycle list={{black!55, mark=o, dashed},{orange!85!black, mark=square*},{blue!75!black, mark=triangle*},
+    {green!50!black, mark=diamond*, densely dotted},{red!75!black, mark=*}},
+  legend style={font=\scriptsize, at={(-0.1,-0.38)}, anchor=north, legend columns=5, draw=none,
+    /tikz/every even column/.append style={column sep=3pt}}]
+\nextgroupplot[ylabel={MRR}, title={L2 (interaction)}]
+\addplot coordinates {(0,0.815) (10,0.213) (50,0.053) (200,0.01) (all,0.003)};
+\addplot coordinates {(0,1.0) (10,0.996) (50,0.993) (200,0.965) (all,0.902)};
+\addplot coordinates {(0,0.393) (10,0.141) (50,0.038) (200,0.009) (all,0.002)};
+\addplot coordinates {(0,0.99) (10,0.145) (50,0.025) (200,0.006) (all,0.002)};
+\addplot coordinates {(0,0.736) (10,0.629) (50,0.406) (200,0.259) (all,0.219)};
+
+\nextgroupplot[title={L3 (generalization)}]
+\addplot coordinates {(0,0.87) (10,0.539) (50,0.253) (200,0.11) (all,0.051)};
+\addplot coordinates {(0,0.934) (10,0.397) (50,0.125) (200,0.029) (all,0.008)};
+\addplot coordinates {(0,0.755) (10,0.41) (50,0.207) (200,0.111) (all,0.058)};
+\addplot coordinates {(0,0.978) (10,0.627) (50,0.266) (200,0.13) (all,0.07)};
+\addplot coordinates {(0,0.942) (10,0.685) (50,0.377) (200,0.175) (all,0.068)};
+\legend{bm25, structured, dense, lessons, hybrid}
+\end{groupplot}
+\end{tikzpicture}
+\caption{Test retrieval MRR as the lifelong store grows from the target episode alone ($K{=}0$) to all
+${\approx}$700--765 compatible episodes (436 probes, 3 seeds).}
+\Description{Two line charts of mean reciprocal rank against the number of extra episodes. On L2 only structured stays high, at 0.90, and hybrid ends at 0.22. On L3 every retriever falls below 0.08.}
+\label{fig:retrieval}
+\end{figure}
+
+\textbf{Retrieval as memory grows.} Figure~\ref{fig:retrieval} shows how retrieval degrades with store size. With the target episode alone, \sys{hybrid} reaches a mean reciprocal rank of 0.74 on L2 and 0.94 on L3; with all episodes it
+falls to 0.22 and 0.07 (436 probes, 3 seeds). On L2, \sys{structured} keeps 0.90, but only 0.10 without its bonus for failed steps: the relevant failure is usually the only
+one in the probe scene. On L3 no retriever exceeds 0.07 at full scale, because the probe object differs from the remembered ones and other
+households contribute similar placements.
+
+\begin{table}[t]
+\caption{Test generation on L3 (188 probes, Qwen3.5-9B). \emph{ev.\ in ctx}: gold evidence present in the
+prompt. 95\% bootstrap CIs in brackets; \sys{oracle\_random} is post hoc.}
+\label{tab:l3}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+system & success & err & ev.\ in ctx\\
+\midrule
+\sys{no\_memory}      & 0.14 [0.10, 0.19] & 0.11 & --\\
+\sys{oracle}          & \textbf{0.85} [0.80, 0.90] & 0.01 & 1.00\\
+\sys{oracle\_diluted} & 0.38 [0.31, 0.45] & 0.09 & 1.00\\
+\sys{oracle\_random}   & 0.57 [0.50, 0.64] & 0.05 & 1.00\\
+\sys{structured}      & 0.13 [0.09, 0.18] & 0.12 & 0.03\\
+\sys{dense}           & 0.15 [0.11, 0.21] & 0.14 & 0.08\\
+\sys{hybrid}          & 0.15 [0.11, 0.21] & 0.10 & 0.11\\
+\sys{hybrid@10}       & 0.14 [0.09, 0.19] & 0.17 & 0.05\\
+\sys{hybrid+lessons}  & 0.17 [0.12, 0.22] & 0.14 & 0.14\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The evidence is enough (H1).} The gold evidence lifts L3 success from 0.14 to 0.85 (Table~\ref{tab:l3}), so the information needed is in
+memory and the planner can use it.
+
+\textbf{Dilution is the largest loss at 40 lines (H2).} With the same evidence guaranteed in the prompt, but among
+the filler a real retriever would add, success falls by 0.47 (89 probes lost, 1 gained, $p_\text{Holm}{<}0.001$). Both length and content matter (post hoc): random filler
+costs 0.28 (0.85 $\rightarrow$ 0.57) and plausible filler another 0.19 (0.57 $\rightarrow$ 0.38; both $p_\text{Holm}{<}0.001$).
+When the filler comes only from the target household, success is 0.61, which is 0.22 above \sys{oracle\_diluted} (45/3 discordant, $p_\text{Holm}{<}10^{-8}$) and still 0.24 below \sys{oracle}, so mixing households is costly. Position and extra evidence differ between these fillers; the advantage persists without the extra evidence.
+When \sys{oracle\_diluted} fails, the lines the planner cites include gold evidence in only 6\% of probes, against 43\% when it succeeds.
+
+\textbf{Retrieval explains the rest.} \sys{oracle\_diluted} beats
+\sys{hybrid} by 0.23 (49/6 discordant, $p_\text{Holm}{<}0.001$), because \sys{hybrid} puts the gold evidence in context for only 20 of 188 probes.
+It succeeds on 12 of these 20, and on 17 of the other 168. End to end, it is indistinguishable from \sys{no\_memory} ($+0.01$).
+
+\begin{table}[t]
+\caption{Both gaps by context budget (post hoc except 40 lines; 9B, L3 test, $n{=}188$). $D$: \sys{oracle\_diluted};
+$H$: \sys{hybrid}. \sys{oracle} is 0.85 (proxy) and 0.53 (executed). Every gap has $p_\text{Holm}{\le}0.0012$. $^\dagger$Truncates the gold evidence (median 12 lines).}
+\label{tab:budget}
+\small\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+& \multicolumn{4}{c}{Proxy} & \multicolumn{4}{c}{Executed}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Budget (lines) & 10$^\dagger$ & 20 & 40 & 80 & 10$^\dagger$ & 20 & 40 & 80\\
+\midrule
+$D$ & 0.64 & 0.68 & 0.38 & 0.31 & 0.41 & 0.41 & 0.22 & 0.20\\
+$H$ & 0.14 & 0.14 & 0.15 & 0.15 & 0.10 & 0.11 & 0.11 & 0.09\\
+\midrule
+use gap ($O{-}D$) & 0.21 & 0.18 & \textbf{0.47} & \textbf{0.54} & 0.12 & 0.12 & \textbf{0.31} & \textbf{0.33}\\
+retrieval gap ($D{-}H$) & \textbf{0.50} & \textbf{0.53} & 0.23 & 0.16 & \textbf{0.31} & \textbf{0.30} & 0.11 & 0.11\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The balance depends on the budget (post hoc).} With 10 or 20 lines
+the planner uses most of the evidence, and retrieval is the larger loss; with 40 or 80 lines use is (Table~\ref{tab:budget}). The order reverses
+in the same way when the saved plans are executed symbolically, with each action's preconditions checked.
+\sys{hybrid} stays at the \sys{no\_memory} level at every budget.
+
+\begin{table*}[t]
+\caption{All planners on L3 test ($n{=}188$). Success, with paired differences on success (95\% bootstrap
+CI; $^{***}$: Holm-adjusted McNemar $p{<}0.001$; others n.s.). The Ministral and frontier runs and the \sys{random} row were added post hoc.}
+\label{tab:robust}
+\small\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & Qwen3.5 & Qwen3 & Ministral 3 & Sonnet 5.5 & Sonnet 5.5 & Gemini 3.1\\
+ & 9B & 14B & 8B & no thinking & thinking & Pro\\
+\midrule
+\sys{no\_memory} & 0.14 & 0.17 & 0.18 & 0.23 & 0.23 & 0.20\\
+\sys{oracle} & 0.85 & 0.89 & 0.84 & 0.90 & 0.89 & 0.92\\
+\sys{oracle\_diluted} & 0.38 & 0.36 & 0.47 & 0.52 & 0.55 & 0.50\\
+\sys{hybrid} & 0.15 & 0.13 & 0.18 & 0.19 & 0.17 & 0.20\\
+\sys{random} & 0.13 & 0.18 & 0.17 & 0.21 & 0.20 & 0.17\\
+\midrule
+use gap ($O-D$) & +0.47 [0.39, 0.54]$^{***}$ & +0.53 [0.45, 0.60]$^{***}$ & +0.37 [0.29, 0.44]$^{***}$ & +0.38 [0.30, 0.45]$^{***}$ & +0.35 [0.27, 0.42]$^{***}$ & +0.42 [0.35, 0.49]$^{***}$\\
+retrieval gap ($D-H$) & +0.23 [0.16, 0.30]$^{***}$ & +0.23 [0.16, 0.29]$^{***}$ & +0.29 [0.22, 0.36]$^{***}$ & +0.34 [0.27, 0.41]$^{***}$ & +0.38 [0.31, 0.45]$^{***}$ & +0.29 [0.22, 0.36]$^{***}$\\
+hybrid $-$ no\_memory & +0.01 [$-$0.05, 0.07] & $-$0.03 [$-$0.10, 0.03] & +0.01 [$-$0.05, 0.06] & $-$0.04 [$-$0.11, 0.03] & $-$0.06 [$-$0.13, 0.01] & +0.00 [$-$0.07, 0.07]\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{H3 and H4.} The 10-line budget does not lower success significantly ($-0.02$), so H3 is not supported. Consistent with H4, adding lessons brings no significant gain ($+0.02$).
+On L2, success saturates (0.82--0.92 for every system), because almost any openable container counts; we treat it as non-discriminative. The lowest L2 err rates, 0.02 against 0.12 for \sys{no\_memory}, are those of \sys{structured} and \sys{hybrid+lessons}, but no comparison survives correction.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=7.5pt, width=\columnwidth, height=3.7cm,
+  ymin=0, ymax=1.1, ylabel={L3 success}, ytick={0,0.5,1},
+  symbolic x coords={aligned,conflicting}, xtick=data,
+  xticklabels={{prior-aligned ($n{=}27$)},{prior-conflicting ($n{=}161$)}},
+  enlarge x limits=0.45,
+  legend style={font=\footnotesize, at={(0.5,1.02)}, anchor=south, legend columns=5, draw=none,
+    /tikz/every even column/.append style={column sep=3pt}},
+  legend image code/.code={\draw[#1] (0cm,-0.08cm) rectangle (0.25cm,0.12cm);},
+  xticklabel style={font=\small},
+  nodes near coords, every node near coord/.append style={font=\scriptsize, /pgf/number format/fixed,
+  /pgf/number format/precision=2},
+]
+\addplot[draw=black!60, fill=black!15] coordinates {(aligned,1.000) (conflicting,0.000)};
+\addplot[draw=teal!60!black, fill=teal!25] coordinates {(aligned,0.519) (conflicting,0.062)};
+\addplot[draw=orange!85!black, fill=orange!35] coordinates {(aligned,1.000) (conflicting,0.826)};
+\addplot[draw=violet!70!black, fill=violet!30] coordinates {(aligned,0.593) (conflicting,0.348)};
+\addplot[draw=red!70!black, fill=red!45] coordinates {(aligned,0.407) (conflicting,0.112)};
+\legend{no\_memory, random, oracle, oracle\_diluted, hybrid}
+\end{axis}
+\end{tikzpicture}
+\caption{L3 test success split by whether the planner succeeds without memory (pre-registered split).
+\sys{random} (40 random lines from other episodes) is a post-hoc control.}
+\Description{Bar chart of L3 success. Prior-aligned probes: no memory 1.00, random 0.52, oracle 1.00, diluted oracle 0.59, hybrid 0.41. Prior-conflicting probes: 0.00, 0.06, 0.83, 0.35 and 0.11.}
+\label{fig:prior}
+\end{figure}
+
+\textbf{When memory hurts.} On the 27 L3 probes that \sys{no\_memory} solves (Figure~\ref{fig:prior}), \sys{hybrid} lowers success to 0.41 [0.22, 0.59] and \sys{oracle\_diluted} to 0.59 [0.41, 0.78].
+Because these probes are selected on success, any change to the prompt can only lower it. Post-hoc controls show how much of the drop is of this kind: rewording the prompt, with no memory at all,
+already gives 0.70, and 40 random lines give 0.52 [0.33, 0.70]. The part specific to retrieved content (0.52 vs 0.41) is not
+significant ($p{=}0.51$), so most of the drop reflects unstable answers. Over all 188 probes, random context changes which probes succeed more than how many (13 lost, 10 gained). On the other 161 probes memory is the only way to succeed: \sys{oracle} reaches 0.83, \sys{oracle\_diluted} 0.35 and \sys{hybrid} 0.11.
+A perfect per-probe gate between \sys{no\_memory} and \sys{hybrid} would reach only 0.24, and the same gate over \sys{random}, which adds no information, 0.20.
+Gating is thus a small lever; the larger gains require recall first, then a cleaner context.
+
+\section{Robustness}\label{sec:robust}
+\textbf{Other planners.} We registered a second run with Qwen3-14B~\cite{yang2025qwen3} before seeing any test result. Post hoc, we added
+Ministral 3 8B~\cite{mistral2025ministral3}, Claude Sonnet 5.5~\cite{anthropic2026sonnet55} with and without thinking, and
+Gemini 3.1 Pro (preview)~\cite{google2026gemini31pro}, with the same prompts and retrieval. The frontier models run at the providers' default sampling, one reply per prompt. Both gaps are large and significant for every
+planner, and \sys{hybrid} never beats \sys{no\_memory} (Table~\ref{tab:robust}). The frontier models use diluted evidence
+better than the Qwen models (0.50--0.55 against 0.36--0.38), but still lose 0.35--0.42 to the filler, and thinking
+changes the diluted oracle by only $+0.03$. On the probes each planner solves without memory, retrieved context lowers success to
+0.29--0.41 and random context to 0.47--0.63, except for Ministral (0.64 and 0.70). When the evidence is in the \sys{hybrid} context (the same 20 probes for all), the planners succeed on 6 to 12 of them.
+
+\textbf{Executed plans (post hoc).} The proxy accepts receptacles that exist only in a remembered scene. Symbolic execution lowers \sys{oracle} to 0.53--0.57 and \sys{oracle\_diluted} to 0.22--0.32 across the planners, with \sys{hybrid} at 0.07--0.14. At 40 lines the use gap (0.21--0.31) stays at least as large as the retrieval gap (0.11--0.21) for every planner. For the 9B model, length and content then contribute about equally to the use gap (0.17 and 0.15).
+
+\textbf{Human check.} The author labeled 64 plans of the 9B model, blind to the system. The success proxy agrees with the labels on 58 ($\kappa{=}0.81$).
+
+\section{Discussion and Limitations}
+End-to-end comparisons of memory-augmented agents conflate retrieval and use; a diluted-oracle control is cheap and separates them.
+Which loss dominates depends on the budget, so building the context (compressing, ordering and filtering episodes, and recording which household they come from) deserves as much attention as ranking.
+Correct answers are unstable, so evaluations of when to consult memory need random-context and rewording controls.
+
+The study is text-only, with perceived object lists given, and uses an offline proxy instead of closed-loop execution. It covers one benchmark, two of its
+families, three local models and two frontier models. All \sys{random} controls and the Ministral and frontier runs were added after the test results, and frontier replies are single samples. The no-memory rate moved between prompt versions on the development split (0.07 to 0.47, $n{=}15$), so its absolute value should not be over-interpreted. The budget was varied only for the 9B, and we did not test rerankers
+or query rewriting, so the retrieval gap is no upper bound on retrieval quality. Better recall would not remove the use gap, which is measured with the evidence already in context.
+The store is synthetic: it pools households and does not reproduce the drifting habits of one robot's own history.
+
+\section{Conclusion}
+In a lifelong episodic store, the experience an embodied agent needs is usually there, but it rarely
+reaches the prompt. When it does, it is often lost among other retrieved material, and when the model
+already knew the answer, small changes to the prompt can change it. Separating recall, dilution and the decision to consult memory makes
+these failure modes measurable.
+
+\begin{acks}
+\textbf{Use of generative AI.} An AI assistant (Claude, Anthropic) was used to write and debug the experiment code, run the analyses,
+check references and draft and adjust the text. The author made the research decisions, set the
+annotation labels, checked the results and claims, and takes full responsibility for the content.
+\end{acks}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

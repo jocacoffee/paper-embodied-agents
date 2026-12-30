@@ -1,0 +1,472 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{32}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter does
+%%% not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+\makeatletter
+\@ifundefined{NAT@parse@date}{}{\let\NAT@parse@date@orig\NAT@parse@date}
+\@ifundefined{NAT@parse@date}{}{\def\NAT@parse@date#1#2#3#4#5#6@@{\NAT@parse@date@orig#1#2#3#4#5#6@@\def\NAT@tempyear{0000}\def\NAT@tempexlab{{?}}\ifx\NAT@year\NAT@tempyear\ifx\NAT@exlab\NAT@tempexlab\def\NAT@date{[n.\,d.]}\else\edef\NAT@date{[n.\,d.]\NAT@exlab}\fi\fi}}
+\makeatother
+
+\bibitem[{Anthropic}(2026)]%
+        {anthropic2026sonnet55}
+\bibfield{author}{\bibinfo{person}{{Anthropic}}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{Claude Sonnet 5.5}}.
+\newblock \bibinfo{howpublished}{Claude API, model \texttt{claude-sonnet-5-5}}.
+\newblock
+\newblock
+\shownote{Accessed 2026-11-28}.
+
+
+\bibitem[Asai et~al\mbox{.}(2024)]%
+        {asai2024selfrag}
+\bibfield{author}{\bibinfo{person}{Akari Asai}, \bibinfo{person}{Zeqiu Wu},
+  \bibinfo{person}{Yizhong Wang}, \bibinfo{person}{Avirup Sil}, {and}
+  \bibinfo{person}{Hannaneh Hajishirzi}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{Self-RAG}: Learning to Retrieve, Generate, and
+  Critique through Self-Reflection}. In \bibinfo{booktitle}{\emph{International
+  Conference on Learning Representations (ICLR)}}.
+\newblock
+\newblock
+\shownote{arXiv:2310.11511}.
+
+
+\bibitem[Cormack et~al\mbox{.}(2009)]%
+        {cormack2009rrf}
+\bibfield{author}{\bibinfo{person}{Gordon~V. Cormack}, \bibinfo{person}{Charles
+  L.~A. Clarke}, {and} \bibinfo{person}{Stefan Buettcher}.}
+  \bibinfo{year}{2009}\natexlab{}.
+\newblock \showarticletitle{Reciprocal Rank Fusion Outperforms Condorcet and
+  Individual Rank Learning Methods}. In \bibinfo{booktitle}{\emph{Proceedings
+  of the 32nd International ACM SIGIR Conference on Research and Development in
+  Information Retrieval}}. \bibinfo{pages}{758--759}.
+\newblock
+\href{https://doi.org/10.1145/1571941.1572114}{doi:\nolinkurl{10.1145/1571941.1572114}}
+
+
+\bibitem[Cuconasu et~al\mbox{.}(2024)]%
+        {cuconasu2024noise}
+\bibfield{author}{\bibinfo{person}{Florin Cuconasu}, \bibinfo{person}{Giovanni
+  Trappolini}, \bibinfo{person}{Federico Siciliano}, \bibinfo{person}{Simone
+  Filice}, \bibinfo{person}{Cesare Campagnano}, \bibinfo{person}{Yoelle
+  Maarek}, \bibinfo{person}{Nicola Tonellotto}, {and} \bibinfo{person}{Fabrizio
+  Silvestri}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{The Power of Noise: Redefining Retrieval for {RAG}
+  Systems}. In \bibinfo{booktitle}{\emph{Proceedings of the 47th International
+  ACM SIGIR Conference on Research and Development in Information Retrieval}}.
+  \bibinfo{pages}{719--729}.
+\newblock
+\href{https://doi.org/10.1145/3626772.3657834}{doi:\nolinkurl{10.1145/3626772.3657834}}
+
+
+\bibitem[Deitke et~al\mbox{.}(2022)]%
+        {deitke2022procthor}
+\bibfield{author}{\bibinfo{person}{Matt Deitke}, \bibinfo{person}{Eli
+  VanderBilt}, \bibinfo{person}{Alvaro Herrasti}, \bibinfo{person}{Luca Weihs},
+  \bibinfo{person}{Jordi Salvador}, {et~al\mbox{.}}}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{{ProcTHOR}: Large-Scale Embodied {AI} Using
+  Procedural Generation}. In \bibinfo{booktitle}{\emph{Advances in Neural
+  Information Processing Systems (NeurIPS)}}.
+\newblock
+\newblock
+\shownote{arXiv:2206.06994}.
+
+
+\bibitem[Du et~al\mbox{.}(2025)]%
+        {du2025context}
+\bibfield{author}{\bibinfo{person}{Yufeng Du}, \bibinfo{person}{Minyang Tian},
+  \bibinfo{person}{Srikanth Ronanki}, \bibinfo{person}{Subendhu Rongali},
+  \bibinfo{person}{Sravan Bodapati}, \bibinfo{person}{Aram Galstyan},
+  \bibinfo{person}{Azton Wells}, \bibinfo{person}{Roy Schwartz},
+  \bibinfo{person}{Eliu~A. Huerta}, {and} \bibinfo{person}{Hao Peng}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Context Length Alone Hurts {LLM} Performance
+  Despite Perfect Retrieval}. In \bibinfo{booktitle}{\emph{Findings of the
+  Association for Computational Linguistics: EMNLP 2025}}.
+  \bibinfo{pages}{23281--23298}.
+\newblock
+\href{https://doi.org/10.18653/v1/2025.findings-emnlp.1264}{doi:\nolinkurl{10.18653/v1/2025.findings-emnlp.1264}}
+
+
+\bibitem[{Google}(2026)]%
+        {google2026gemini31pro}
+\bibfield{author}{\bibinfo{person}{{Google}}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{Gemini 3.1 Pro} (preview)}.
+\newblock \bibinfo{howpublished}{Gemini API, model
+  \texttt{gemini-3.1-pro-preview}}.
+\newblock
+\newblock
+\shownote{Accessed 2026-11-28}.
+
+
+\bibitem[Holm(1979)]%
+        {holm1979}
+\bibfield{author}{\bibinfo{person}{Sture Holm}.}
+  \bibinfo{year}{1979}\natexlab{}.
+\newblock \showarticletitle{A Simple Sequentially Rejective Multiple Test
+  Procedure}.
+\newblock \bibinfo{journal}{\emph{Scandinavian Journal of Statistics}}
+  \bibinfo{volume}{6} (\bibinfo{year}{1979}), \bibinfo{pages}{65--70}.
+\newblock
+\urldef\tempurl%
+\url{https://www.jstor.org/stable/4615733}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Hu et~al\mbox{.}(2026)]%
+        {hu2026memoryagentbench}
+\bibfield{author}{\bibinfo{person}{Yuanzhe Hu}, \bibinfo{person}{Yu Wang},
+  {and} \bibinfo{person}{Julian McAuley}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{Evaluating Memory in {LLM} Agents via Incremental
+  Multi-Turn Interactions}. In \bibinfo{booktitle}{\emph{International
+  Conference on Learning Representations (ICLR)}}.
+\newblock
+\newblock
+\shownote{arXiv:2507.05257}.
+
+
+\bibitem[Jeong et~al\mbox{.}(2024)]%
+        {jeong2024adaptiverag}
+\bibfield{author}{\bibinfo{person}{Soyeong Jeong}, \bibinfo{person}{Jinheon
+  Baek}, \bibinfo{person}{Sukmin Cho}, \bibinfo{person}{Sung~Ju Hwang}, {and}
+  \bibinfo{person}{Jong~C. Park}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{Adaptive-RAG}: Learning to Adapt
+  Retrieval-Augmented Large Language Models through Question Complexity}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2024 Conference of the North
+  American Chapter of the Association for Computational Linguistics (NAACL)}}.
+  \bibinfo{pages}{7036--7050}.
+\newblock
+\href{https://doi.org/10.18653/v1/2024.naacl-long.389}{doi:\nolinkurl{10.18653/v1/2024.naacl-long.389}}
+
+
+\bibitem[Jiang et~al\mbox{.}(2023)]%
+        {jiang2023flare}
+\bibfield{author}{\bibinfo{person}{Zhengbao Jiang}, \bibinfo{person}{Frank Xu},
+  \bibinfo{person}{Luyu Gao}, \bibinfo{person}{Zhiqing Sun},
+  \bibinfo{person}{Qian Liu}, \bibinfo{person}{Jane Dwivedi-Yu},
+  \bibinfo{person}{Yiming Yang}, \bibinfo{person}{Jamie Callan}, {and}
+  \bibinfo{person}{Graham Neubig}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Active Retrieval Augmented Generation}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2023 Conference on Empirical
+  Methods in Natural Language Processing (EMNLP)}}.
+  \bibinfo{pages}{7969--7992}.
+\newblock
+\href{https://doi.org/10.18653/v1/2023.emnlp-main.495}{doi:\nolinkurl{10.18653/v1/2023.emnlp-main.495}}
+
+
+\bibitem[Kolve et~al\mbox{.}(2017)]%
+        {kolve2017ai2thor}
+\bibfield{author}{\bibinfo{person}{Eric Kolve}, \bibinfo{person}{Roozbeh
+  Mottaghi}, \bibinfo{person}{Winson Han}, \bibinfo{person}{Eli VanderBilt},
+  \bibinfo{person}{Luca Weihs}, {et~al\mbox{.}}}
+  \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{{AI2-THOR}: An Interactive {3D} Environment for
+  Visual {AI}}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:1712.05474}}
+  (\bibinfo{year}{2017}).
+\newblock
+
+
+\bibitem[Liang et~al\mbox{.}(2026)]%
+        {liang2026embodiedmemorybench}
+\bibfield{author}{\bibinfo{person}{Lizhou Liang}, \bibinfo{person}{Xinyu
+  Zhong}, \bibinfo{person}{Miao Pan}, \bibinfo{person}{Xiaohe Zhou},
+  \bibinfo{person}{Xuanyu Liu}, {et~al\mbox{.}}}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{{EmbodiedMemory-Bench}: Benchmarking Embodied
+  Memory for Long-Horizon Embodied Tasks}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2609.28236}}
+  (\bibinfo{year}{2026}).
+\newblock
+
+
+\bibitem[Liu et~al\mbox{.}(2024)]%
+        {liu2024lost}
+\bibfield{author}{\bibinfo{person}{Nelson~F. Liu}, \bibinfo{person}{Kevin Lin},
+  \bibinfo{person}{John Hewitt}, \bibinfo{person}{Ashwin Paranjape},
+  \bibinfo{person}{Michele Bevilacqua}, \bibinfo{person}{Fabio Petroni}, {and}
+  \bibinfo{person}{Percy Liang}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Lost in the Middle: How Language Models Use Long
+  Contexts}.
+\newblock \bibinfo{journal}{\emph{Transactions of the Association for
+  Computational Linguistics}}  \bibinfo{volume}{12} (\bibinfo{year}{2024}),
+  \bibinfo{pages}{157--173}.
+\newblock
+\href{https://doi.org/10.1162/tacl_a_00638}{doi:\nolinkurl{10.1162/tacl_a_00638}}
+
+
+\bibitem[Longpre et~al\mbox{.}(2021)]%
+        {longpre2021entity}
+\bibfield{author}{\bibinfo{person}{Shayne Longpre}, \bibinfo{person}{Kartik
+  Perisetla}, \bibinfo{person}{Anthony Chen}, \bibinfo{person}{Nikhil Ramesh},
+  \bibinfo{person}{Chris DuBois}, {and} \bibinfo{person}{Sameer Singh}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Entity-Based Knowledge Conflicts in Question
+  Answering}. In \bibinfo{booktitle}{\emph{Proceedings of the Conference on
+  Empirical Methods in Natural Language Processing (EMNLP)}}.
+\newblock
+\newblock
+\shownote{arXiv:2109.05052}.
+
+
+\bibitem[Maharana et~al\mbox{.}(2024)]%
+        {maharana2024locomo}
+\bibfield{author}{\bibinfo{person}{Adyasha Maharana}, \bibinfo{person}{Dong-Ho
+  Lee}, \bibinfo{person}{Sergey Tulyakov}, \bibinfo{person}{Mohit Bansal},
+  \bibinfo{person}{Francesco Barbieri}, {and} \bibinfo{person}{Yuwei Fang}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Evaluating Very Long-Term Conversational Memory of
+  {LLM} Agents}. In \bibinfo{booktitle}{\emph{Proceedings of the 62nd Annual
+  Meeting of the Association for Computational Linguistics (ACL)}}.
+  \bibinfo{pages}{13851--13870}.
+\newblock
+\href{https://doi.org/10.18653/v1/2024.acl-long.747}{doi:\nolinkurl{10.18653/v1/2024.acl-long.747}}
+
+
+\bibitem[Mallen et~al\mbox{.}(2023)]%
+        {mallen2023when}
+\bibfield{author}{\bibinfo{person}{Alex Mallen}, \bibinfo{person}{Akari Asai},
+  \bibinfo{person}{Victor Zhong}, \bibinfo{person}{Rajarshi Das},
+  \bibinfo{person}{Daniel Khashabi}, {and} \bibinfo{person}{Hannaneh
+  Hajishirzi}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{When Not to Trust Language Models: Investigating
+  Effectiveness of Parametric and Non-Parametric Memories}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 61st Annual Meeting of the
+  Association for Computational Linguistics (ACL)}}.
+\newblock
+\newblock
+\shownote{arXiv:2212.10511}.
+
+
+\bibitem[{Mistral AI}(2025)]%
+        {mistral2025ministral3}
+\bibfield{author}{\bibinfo{person}{{Mistral AI}}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{{Ministral 3 8B Instruct 2512}}.
+\newblock \bibinfo{howpublished}{Hugging Face, model
+  \texttt{mistralai/Ministral-3-8B-Instruct-2512}}.
+\newblock
+\newblock
+\shownote{Accessed 2026-11-28}.
+
+
+\bibitem[Nussbaum et~al\mbox{.}(2024)]%
+        {nussbaum2024nomic}
+\bibfield{author}{\bibinfo{person}{Zach Nussbaum}, \bibinfo{person}{John~X.
+  Morris}, \bibinfo{person}{Brandon Duderstadt}, {and} \bibinfo{person}{Andriy
+  Mulyar}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Nomic Embed: Training a Reproducible Long Context
+  Text Embedder}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2402.01613}}
+  (\bibinfo{year}{2024}).
+\newblock
+
+
+\bibitem[Packer et~al\mbox{.}(2023)]%
+        {packer2023memgpt}
+\bibfield{author}{\bibinfo{person}{Charles Packer}, \bibinfo{person}{Sarah
+  Wooders}, \bibinfo{person}{Kevin Lin}, \bibinfo{person}{Vivian Fang},
+  \bibinfo{person}{Shishir~G. Patil}, \bibinfo{person}{Ion Stoica}, {and}
+  \bibinfo{person}{Joseph~E. Gonzalez}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{{MemGPT}: Towards {LLMs} as Operating Systems}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2310.08560}}
+  (\bibinfo{year}{2023}).
+\newblock
+
+
+\bibitem[Park et~al\mbox{.}(2023)]%
+        {park2023generative}
+\bibfield{author}{\bibinfo{person}{Joon~Sung Park}, \bibinfo{person}{Joseph~C.
+  O'Brien}, \bibinfo{person}{Carrie~J. Cai}, \bibinfo{person}{Meredith~Ringel
+  Morris}, \bibinfo{person}{Percy Liang}, {and} \bibinfo{person}{Michael~S.
+  Bernstein}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Generative Agents: Interactive Simulacra of Human
+  Behavior}. In \bibinfo{booktitle}{\emph{Proceedings of the 36th Annual ACM
+  Symposium on User Interface Software and Technology (UIST)}}.
+  \bibinfo{pages}{1--22}.
+\newblock
+\href{https://doi.org/10.1145/3586183.3606763}{doi:\nolinkurl{10.1145/3586183.3606763}}
+
+
+\bibitem[Peller-Konrad et~al\mbox{.}(2023)]%
+        {pellerkonrad2023memory}
+\bibfield{author}{\bibinfo{person}{Fabian Peller-Konrad},
+  \bibinfo{person}{Rainer Kartmann}, \bibinfo{person}{Christian R.~G. Dreher},
+  \bibinfo{person}{Andre Meixner}, \bibinfo{person}{Fabian Reister},
+  \bibinfo{person}{Markus Grotz}, {and} \bibinfo{person}{Tamim Asfour}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{A Memory System of a Robot Cognitive Architecture
+  and its Implementation in {ArmarX}}.
+\newblock \bibinfo{journal}{\emph{Robotics and Autonomous Systems}}
+  \bibinfo{volume}{164} (\bibinfo{year}{2023}), \bibinfo{pages}{104415}.
+\newblock
+\href{https://doi.org/10.1016/j.robot.2023.104415}{doi:\nolinkurl{10.1016/j.robot.2023.104415}}
+
+
+\bibitem[{Qwen Team}(2026)]%
+        {qwen2026qwen35card}
+\bibfield{author}{\bibinfo{person}{{Qwen Team}}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{Qwen3.5-9B}}.
+\newblock \bibinfo{howpublished}{\url{https://huggingface.co/Qwen/Qwen3.5-9B}}.
+\newblock
+\newblock
+\shownote{Model card. Accessed 2026-11-27}.
+
+
+\bibitem[Robertson and Zaragoza(2009)]%
+        {robertson2009bm25}
+\bibfield{author}{\bibinfo{person}{Stephen Robertson} {and}
+  \bibinfo{person}{Hugo Zaragoza}.} \bibinfo{year}{2009}\natexlab{}.
+\newblock \showarticletitle{The Probabilistic Relevance Framework: {BM25} and
+  Beyond}.
+\newblock \bibinfo{journal}{\emph{Foundations and Trends in Information
+  Retrieval}} (\bibinfo{year}{2009}).
+\newblock
+\href{https://doi.org/10.1561/1500000019}{doi:\nolinkurl{10.1561/1500000019}}
+
+
+\bibitem[Shi et~al\mbox{.}(2023)]%
+        {shi2023distracted}
+\bibfield{author}{\bibinfo{person}{Freda Shi}, \bibinfo{person}{Xinyun Chen},
+  \bibinfo{person}{Kanishka Misra}, \bibinfo{person}{Nathan Scales},
+  \bibinfo{person}{David Dohan}, \bibinfo{person}{Ed Chi},
+  \bibinfo{person}{Nathanael Sch{\"a}rli}, {and} \bibinfo{person}{Denny Zhou}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Large Language Models Can Be Easily Distracted by
+  Irrelevant Context}. In \bibinfo{booktitle}{\emph{Proceedings of the 40th
+  International Conference on Machine Learning (ICML)}}.
+\newblock
+\newblock
+\shownote{arXiv:2302.00093}.
+
+
+\bibitem[Shinn et~al\mbox{.}(2023)]%
+        {shinn2023reflexion}
+\bibfield{author}{\bibinfo{person}{Noah Shinn}, \bibinfo{person}{Federico
+  Cassano}, \bibinfo{person}{Edward Berman}, \bibinfo{person}{Ashwin Gopinath},
+  \bibinfo{person}{Karthik Narasimhan}, {and} \bibinfo{person}{Shunyu Yao}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Reflexion: Language Agents with Verbal
+  Reinforcement Learning}. In \bibinfo{booktitle}{\emph{Advances in Neural
+  Information Processing Systems (NeurIPS)}}.
+\newblock
+\newblock
+\shownote{arXiv:2303.11366}.
+
+
+\bibitem[Wang et~al\mbox{.}(2024)]%
+        {wang2024karma}
+\bibfield{author}{\bibinfo{person}{Zixuan Wang}, \bibinfo{person}{Bo Yu},
+  \bibinfo{person}{Junzhe Zhao}, \bibinfo{person}{Wenhao Sun},
+  \bibinfo{person}{Sai Hou}, {et~al\mbox{.}}} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{KARMA}: Augmenting Embodied {AI} Agents with
+  Long-and-short Term Memory Systems}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2409.14908}}
+  (\bibinfo{year}{2024}).
+\newblock
+
+
+\bibitem[Wu et~al\mbox{.}(2026)]%
+        {wu2026longmemevalv2}
+\bibfield{author}{\bibinfo{person}{Di Wu}, \bibinfo{person}{Zixiang Ji},
+  \bibinfo{person}{Asmi Kawatkar}, \bibinfo{person}{Bryan Kwan},
+  \bibinfo{person}{Jia-Chen Gu}, \bibinfo{person}{Nanyun Peng}, {and}
+  \bibinfo{person}{Kai-Wei Chang}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{{LongMemEval-V2}: Evaluating Long-Term Agent Memory
+  Toward Experienced Colleagues}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2605.12493}}
+  (\bibinfo{year}{2026}).
+\newblock
+
+
+\bibitem[Wu et~al\mbox{.}(2025)]%
+        {wu2025longmemeval}
+\bibfield{author}{\bibinfo{person}{Di Wu}, \bibinfo{person}{Hongwei Wang},
+  \bibinfo{person}{Wenhao Yu}, \bibinfo{person}{Yuwei Zhang},
+  \bibinfo{person}{Kai-Wei Chang}, {and} \bibinfo{person}{Dong Yu}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{{LongMemEval}: Benchmarking Chat Assistants on
+  Long-Term Interactive Memory}. In \bibinfo{booktitle}{\emph{International
+  Conference on Learning Representations (ICLR)}}.
+\newblock
+\newblock
+\shownote{arXiv:2410.10813}.
+
+
+\bibitem[Xie et~al\mbox{.}(2024)]%
+        {xie2024chameleon}
+\bibfield{author}{\bibinfo{person}{Jian Xie}, \bibinfo{person}{Kai Zhang},
+  \bibinfo{person}{Jiangjie Chen}, \bibinfo{person}{Renze Lou}, {and}
+  \bibinfo{person}{Yu Su}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Adaptive Chameleon or Stubborn Sloth: Revealing the
+  Behavior of Large Language Models in Knowledge Conflicts}. In
+  \bibinfo{booktitle}{\emph{International Conference on Learning
+  Representations (ICLR)}}.
+\newblock
+\newblock
+\shownote{arXiv:2305.13300}.
+
+
+\bibitem[Yang et~al\mbox{.}(2025)]%
+        {yang2025qwen3}
+\bibfield{author}{\bibinfo{person}{An Yang}, \bibinfo{person}{Anfeng Li},
+  \bibinfo{person}{Baosong Yang}, \bibinfo{person}{Beichen Zhang},
+  \bibinfo{person}{Binyuan Hui}, {et~al\mbox{.}}}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Qwen3 Technical Report}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2505.09388}}
+  (\bibinfo{year}{2025}).
+\newblock
+
+
+\bibitem[Zhao et~al\mbox{.}(2024)]%
+        {zhao2024expel}
+\bibfield{author}{\bibinfo{person}{Andrew Zhao}, \bibinfo{person}{Daniel
+  Huang}, \bibinfo{person}{Quentin Xu}, \bibinfo{person}{Matthieu Lin},
+  \bibinfo{person}{Yong-Jin Liu}, {and} \bibinfo{person}{Gao Huang}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{ExpeL}: {LLM} Agents Are Experiential Learners}.
+  In \bibinfo{booktitle}{\emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}}.
+\newblock
+\newblock
+\shownote{arXiv:2308.10144}.
+
+
+\end{thebibliography}

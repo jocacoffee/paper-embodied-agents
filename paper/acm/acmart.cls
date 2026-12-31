@@ -1,5 +1,9 @@
+
+
+
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{acmart}
+[2026/11/24 v2.22 Typesetting articles for the Association for Computing Machinery]
 \def\@classname{acmart}
 \InputIfFileExists{acmart-preload-hook.tex}{%
   \ClassWarning{\@classname}{%
@@ -2144,7 +2148,6 @@
    }
    License.}%
  \fi}
-%%
 \def\copyrightyear#1{\def\@copyrightyear{#1}}
 \copyrightyear{\@acmYear}
 \def\@teaserfigures{}
